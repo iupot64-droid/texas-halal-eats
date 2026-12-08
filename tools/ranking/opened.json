@@ -1,8 +1,21 @@
 {
- "al-mueed-bbq-plano": {"opened":"2025-04","note":"earliest dated photos on its Zabihah listing are Apr 2025"},
+ "al-mueed-bbq-plano": {
+  "opened": "2025-04",
+  "note": "earliest dated photos on its Zabihah listing are Apr 2025"
+ },
  "_names": {
-  "Agha Juice": "2026-06", "Alaseel": "2026-04", "Arwa Yemeni Coffee|McKinney": "2026-10", "Alvi": "2026-01",
-  "Froosta": "2026-09", "Aga's Restaurant To-Go|Katy": "2026-06", "Meerut BBQ": "2026-03",
-  "Papa Kanafa": "2026-03", "Al Manakeesh": "2026-10"
+  "Agha Juice": "2026-06",
+  "Alaseel": "2026-04",
+  "Arwa Yemeni Coffee|McKinney": "2026-10",
+  "Alvi": "2026-01",
+  "Froosta": "2026-09",
+  "Aga's Restaurant To-Go|Katy": "2026-06",
+  "Meerut BBQ": "2026-03",
+  "Papa Kanafa": "2026-03",
+  "Al Manakeesh": "2026-10"
+ },
+ "darbar-kabab-house-houston": {
+  "opened": "2026-02",
+  "note": "Muse new-openings list, Dec 2026"
  }
 }

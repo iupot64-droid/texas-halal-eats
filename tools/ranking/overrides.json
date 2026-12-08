@@ -1,0 +1,72 @@
+{
+ "desi|Biryani|houston": [
+  [
+   "karahi-point-houston-stafford",
+   null
+  ],
+  [
+   "biryani-pot-houston",
+   null
+  ],
+  [
+   "savoy-restaurant-houston",
+   null
+  ]
+ ],
+ "desi|Karahi|houston": [
+  [
+   "karahi-point-houston-stafford",
+   null
+  ],
+  [
+   "karahi-boys-sugar-land",
+   null
+  ],
+  [
+   "mai-colachi-sugar-land",
+   null
+  ]
+ ],
+ "desi|Bangladeshi|houston": [
+  [
+   "bengal-cafe-sweets-houston",
+   "Bengali snacks and sweets coffee house on Hillcroft; the widest Bengali snack and mishti range in Houston."
+  ],
+  [
+   "bd-restaurant-houston",
+   null
+  ],
+  [
+   "bangla-kitchen-sweets-sugar-land",
+   null
+  ]
+ ],
+ "me|Shawarma|dallas": [
+  [
+   "madina-halal-grill-dallas",
+   null
+  ],
+  [
+   "falafel-maker-arlington",
+   "#3 in Lone Star Muslim's best-shawarma list (Oct 2026) and spotlighted again in Nov; 4.8\u2605 on Google."
+  ],
+  [
+   "original-shawarma-plano",
+   null
+  ]
+ ],
+ "me|Kebab & mixed grill|houston": [
+  [
+   "reza-persian-grill-houston",
+   null
+  ],
+  [
+   "kasra-persian-grill-houston",
+   null
+  ],
+  [
+   "pasha-houston",
+   "Turkish grill with strong halal documentation; 4.6\u2605 from 1,600+ Google reviews."
+  ]
+ ]
+}
