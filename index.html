@@ -441,7 +441,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#sheet').hidden
 window.addEventListener('hashchange',()=>route());
 const ro=new ResizeObserver(()=>{if($('#msvg'))mapDraw(filtered())});ro.observe(document.body);
 segs();
-fetch('data.json').then(r=>r.json()).then(d=>{P=d.places;BEST=d.best||{};UPDATED=new Date(d.updated+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});route()}).catch(()=>{$('#app').innerHTML='<div class="wrap empty"><b>Could not load restaurants</b>Please reload the page.</div>'});
+fetch('data.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{P=d.places;BEST=d.best||{};UPDATED=new Date(d.updated+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});route()}).catch(()=>{$('#app').innerHTML='<div class="wrap empty"><b>Could not load restaurants</b>Please reload the page.</div>'});
 }
 </script>
 </body>
