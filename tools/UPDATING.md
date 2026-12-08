@@ -16,5 +16,28 @@ in the Dallas–Fort Worth and Greater Houston areas (about 60 miles). No grocer
    "Add N new places (YYYY-MM-DD)". GitHub Pages republishes on its own.
 5. If nothing new qualifies, still bump nothing and commit nothing.
 
-Best-of rankings use Google rating weighted by review count: score = (rating*reviews + 4.3*150)/(reviews+150),
-minimum 40 reviews, halal evidence required (except sweets and drinks). Each pick has a "why" line.
+## New restaurants (important)
+
+When you add a place that opened in the last 24 months, record its opening month in
+tools/ranking/opened.json (by id, with a note naming the source: grand-opening post, news article,
+Zabihah openings blog, or the earliest dated photo or review). Then run
+`python3 tools/ranking/rising.py data.json tools/ranking/opened.json`.
+rising.py judges new places by how fast they earn good Google reviews instead of their total,
+so a strong newcomer can enter a top 3 (shown with a "New" chip). It also keeps one branch per
+brand in each list and tops up short lists from Google data.
+
+## How the best-of lists are built
+
+1. Muse research CSV (dish-specific reviews, community votes, press) sets the order: muse_merge.py.
+2. Every place is checked on Google Maps (rating, review count, exact pin, open/closed):
+   apply_verify.py. Permanently closed places are removed; temporarily closed ones are flagged and
+   dropped from top 3s. alias.json lists duplicate or closed ids so they are not re-added.
+3. rising.py applies the new-restaurant rule.
+Halal evidence is required except for sweets and drinks.
+
+## Photos
+
+Each place can have `img` (a Google Maps photo URL, owner-tagged dish photo preferred, else the cover
+photo) and `imgc` (credit). The app falls back to the illustration if a photo fails to load.
+For a new place, open it on Google Maps, pick a clear food photo, and copy its
+lh3.googleusercontent.com address without the "=w..." size part, adding "=w800-h500-k-no".
