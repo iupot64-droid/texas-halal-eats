@@ -45,7 +45,7 @@ for k,txt in sorted(R.items(),key=lambda kv:list(CAT).index(kv[0].split('|')[0])
         r=float(r);n=int(n)
         nc=min(n,800)  # cap volume so one huge place can't win every dish on size alone
         s=(r*nc+4.2*200)/(nc+200)+max(0,10-pos)*0.015+(0.12 if SPEC.get(label) and re.search(SPEC[label],name+' '+typ,re.I) else 0)
-        rows.append((s,pos,name,r,n,typ,addr,p))
+        rows.append((s,pos,name,r,n,typ,addr,p,la,ln))
     rows.sort(key=lambda x:-x[0]); out=[]
     picked=[]
     for row in rows:
@@ -53,7 +53,7 @@ for k,txt in sorted(R.items(),key=lambda kv:list(CAT).index(kv[0].split('|')[0])
         if USED.get(key,0)>=2 or any(re.sub(r'[^a-z]','',x[2].lower())[:12]==key[1] for x in picked): continue
         picked.append(row); USED[key]=USED.get(key,0)+1
         if len(picked)==3: break
-    for s,pos,name,r,n,typ,addr,p in picked:
+    for s,pos,name,r,n,typ,addr,p,la,ln in picked:
         if not p:
             i=re.sub(r'[^a-z0-9]+','-',unicodedata.normalize('NFKD',name).encode('ascii','ignore').decode().lower()).strip('-')+'-'+metro
             p=next((x for x in P+new if x['id']==i),None)
