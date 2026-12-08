@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Texas Halal Eats</title>
+<meta name="claude:search" content="An app-style guide to the best halal desi (Pakistani, Indian, Bangladeshi) and Middle Eastern restaurants in the Dallas and Houston areas. See the top 3 places for each dish, search by dish or name, filter by halal level, cuisine and rating, see places on a map and save favourites. Looks like a modern food app with illustrated dish cards in deep emerald green and saffron gold.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday food app: quick, warm, trustworthy
+   IDEA a dhaba menu board turned into a modern food app: every place is a plate
+   PICTURE illustrated dish plates (handi, karahi, skewers, chaat, dosa, chai) on every card and a spread of them in the hero
+   COLOUR chili red field, saffron accent, white ground; badge colours for halal level; warm charcoal at night
+   TYPE Plus Jakarta Sans 800 for titles, 400-600 for text
+   LAYOUT laptop: top bar, hero band, scrollers and grids; phone: one column, sticky search, bottom tab bar */
+:root{color-scheme:light dark;--bg:light-dark(#fdfbf7,#0f1a16);--sf:light-dark(#fff,#16241f);--sf2:light-dark(#f3f0e8,#1d2e27);--ink:light-dark(#10241c,#eef4f0);--mut:light-dark(#5d6b64,#a7bbb1);--line:light-dark(#e6e2d8,#2a3d35);--chili:#0d4a37;--chili2:light-dark(#0d4a37,#6fd3ab);--saf:#f2a900;--em:#0d4a37;--cert:light-dark(#0f7b4d,#3fcf8e);--full:light-dark(#0e6f86,#4cc3df);--part:light-dark(#a35400,#f0a450);--unv:light-dark(#5f5a56,#b3aca6);--sh:0 1px 2px rgb(40 20 10/.06),0 6px 18px -10px rgb(40 20 10/.25)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;padding-bottom:env(safe-area-inset-bottom)}
+a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--saf);outline-offset:2px;border-radius:8px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left))}
+.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:14px;height:64px}
+.logo{display:flex;align-items:center;gap:9px;text-decoration:none;font-weight:800;font-size:19px;letter-spacing:-.02em;white-space:nowrap}
+.logo svg{width:34px;height:34px}
+.nav{display:flex;gap:4px;margin-left:12px}
+.nav a{padding:8px 12px;border-radius:10px;text-decoration:none;font-weight:600;color:var(--mut)}
+.nav a[aria-current=page]{color:var(--ink);background:var(--sf2)}
+.mp{margin-left:auto;position:relative}
+#mpb{border:0;background:var(--sf2);border-radius:12px;padding:5px 14px;min-height:44px;text-align:left;line-height:1.15;font-weight:800;font-size:17px}
+#mpb small{display:block;font-weight:500;font-size:11.5px;color:var(--mut)}
+.mpm{position:absolute;right:0;top:52px;background:var(--sf);border:1px solid var(--line);border-radius:14px;box-shadow:var(--sh);padding:6px;display:grid;min-width:210px;z-index:50}
+.mpm[hidden]{display:none}
+.mpm button{border:0;background:none;text-align:left;padding:12px;border-radius:10px;font-weight:600;min-height:44px}
+.mpm button[aria-pressed=true]{background:var(--sf2);color:var(--chili2);font-weight:800}
+.seg{display:inline-flex;background:var(--sf2);border-radius:12px;padding:3px;margin-left:auto}
+.seg button{border:0;background:none;padding:8px 14px;border-radius:9px;font-weight:700;font-size:14px;min-height:38px}
+.seg button[aria-pressed=true]{background:var(--sf);box-shadow:var(--sh);color:var(--chili2)}
+.tabs{display:none}
+.hero{background:var(--chili);color:#fff8ef}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:28px;align-items:center;padding-block:36px 40px}
+.hero h1{font-size:clamp(32px,4.6vw,52px);line-height:1.05;letter-spacing:-.025em;margin:0 0 10px;text-wrap:balance}
+.hero p{margin:0 0 20px;color:#ffe1cf;font-size:17px;max-width:34em}
+.sbox{display:flex;align-items:center;gap:8px;background:#fff;color:#1c1410;border-radius:16px;padding:6px 6px 6px 14px;box-shadow:0 10px 30px -12px rgb(0 0 0/.45)}
+.sbox svg{flex:none;width:20px;height:20px;opacity:.55}
+.sbox input{flex:1;border:0;outline:0;background:none;font-size:16px;min-height:44px;color:#1c1410}
+.sbox button{border:0;background:var(--saf);color:#2b1700;font-weight:800;border-radius:12px;padding:0 18px;min-height:44px}
+.crave{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.crave button{border:1px solid rgb(255 255 255/.35);background:rgb(255 255 255/.1);color:#fff;border-radius:999px;padding:8px 14px;font-weight:600;font-size:14px;min-height:40px}
+.crave button:hover{background:rgb(255 255 255/.22)}
+.spread{position:relative;aspect-ratio:1.25;max-height:360px;justify-self:end;width:100%}
+.spread svg{width:100%;height:100%}
+.stats{display:flex;gap:26px;margin-top:22px;flex-wrap:wrap}
+.stats b{display:block;font-size:26px;font-weight:800;line-height:1}
+.stats span{font-size:13px;color:#ffd7c2}
+section.intro{background:var(--em);color:#fdfbf7}
+.intro p{color:#cde3d8!important}
+.intro .sbox{border:0!important;box-shadow:0 10px 28px -14px rgb(0 0 0/.5)!important}
+.intro .gt{background:rgb(255 255 255/.08);border-color:rgb(255 255 255/.2)}
+.intro .gt button{color:#fdfbf7}
+.intro .gt button[aria-pressed=true]{background:var(--saf);color:#10241c}
+.intro .jump button{background:rgb(255 255 255/.08);border-color:rgb(255 255 255/.22);color:#fdfbf7}
+.intro .jump button:hover{background:rgb(255 255 255/.16)}
+h1,h2,.pb h2{font-family:Fraunces,Georgia,serif;font-weight:700;letter-spacing:-.01em!important}
+.intro .wrap{padding-block:30px 18px}
+.intro h1{font-size:clamp(30px,4.4vw,46px);line-height:1.05;letter-spacing:-.025em;margin:0 0 8px;text-wrap:balance}
+.intro p{margin:0 0 18px;color:var(--mut);max-width:40em}
+.intro .sbox{max-width:640px;box-shadow:none;border:1px solid var(--line)}
+.gt{display:inline-flex;background:var(--sf);border:1px solid var(--line);border-radius:999px;padding:4px;margin:18px 0 12px}
+.gt button{border:0;background:none;border-radius:999px;padding:0 20px;min-height:42px;font-weight:700}
+.gt button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.jump{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}
+.jump button{flex:none;border:1px solid var(--line);background:var(--sf);border-radius:999px;padding:0 14px;min-height:40px;font-weight:600;font-size:14px}
+.dsh{scroll-margin-top:80px}
+.rks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.rk{display:grid;grid-template-columns:auto 84px minmax(0,1fr);gap:12px;align-items:center;background:var(--sf);border:1px solid var(--line);border-radius:16px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;box-shadow:var(--sh)}
+.rk.top{border-color:var(--saf);box-shadow:0 0 0 1px var(--saf),var(--sh)}
+.rk .no{font-weight:800;font-size:22px;width:26px;text-align:center;color:var(--mut)}
+.rk.top .no{color:var(--saf)}
+.th{width:84px;height:64px;border-radius:12px;overflow:hidden}.th svg{width:100%;height:100%;display:block}
+.ri{display:flex;flex-direction:column;gap:1px}
+.why{font-size:12.5px;color:var(--mut);line-height:1.35;margin-top:2px}
+.sug{margin-top:10px;border:0;background:none;color:var(--chili2);font-weight:700;font-size:14px;padding:6px 0;min-height:36px}
+.ri b{display:flex;align-items:center;gap:6px;font-size:16px;line-height:1.25}
+@media(max-width:900px){.rks{grid-template-columns:minmax(0,1fr)}}
+section.blk{padding-block:28px 6px}
+.bh{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:14px}
+.bh h2{margin:0;font-size:24px;letter-spacing:-.02em;line-height:1.15}
+.bh p{margin:2px 0 0;color:var(--mut);font-size:15px}
+.bh a{font-weight:700;color:var(--chili2);text-decoration:none;white-space:nowrap}
+.row{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(260px,300px);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:thin}
+.row>*{scroll-snap-align:start}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+.card{background:var(--sf);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--sh);display:flex;flex-direction:column;text-decoration:none;position:relative;transition:transform .15s}
+.card:hover{transform:translateY(-2px)}
+.cl{text-decoration:none;color:inherit;display:flex;flex-direction:column;flex:1}
+.art{position:relative;aspect-ratio:16/10;overflow:hidden}
+.art svg{display:block;width:100%;height:100%}
+.pill{position:absolute;left:10px;top:10px;display:inline-flex;align-items:center;gap:5px;background:#fff;color:#1c1410;border-radius:999px;padding:4px 10px 4px 7px;font-size:12.5px;font-weight:700;box-shadow:0 2px 8px rgb(0 0 0/.18)}
+.pill i{width:16px;height:16px;border-radius:50%;display:grid;place-items:center;color:#fff;font-style:normal;font-size:10px}
+.heart{position:absolute;right:8px;top:8px;width:40px;height:40px;border-radius:50%;border:0;background:rgb(255 255 255/.92);display:grid;place-items:center;box-shadow:0 2px 8px rgb(0 0 0/.18)}
+.heart svg{width:20px;height:20px;fill:none;stroke:#1c1410;stroke-width:2}
+.heart[aria-pressed=true] svg{fill:var(--chili);stroke:var(--chili)}
+.best{position:absolute;left:10px;bottom:10px;background:var(--saf);color:#2b1700;border-radius:8px;padding:3px 9px;font-size:12.5px;font-weight:800}
+.cb{padding:12px 14px 14px;display:flex;flex-direction:column;gap:4px}
+.cb h3{margin:0;font-size:17px;line-height:1.25;letter-spacing:-.01em;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.ck{width:16px;height:16px;flex:none}.ck circle{fill:var(--cert)}
+.cb h3{overflow:hidden;text-overflow:ellipsis}
+.sub{color:var(--mut);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.meta{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:14px;align-items:center}
+.star{font-weight:700;white-space:nowrap}.star::before{content:"★ ";color:var(--saf)}
+.star small{color:var(--mut);font-weight:500;font-size:13px}
+.open{color:var(--cert);font-weight:700;white-space:nowrap}.shut{color:var(--mut);white-space:nowrap}
+.warn{font-size:13px;color:var(--part);font-weight:600}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}
+.tile{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:1.1;text-decoration:none;color:#fff;display:block;box-shadow:var(--sh)}
+.tile svg{position:absolute;inset:0;width:100%;height:100%}
+.tile span{position:absolute;left:0;right:0;bottom:0;padding:34px 14px 12px;background:linear-gradient(transparent,rgb(20 10 5/.78));font-weight:800;font-size:17px;line-height:1.2}
+.tile small{display:block;font-weight:500;font-size:13px;opacity:.9}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--sf);border-radius:999px;padding:8px 14px;font-weight:600;font-size:14px;min-height:40px;white-space:nowrap}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip b{font-weight:500;color:var(--mut);margin-left:4px}.chip[aria-pressed=true] b{color:inherit;opacity:.7}
+.bar{position:sticky;top:64px;z-index:20;background:var(--bg);padding:14px 0 10px;border-bottom:1px solid var(--line)}
+.bar .sbox{box-shadow:none;border:1px solid var(--line);background:var(--sf);color:var(--ink)}
+.bar .sbox input{color:var(--ink)}
+.fl{display:flex;gap:8px;overflow-x:auto;padding-top:10px;scrollbar-width:none}
+.fl>*{flex:none}
+.fsh{position:fixed;inset:0;z-index:70;background:rgb(15 8 4/.45);display:flex;align-items:flex-end;justify-content:center}
+.fsh[hidden]{display:none}
+.fpn{background:var(--bg);width:min(520px,100%);border-radius:22px 22px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom));display:grid;gap:10px}
+@media(min-width:800px){.fsh{align-items:center}.fpn{border-radius:22px}}
+.fpn h3{margin:0 0 4px;font-size:20px}
+.fpn select{width:100%;border-radius:12px!important}
+.fbtns{display:flex;gap:8px;justify-content:space-between;margin-top:6px}
+.chip.pri{background:var(--chili);border-color:var(--chili);color:#fff}
+.fl select{border:1px solid var(--line);background:var(--sf);border-radius:999px;padding:0 12px;min-height:40px;font-weight:600;font-size:14px}
+.cnt{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 0 12px;flex-wrap:wrap}
+.cnt b{font-size:18px}
+.cnt .seg{margin-left:0}
+.split{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+.split.map{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}
+.mapbox{position:sticky;top:200px;height:calc(100vh - 220px);min-height:420px;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:light-dark(#f3ede4,#1d1814)}
+.mapbox svg{width:100%;height:100%;display:block}
+.mapbox .mini{position:absolute;left:12px;right:12px;bottom:12px}
+.mapnote{position:absolute;right:10px;top:10px;background:var(--sf);border-radius:8px;padding:3px 8px;font-size:12px;color:var(--mut)}
+.pin{cursor:pointer}
+.empty{text-align:center;padding:50px 16px;color:var(--mut)}
+.empty b{display:block;color:var(--ink);font-size:20px;margin-bottom:6px}
+.more{display:block;margin:20px auto 0;border:1px solid var(--line);background:var(--sf);border-radius:12px;padding:0 22px;min-height:46px;font-weight:700}
+.sheet{position:fixed;inset:0;z-index:60;display:flex;justify-content:center;align-items:flex-end;background:rgb(15 8 4/.5)}
+.sheet[hidden]{display:none}
+.panel{background:var(--bg);width:min(760px,100%);max-height:94vh;overflow-y:auto;border-radius:24px 24px 0 0;box-shadow:0 -10px 40px rgb(0 0 0/.3);animation:up .25s ease-out}
+@keyframes up{from{transform:translateY(40px);opacity:.4}}
+@media(min-width:800px){.sheet{align-items:center}.panel{border-radius:24px;max-height:90vh}}
+.ph{position:relative;aspect-ratio:2.2}
+.ph svg{width:100%;height:100%;display:block}
+.x{position:absolute;right:12px;top:12px;width:44px;height:44px;border-radius:50%;border:0;background:rgb(255 255 255/.94);font-size:22px;color:#1c1410;display:grid;place-items:center}
+.pb{padding:18px 20px 28px}
+.pb h2{margin:0;font-size:clamp(26px,4vw,34px);line-height:1.08;letter-spacing:-.025em}
+.acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px;margin:16px 0 6px}
+.acts a,.acts button{display:flex;flex-direction:column;align-items:center;gap:4px;border:1px solid var(--line);background:var(--sf);border-radius:14px;padding:10px 6px;text-decoration:none;font-weight:700;font-size:13.5px;min-height:64px;justify-content:center}
+.acts a.pri{background:var(--chili);border-color:var(--chili);color:#fff}
+.acts svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pb h4{margin:22px 0 8px;font-size:16px}
+.pb p{margin:0}
+.dish{display:flex;flex-wrap:wrap;gap:8px}
+.dish span{background:var(--sf2);border-radius:999px;padding:6px 12px;font-size:14px;font-weight:600}
+.hal{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--sf)}
+.hal .lv{display:flex;align-items:center;gap:8px;font-weight:800}
+.hal p{color:var(--mut);font-size:14.5px;margin-top:6px}
+.note{background:light-dark(#fff4e2,#3a2a14);border:1px solid light-dark(#f0cf96,#6b5020);color:light-dark(#6e4200,#f3cf8e);border-radius:12px;padding:10px 12px;font-size:14.5px;font-weight:600}
+table.hr{border-collapse:collapse;width:100%;max-width:420px;font-size:15px}
+table.hr td{padding:5px 0;border-bottom:1px dashed var(--line)}
+table.hr td+td{text-align:right;white-space:nowrap}
+table.hr tr.now td{font-weight:800;color:var(--chili2)}
+.addr{display:flex;gap:10px;align-items:flex-start}
+.small{font-size:13px;color:var(--mut)}
+.about{max-width:760px}
+.about h1{font-size:clamp(30px,4vw,44px);line-height:1.05;letter-spacing:-.025em;margin:28px 0 10px}
+.lvls{display:grid;gap:10px;margin:16px 0}
+.lvls div{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--sf)}
+.lvls i{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:#fff;font-style:normal;font-weight:800}
+.foot{margin-top:48px;border-top:1px solid var(--line);padding:24px 0 100px;color:var(--mut);font-size:14px}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:700;z-index:80}
+.rep textarea{width:100%;min-height:90px;border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--sf);font:inherit;font-size:16px}
+@media(max-width:860px){.split.map{grid-template-columns:minmax(0,1fr)}.split.map .list{display:none}.mapbox{position:relative;top:0;height:68vh}}
+@media(max-width:760px){
+ .nav{display:none}
+ .top .wrap{height:58px}.bar{top:58px}
+ .tabs{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--bg);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+ .tabs a{display:flex;flex-direction:column;align-items:center;gap:2px;text-decoration:none;font-size:11.5px;font-weight:700;color:var(--mut);padding:4px;min-height:48px;justify-content:center}
+ .tabs a[aria-current=page]{color:var(--chili2)}
+ .tabs svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+ .hero .wrap{grid-template-columns:minmax(0,1fr);padding-block:22px 26px;gap:10px}
+ .spread{order:-1;max-height:150px;aspect-ratio:2.6;justify-self:stretch}
+ .logo span{display:none}
+ .row{grid-auto-columns:minmax(240px,80%)}
+ .crave{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding-inline:16px}
+ .crave button{flex:none}
+ .art{aspect-ratio:2/1}
+ .seg button{padding:8px 11px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.6" fill="#fff" opacity=".16"/><circle cx="14" cy="14" r="1.2" fill="#fff" opacity=".12"/></pattern>
+<symbol id="d-biryani" viewBox="0 0 200 125"><ellipse cx="100" cy="112" rx="70" ry="8" fill="#000" opacity=".18"/><path d="M42 62h116l-10 40q-4 12-18 12H70q-14 0-18-12z" fill="#3b3330"/><path d="M42 62h116l-3 12H45z" fill="#57493f"/><path d="M50 62q50-58 100 0z" fill="#f6d27a"/><path d="M60 60q40-44 80 0" fill="#fbe3a2"/><g fill="#e89a2c"><circle cx="80" cy="46" r="3"/><circle cx="104" cy="38" r="3"/><circle cx="122" cy="50" r="3"/><circle cx="92" cy="54" r="2.5"/></g><g fill="#fff8e5"><rect x="72" y="52" width="7" height="2.4" rx="1.2" transform="rotate(-20 75 53)"/><rect x="110" y="44" width="7" height="2.4" rx="1.2" transform="rotate(25 113 45)"/><rect x="96" y="30" width="6" height="2.2" rx="1.1"/></g><path d="M96 26q4-6 10-2" stroke="#3f8a3a" stroke-width="3" fill="none"/><ellipse cx="62" cy="60" rx="10" ry="3" fill="#c9a24d"/><rect x="32" y="64" width="14" height="6" rx="3" fill="#57493f"/><rect x="154" y="64" width="14" height="6" rx="3" fill="#57493f"/></symbol>
+<symbol id="d-karahi" viewBox="0 0 200 125"><ellipse cx="100" cy="112" rx="72" ry="8" fill="#000" opacity=".18"/><path d="M30 58q8 50 70 50t70-50z" fill="#2c2623"/><path d="M38 60q10 38 62 38t62-38z" fill="#c2401f"/><ellipse cx="100" cy="60" rx="66" ry="12" fill="#d9542a"/><g fill="#8e2a12"><circle cx="78" cy="60" r="8"/><circle cx="104" cy="56" r="9"/><circle cx="126" cy="62" r="7"/><circle cx="92" cy="66" r="6"/></g><g fill="#e8784a"><circle cx="76" cy="57" r="3"/><circle cx="102" cy="52" r="3.5"/></g><path d="M70 52l10 6M118 52l6 8" stroke="#3f8a3a" stroke-width="3" stroke-linecap="round"/><path d="M134 54q8-4 14 2" stroke="#f4c430" stroke-width="3" fill="none"/><ellipse cx="22" cy="60" rx="10" ry="6" fill="none" stroke="#2c2623" stroke-width="5"/><ellipse cx="178" cy="60" rx="10" ry="6" fill="none" stroke="#2c2623" stroke-width="5"/></symbol>
+<symbol id="d-bbq" viewBox="0 0 200 125"><ellipse cx="100" cy="112" rx="76" ry="8" fill="#000" opacity=".18"/><rect x="26" y="84" width="148" height="22" rx="6" fill="#2c2623"/><g fill="#f59e0b" opacity=".9"><circle cx="50" cy="90" r="4"/><circle cx="80" cy="94" r="3"/><circle cx="118" cy="90" r="4"/><circle cx="150" cy="94" r="3"/></g><g><rect x="18" y="38" width="164" height="3" fill="#b9b2ab"/><rect x="18" y="62" width="164" height="3" fill="#b9b2ab"/></g><g fill="#a0441d"><rect x="42" y="30" width="22" height="18" rx="8"/><rect x="70" y="30" width="22" height="18" rx="8"/><rect x="98" y="30" width="22" height="18" rx="8"/><rect x="126" y="30" width="22" height="18" rx="8"/></g><g fill="#7c2d12"><rect x="46" y="54" width="100" height="18" rx="9"/></g><g fill="#c7652f" opacity=".8"><rect x="45" y="32" width="8" height="4" rx="2"/><rect x="101" y="32" width="8" height="4" rx="2"/><rect x="52" y="56" width="30" height="4" rx="2"/></g><g fill="#3f8a3a"><rect x="64" y="36" width="5" height="6" rx="2"/><rect x="120" y="36" width="5" height="6" rx="2"/></g><circle cx="160" cy="64" r="6" fill="#f2f2e6"/><path d="M156 64h8" stroke="#3f8a3a" stroke-width="2"/></symbol>
+<symbol id="d-chaat" viewBox="0 0 200 125"><ellipse cx="100" cy="112" rx="66" ry="8" fill="#000" opacity=".18"/><path d="M40 58q4 50 60 50t60-50z" fill="#e9e4dc"/><path d="M40 58q4 50 60 50t60-50z" fill="none" stroke="#c9bfb2" stroke-width="2"/><ellipse cx="100" cy="58" rx="60" ry="13" fill="#f6e7c6"/><g fill="#d9a441"><ellipse cx="74" cy="54" rx="12" ry="7"/><ellipse cx="102" cy="50" rx="13" ry="7"/><ellipse cx="128" cy="56" rx="11" ry="6"/></g><g fill="#7a2140"><circle cx="86" cy="58" r="3.5"/><circle cx="116" cy="60" r="3"/><circle cx="96" cy="62" r="2.5"/></g><g fill="#3f8a3a"><circle cx="70" cy="60" r="2.5"/><circle cx="110" cy="54" r="2.5"/><circle cx="134" cy="52" r="2"/></g><g fill="#f5c518"><rect x="80" y="46" width="10" height="2.4" rx="1.2"/><rect x="118" y="48" width="9" height="2.4" rx="1.2" transform="rotate(30 122 49)"/><rect x="92" y="56" width="8" height="2.2" rx="1.1" transform="rotate(-25 96 57)"/></g><path d="M60 56q40 10 80 0" stroke="#fff" stroke-width="3" fill="none" opacity=".8"/></symbol>
+<symbol id="d-dosa" viewBox="0 0 200 125"><ellipse cx="100" cy="112" rx="84" ry="8" fill="#000" opacity=".18"/><ellipse cx="100" cy="92" rx="86" ry="16" fill="#e7e2d6"/><path d="M28 86L170 54q10 4 6 16L36 98q-12-4-8-12z" fill="#d88f2c"/><path d="M28 86L170 54q4 2 5 6L32 92z" fill="#f0b24a"/><g stroke="#b06d1c" stroke-width="1.5" opacity=".6"><path d="M60 84l6-8M90 77l6-8M120 70l6-8M150 63l5-7"/></g><circle cx="60" cy="102" r="9" fill="#f2efe6"/><circle cx="60" cy="102" r="6" fill="#e8d9a6"/><circle cx="140" cy="102" r="9" fill="#f2efe6"/><circle cx="140" cy="102" r="6" fill="#c8502a"/><circle cx="100" cy="106" r="7" fill="#f2efe6"/><circle cx="100" cy="106" r="4.5" fill="#6f9e3c"/></symbol>
+<symbol id="d-nihari" viewBox="0 0 200 125"><ellipse cx="100" cy="112" rx="70" ry="8" fill="#000" opacity=".18"/><path d="M36 54q6 54 64 54t64-54z" fill="#efe9df"/><ellipse cx="100" cy="54" rx="64" ry="14" fill="#7a3418"/><ellipse cx="96" cy="52" rx="50" ry="9" fill="#93441f"/><g fill="#5a240f"><ellipse cx="84" cy="52" rx="12" ry="6"/><ellipse cx="112" cy="54" rx="11" ry="5"/></g><g stroke="#f2c14e" stroke-width="2.5" stroke-linecap="round"><path d="M70 46l12 4M118 46l10 3M96 58l10-2"/></g><g fill="#3f8a3a"><circle cx="100" cy="46" r="2.5"/><circle cx="128" cy="54" r="2"/><circle cx="76" cy="56" r="2"/></g><path d="M134 70q30-30 52-6q-6 22-40 22z" fill="#e8b766"/><g fill="#b77a2a"><circle cx="152" cy="66" r="2.5"/><circle cx="166" cy="72" r="2"/><circle cx="150" cy="78" r="2"/></g></symbol>
+<symbol id="d-sweets" viewBox="0 0 200 125"><ellipse cx="100" cy="112" rx="76" ry="8" fill="#000" opacity=".18"/><ellipse cx="80" cy="100" rx="58" ry="10" fill="#f1ede6"/><g><circle cx="56" cy="88" r="13" fill="#e9b04a"/><circle cx="80" cy="90" r="13" fill="#e1a03a"/><circle cx="104" cy="88" r="13" fill="#e9b04a"/><circle cx="68" cy="74" r="12" fill="#f3c766"/><circle cx="92" cy="74" r="12" fill="#eab550"/></g><g fill="#fff6dc" opacity=".8"><circle cx="52" cy="84" r="3"/><circle cx="76" cy="86" r="3"/><circle cx="64" cy="70" r="3"/></g><path d="M136 46h36l-5 60q-1 6-7 6h-12q-6 0-7-6z" fill="#fff" opacity=".85"/><path d="M138 62h32l-4 44q-1 5-6 5h-12q-5 0-6-5z" fill="#c8813f"/><ellipse cx="154" cy="62" rx="16" ry="3" fill="#e3aa6c"/><path d="M146 40q-4-8 2-14M158 40q-4-8 2-14" stroke="#fff" stroke-width="3" fill="none" opacity=".7" stroke-linecap="round"/></symbol>
+<symbol id="d-pizza" viewBox="0 0 200 125"><ellipse cx="100" cy="112" rx="80" ry="8" fill="#000" opacity=".18"/><circle cx="100" cy="66" r="50" fill="#c9852f"/><circle cx="100" cy="66" r="42" fill="#e9b04a"/><circle cx="100" cy="66" r="40" fill="#d9532c"/><g fill="#f6dc8f"><ellipse cx="84" cy="52" rx="12" ry="8"/><ellipse cx="118" cy="62" rx="13" ry="9"/><ellipse cx="94" cy="84" rx="12" ry="8"/></g><g fill="#7f2a12"><circle cx="104" cy="44" r="5"/><circle cx="80" cy="72" r="5"/><circle cx="118" cy="86" r="5"/></g><g fill="#3f8a3a"><circle cx="96" cy="62" r="3"/><circle cx="128" cy="74" r="3"/><circle cx="72" cy="56" r="3"/></g><path d="M100 66L150 52A50 50 0 0 1 146 90z" fill="#e9b04a" opacity=".35"/></symbol>
+</defs>
+</svg>
+
+<header class="top"><div class="wrap">
+ <a class="logo" href="#home" aria-label="Texas Halal Eats home"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#0d4a37"/><path d="M11 21h18l-2 9q-1 3-4 3h-6q-3 0-4-3z" fill="#f4a300"/><path d="M13 21q7-10 14 0z" fill="#fff3d6"/><path d="M24 7a6 6 0 1 0 4 10.5A7.5 7.5 0 1 1 24 7z" fill="#fff3d6"/></svg><span>Texas Halal Eats</span></a>
+ <nav class="nav" aria-label="Main"><a href="#home">Home</a><a href="#explore">Search</a><a href="#map">Map</a><a href="#saved">Saved</a></nav>
+ <div class="mp"><button id="mpb" aria-haspopup="true" aria-expanded="false"><small>Halal food in</small><b id="mpn">Dallas</b> ▾</button><div class="mpm" id="mpm" hidden><button data-m="dallas" aria-pressed="true">Dallas–Fort Worth</button><button data-m="houston" aria-pressed="false">Greater Houston</button></div></div>
+</div></header>
+
+<main id="app" aria-live="polite"><div class="wrap empty"><b>Loading restaurants…</b></div></main>
+
+<nav class="tabs" aria-label="Tabs">
+ <a href="#home"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</a>
+ <a href="#explore"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Search</a>
+ <a href="#map"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.3-7-12a7 7 0 0 1 14 0c0 5.7-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>Map</a>
+ <a href="#saved"><svg viewBox="0 0 24 24"><path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z"/></svg>Saved</a>
+</nav>
+
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="dn"><div class="panel" id="panel"></div></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k,d){try{const v=localStorage.getItem('hdt-'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('hdt-'+k,JSON.stringify(v))}catch(e){}}};
+let P=[],BEST={},UPDATED='';
+const S={metro:store.get('metro','dallas'),g:'',bg:'desi',q:'',open:false,halal:'any',tag:'',rate:false,city:'',sort:'best',near:'',shown:24,view:'list',sel:null};
+let saved=new Set(store.get('saved',[]));
+let lastMain='#home';
+
+const BADGE={cert:{t:'Certified halal',s:'Certified',c:'var(--cert)',i:'✓',d:'A named halal certifier lists this restaurant. The certificate covers the scope shown.'},
+ full:{t:'Fully halal',s:'Fully halal',c:'var(--full)',i:'✓',d:'The restaurant itself says everything it serves is halal (often "100% Zabiha").'},
+ part:{t:'Partly halal',s:'Partly halal',c:'var(--part)',i:'½',d:'Only some items are halal, or the menu also has non-halal items or alcohol. Ask which dishes.'},
+ unv:{t:'Not yet verified',s:'Unverified',c:'var(--unv)',i:'?',d:'Listed as halal by a third party such as Zabihah, but not confirmed by the restaurant. Call ahead.'}};
+const bk=b=>b==='partial'?'part':b;
+const TAGS=[['middle-eastern','Middle Eastern'],['pakistani','Pakistani'],['indian','Indian'],['bangladeshi','Bangladeshi'],['south-indian','South Indian & Hyderabadi'],['biryani','Biryani & mandi'],['bbq','BBQ & kebabs'],['chaat','Chaat & street food'],['fusion','Desi fusion'],['sweets','Sweets & chai']];
+const TAGN=Object.fromEntries(TAGS);
+const CRAVE=[['biryani','Biryani'],['karahi','Karahi'],['nihari','Nihari'],['bbq','Kebabs & BBQ'],['halwa puri','Halwa puri'],['chaat','Chaat'],['dosa','Dosa'],['kacchi','Kacchi'],['pizza','Desi pizza'],['chai','Chai & sweets']];
+const ART={biryani:['#f4c26b','#e39a2d'],karahi:['#e9785a','#c5462a'],bbq:['#79b39b','#3f8a6e'],chaat:['#e8cf8a','#c9a24d'],dosa:['#8fbf9f','#4f8f6b'],nihari:['#d98c6a','#a9572f'],sweets:['#e9b8a0','#c98466'],pizza:['#9cc5b4','#5f9b84']};
+function kind(p){const t=(p.n+' '+p.k.join(' ')+' '+p.best.join(' ')).toLowerCase();
+ if(p.g==='me'){if(/kunafa|coffee|chai|honey|pastr/.test(t))return'sweets';if(/mandi|rice/.test(t))return'biryani';if(/manakish|pide|bakery/.test(t))return'pizza';if(/hummus|falafel/.test(t))return'chaat';return'bbq'}
+ if(/pizza/.test(t))return'pizza';if(/sweet|dessert|falooda|kulfi|coffee|chai wallah|scoop/.test(t))return'sweets';if(/dosa|idli|chettinad|tiffin/.test(t))return'dosa';
+ if(/nihari|haleem|paya/.test(t))return'nihari';if(/chaat|fuchka|pani puri|bhel/.test(t))return'chaat';if(/karahi/.test(t))return'karahi';
+ if(/bbq|kabab|kebab|tikka|boti|sizzl|chops|grill/.test(t)&&!/biryani/.test(p.n.toLowerCase()))return'bbq';if(/biryani|mandi|pulao|kacchi/.test(t))return'biryani';
+ return p.t.includes('bbq')?'bbq':'karahi'}
+function art(k,seed){const c=ART[k];const r=(seed*37)%360;return `<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="g${seed}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c[0]}"/><stop offset="1" stop-color="${c[1]}"/></linearGradient></defs><rect width="320" height="200" fill="url(#g${seed})"/><rect width="320" height="200" fill="url(#dots)"/><circle cx="${250-(seed%5)*20}" cy="${40+(seed%3)*14}" r="70" fill="#fff" opacity=".08"/><ellipse cx="160" cy="150" rx="140" ry="30" fill="#000" opacity=".08"/><use href="#d-${k}" x="40" y="30" width="240" height="150" transform="rotate(${(r%9)-4} 160 105)"/></svg>`}
+const hash=s=>{let h=7;for(const c of s)h=(h*31+c.charCodeAt(0))%9973;return h};
+
+/* time in Texas (Central) */
+function nowTX(){const f=new Intl.DateTimeFormat('en-US',{timeZone:'America/Chicago',weekday:'short',hour:'numeric',minute:'numeric',hourCycle:'h23'}).formatToParts(new Date());const g=t=>f.find(x=>x.type===t).value;return{d:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(g('weekday')),m:(+g('hour'))*60+(+g('minute'))}}
+const fmt=m=>{m=m%1440;const h=Math.floor(m/60),mi=m%60;return (h===0?12:h>12?h-12:h)+(mi?':'+String(mi).padStart(2,'0'):'')+(h<12?' AM':' PM')};
+function status(p){if(!p.hrs)return null;const n=nowTX();const today=p.hrs[n.d]||[],prev=p.hrs[(n.d+6)%7]||[];
+ for(const[o,c]of prev)if(c>1440&&n.m<c-1440)return{open:true,t:'Open · closes '+fmt(c)};
+ for(const[o,c]of today)if(n.m>=o&&n.m<c)return{open:true,t:'Open · closes '+fmt(c)};
+ const nx=today.find(([o])=>o>n.m);if(nx)return{open:false,t:'Closed · opens '+fmt(nx[0])};
+ for(let i=1;i<7;i++){const d=p.hrs[(n.d+i)%7];if(d&&d.length)return{open:false,t:'Closed · opens '+(i===1?'tomorrow ':['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][(n.d+i)%7]+' ')+fmt(d[0][0])}}
+ return{open:false,t:'Closed'}}
+const kfmt=n=>n>=1000?(n/1000).toFixed(n>=10000?0:1).replace('.0','')+'k':String(n);
+const rating=p=>p.r?`<span class="star">${p.r.toFixed(1)}${p.rc?` <small>(${kfmt(p.rc)})</small>`:''}</span>`:'<span class="small">No rating yet</span>';
+const CN={pakistani:'Pakistani',indian:'Indian',bangladeshi:'Bangladeshi','south-indian':'South Indian','middle-eastern':'Middle Eastern'};
+const sub=p=>[Object.keys(CN).filter(t=>p.t.includes(t)).map(t=>CN[t]).slice(0,2).join(' & ')||'Desi',p.city].join(' · ');
+const pill=p=>{const b=BADGE[bk(p.b)];return `<span class="pill"><i style="background:${b.c}">${b.i}</i>${b.s}</span>`};
+const ck=p=>['cert','full'].includes(bk(p.b))?`<svg class="ck" viewBox="0 0 16 16" role="img" aria-label="${BADGE[bk(p.b)].t}"><title>${BADGE[bk(p.b)].t}</title><circle cx="8" cy="8" r="8"/><path d="M4.5 8.2l2.2 2.2 4.6-4.8" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>`:'';
+const heart=p=>`<button class="heart" data-save="${esc(p.id)}" aria-pressed="${saved.has(p.id)}" aria-label="Save ${esc(p.n)}"><svg viewBox="0 0 24 24"><path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z"/></svg></button>`;
+function card(p,showBest){const st=status(p);const bt=showBest&&p.best.length?`<span class="best">Best ${esc(p.best[0].toLowerCase())}</span>`:'';
+ return `<div class="card"><a class="cl" href="#r-${esc(p.id)}"><div class="art">${art(kind(p),hash(p.id))}${bt}</div><div class="cb"><h3>${esc(p.n)}${ck(p)}</h3><div class="sub">${esc(sub(p))}${S.near&&p._d!=null?' · '+p._d.toFixed(1)+' mi':''}</div><div class="meta">${rating(p)}</div>${p.f&&/closed|not fully|disputed/i.test(p.f)?`<div class="warn">${esc(p.f.split(' — ')[0])}</div>`:''}</div></a>${heart(p)}</div>`}
+const inMetro=()=>P.filter(p=>p.m===S.metro);
+const score=p=>(p.r||3.6)*Math.log10((p.rc||20)+10)+({cert:1.2,full:1,part:0,unv:.2}[bk(p.b)])+(p.best.length?.8:0);
+const metroName=()=>S.metro==='dallas'?'Dallas–Fort Worth':'Greater Houston';
+const shortMetro=()=>S.metro==='dallas'?'Dallas':'Houston';
+
+function cityCenters(){const c={};for(const p of inMetro()){if(p.lat==null)continue;(c[p.city]??=[]).push(p)}const o={};for(const k in c){o[k]={lat:c[k].reduce((a,p)=>a+p.lat,0)/c[k].length,lng:c[k].reduce((a,p)=>a+p.lng,0)/c[k].length,n:c[k].length}}return o}
+const miles=(a,b)=>{const R=3959,t=Math.PI/180,dl=(b.lat-a.lat)*t,dg=(b.lng-a.lng)*t;const x=Math.sin(dl/2)**2+Math.cos(a.lat*t)*Math.cos(b.lat*t)*Math.sin(dg/2)**2;return 2*R*Math.asin(Math.sqrt(x))};
+
+function filtered(){let L=inMetro();const q=S.q.trim().toLowerCase();
+ if(q){const w=q.split(/\s+/);L=L.filter(p=>{const h=(p.n+' '+p.city+' '+p.k.join(' ')+' '+p.d+' '+p.t.map(t=>TAGN[t]).join(' ')+' '+p.best.join(' ')).toLowerCase();return w.every(x=>h.includes(x))})}
+ if(S.g)L=L.filter(p=>(p.g||'desi')===S.g);
+ if(S.halal==='strong')L=L.filter(p=>['cert','full'].includes(bk(p.b)));
+ if(S.halal==='cert')L=L.filter(p=>bk(p.b)==='cert');
+ if(S.tag)L=L.filter(p=>p.t.includes(S.tag));
+ if(S.rate)L=L.filter(p=>(p.r||0)>=4.3);
+ if(S.city)L=L.filter(p=>p.city===S.city);
+ const cc=cityCenters();const ctr=S.near&&cc[S.near];L.forEach(p=>p._d=ctr?miles(ctr,p):null);
+ const so={best:(a,b)=>score(b)-score(a),rating:(a,b)=>(b.r||0)-(a.r||0)||(b.rc||0)-(a.rc||0),reviews:(a,b)=>(b.rc||0)-(a.rc||0),near:(a,b)=>(a._d??99)-(b._d??99),name:(a,b)=>a.n.localeCompare(b.n)};
+ return L.sort(so[ctr&&S.sort==='best'?'near':S.sort]||so.best)}
+
+function home(){const B=(BEST[S.bg]||{});const dishes=Object.keys(B).filter(k=>B[k][S.metro]);const byId=Object.fromEntries(P.map(p=>[p.id,p]));
+ const cities=Object.entries(cityCenters()).sort((a,b)=>b[1].n-a[1].n);
+ const rk=(o,i)=>{const p=o.p;return `<a class="rk${i===0?' top':''}" href="#r-${esc(p.id)}"><span class="no">${i+1}</span><div class="th">${art(kind(p),hash(p.id))}</div><div class="ri"><b>${esc(p.n)}${ck(p)}</b><span class="sub">${esc(p.city)}</span>${rating(p)}${o.why?`<span class="why">${esc(o.why)}</span>`:''}</div></a>`};
+ $('#app').innerHTML=`<section class="intro"><div class="wrap"><h1>The best halal food in ${shortMetro()}</h1><p>Top 3 places for every dish, picked from ratings, review counts, menus and local food guides.</p>
+ <form class="sbox" id="hs" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="hq" type="search" placeholder="Search a dish, restaurant or city" aria-label="Search restaurants"><button>Search</button></form>
+ <div class="gt" role="group" aria-label="Food type"><button data-bg="desi" aria-pressed="${S.bg==='desi'}">Desi</button><button data-bg="me" aria-pressed="${S.bg==='me'}">Middle Eastern</button></div>
+ <div class="jump">${dishes.map((d,i)=>`<button data-jump="d${i}">${esc(d)}</button>`).join('')}</div></div></section>
+ <div class="wrap">${dishes.map((d,i)=>`<section class="blk dsh" id="d${i}"><div class="bh"><div><h2>Best ${esc(d)}</h2></div><a href="#explore" data-dq="${esc(d.split(' ')[0].toLowerCase())}">More</a></div><div class="rks">${B[d][S.metro].map(o=>({p:byId[o.id||o],why:o.why||''})).filter(o=>o.p).map(rk).join('')}</div><button class="sug" data-sug="${esc(d)}">Disagree? Suggest a place</button></section>`).join('')}
+ <section class="blk"><div class="bh"><div><h2>Browse by city</h2></div></div><div class="chips">${cities.map(([c,v])=>`<button class="chip" data-city="${esc(c)}">${esc(c)}<b>${v.n}</b></button>`).join('')}</div></section>
+ ${foot()}</div>`;
+ $('#hs').onsubmit=e=>{e.preventDefault();S.q=$('#hq').value;resetF(true);go('#explore')};
+}
+function resetF(keepQ){Object.assign(S,{g:'',open:false,halal:'any',tag:'',rate:false,city:'',sort:'best',near:'',shown:24});if(!keepQ)S.q=''}
+function foot(){return `<footer class="foot">Halal status, hours and menus can change. Please confirm with the restaurant before you go. Data from the Texas Halal Directory (texasmuslim.org), restaurant websites, Google and Yelp. Last updated ${esc(UPDATED)}. <a href="#about">How we check halal</a>. Map pins are approximate. Some locations © OpenStreetMap contributors (ODbL).</footer>`}
+
+function explore(isMap){S.view=isMap?'map':S.view==='map'&&!isMap?'list':S.view;
+ const cc=Object.keys(cityCenters()).sort();
+ $('#app').innerHTML=`<div class="bar"><div class="wrap"><form class="sbox" id="es" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="eq" type="search" value="${esc(S.q)}" placeholder="Dish, restaurant or city" aria-label="Search restaurants"></form>
+ <div class="fl"><button class="chip" id="fbt">Filters<b id="fbn"></b></button><select id="fg" aria-label="Food type"><option value="">Desi &amp; Middle Eastern</option><option value="desi">Desi only</option><option value="me">Middle Eastern only</option></select><button class="chip" id="fr" aria-pressed="${S.rate}">4.3+ stars</button></div><div class="fsh" id="fsh" hidden><div class="fpn"><h3>Filters</h3>
+ <select id="fh" aria-label="Halal level"><option value="any">Any halal level</option><option value="strong">Certified or fully halal</option><option value="cert">Certified only</option></select>
+ <select id="ft" aria-label="Cuisine"><option value="">All cuisines</option>${TAGS.map(t=>`<option value="${t[0]}">${esc(t[1])}</option>`).join('')}</select>
+ <select id="fc" aria-label="City"><option value="">All cities</option>${cc.map(c=>`<option>${esc(c)}</option>`).join('')}</select>
+ <select id="fn" aria-label="Distance from"><option value="">Near: anywhere</option>${cc.map(c=>`<option value="${esc(c)}">Near ${esc(c)}</option>`).join('')}</select>
+ <select id="fs" aria-label="Sort"><option value="best">Sort: best match</option><option value="rating">Highest rated</option><option value="reviews">Most reviewed</option><option value="near">Nearest</option><option value="name">A to Z</option></select><div class="fbtns"><button class="chip" id="fclr">Clear all</button><button class="chip pri" id="fdone">Show results</button></div></div></div></div></div>
+ <div class="wrap"><div class="cnt"><b id="cn"></b><div class="seg" role="group" aria-label="View"><button data-v="list" aria-pressed="${S.view!=='map'}">List</button><button data-v="map" aria-pressed="${S.view==='map'}">Map</button></div></div>
+ <div class="split ${S.view==='map'?'map':''}" id="split"><div class="list"><div class="grid" id="res"></div><button class="more" id="more" hidden>Show more</button></div>${S.view==='map'?'<div class="mapbox" id="mb"><svg id="msvg"></svg><span class="mapnote">Approximate locations</span><div class="mini" id="mini"></div></div>':''}</div>${foot()}</div>`;
+ $('#fh').value=S.halal;$('#ft').value=S.tag;$('#fc').value=S.city;$('#fn').value=S.near;$('#fs').value=S.sort;
+ const upd=()=>{S.shown=24;draw()};
+ $('#es').onsubmit=e=>{e.preventDefault();$('#eq').blur()};
+ $('#eq').oninput=e=>{S.q=e.target.value;upd()};
+ $('#fg').value=S.g;$('#fg').onchange=e=>{S.g=e.target.value;upd()};
+ $('#fr').onclick=e=>{S.rate=!S.rate;e.currentTarget.setAttribute('aria-pressed',S.rate);upd()};
+ $('#fh').onchange=e=>{S.halal=e.target.value;upd()};$('#ft').onchange=e=>{S.tag=e.target.value;upd()};$('#fc').onchange=e=>{S.city=e.target.value;upd()};
+ $('#fn').onchange=e=>{S.near=e.target.value;if(S.near)S.sort='near';$('#fs').value=S.sort;upd()};$('#fs').onchange=e=>{S.sort=e.target.value;upd()};
+ $('#more').onclick=()=>{S.shown+=24;draw()};
+ $('#fbt').onclick=()=>{$('#fsh').hidden=false;$('#fh').focus()};$('#fdone').onclick=()=>{$('#fsh').hidden=true};$('#fsh').onclick=e=>{if(e.target.id==='fsh')$('#fsh').hidden=true};
+ $('#fclr').onclick=()=>{resetF(true);$('#fsh').hidden=true;explore(S.view==='map')};
+ draw()}
+function draw(){const L=filtered();const nf=[S.halal!=='any',S.tag,S.city,S.near,S.sort!=='best'].filter(Boolean).length;if($('#fbn'))$('#fbn').textContent=nf?' '+nf:'';if($('#fdone'))$('#fdone').textContent=`Show ${L.length} places`;const on=[S.g&&(S.g==='me'?'Middle Eastern':'Desi'),S.rate&&'4.3+ stars',S.halal!=='any'&&(S.halal==='cert'?'certified':'certified or fully halal'),S.tag&&TAGN[S.tag],S.city,S.near&&'near '+S.near].filter(Boolean);
+ $('#cn').innerHTML=`${L.length} ${L.length===1?'place':'places'}${S.q?` for “${esc(S.q)}”`:''} <span class="small">${esc(on.join(' · '))}${on.length||S.q?' · <a href="#explore" id="clr">Clear</a>':''}</span>`;
+ const c=$('#clr');if(c)c.onclick=e=>{e.preventDefault();resetF();explore(S.view==='map')};
+ $('#res').innerHTML=L.length?L.slice(0,S.shown).map(p=>card(p,true)).join(''):`<div class="empty" style="grid-column:1/-1"><b>No places match</b>Try removing “Open now” or a filter, or search a different dish.</div>`;
+ $('#more').hidden=L.length<=S.shown;
+ if($('#msvg'))mapDraw(L)}
+function mapDraw(L){L=L.filter(p=>p.lat!=null);const s=$('#msvg');const all=inMetro().filter(p=>p.lat!=null);const W=s.clientWidth||600,H=s.clientHeight||500;
+ const la=all.map(p=>p.lat),lo=all.map(p=>p.lng);let a0=Math.min(...la),a1=Math.max(...la),o0=Math.min(...lo),o1=Math.max(...lo);
+ const k=Math.cos((a0+a1)/2*Math.PI/180);const pad=36;const sc=Math.min((W-2*pad)/((o1-o0)*k||1),(H-2*pad-70)/((a1-a0)||1));
+ const cx=(o0+o1)/2,cy=(a0+a1)/2;const X=g=>W/2+(g-cx)*k*sc,Y=t=>(H-70)/2+pad/2-(t-cy)*sc;
+ const cc=Object.entries(cityCenters()).sort((a,b)=>b[1].n-a[1].n);const lab=[];
+ const labels=cc.slice(0,W<520?6:12).filter(([c,v])=>{const x=X(v.lng),y=Y(v.lat);if(lab.some(l=>Math.abs(l[0]-x)<80&&Math.abs(l[1]-y)<22))return false;lab.push([x,y]);return true});
+ let g=`<rect width="${W}" height="${H}" fill="transparent"/>`;
+ for(let i=1;i<5;i++)g+=`<circle cx="${X(cc[0][1].lng)}" cy="${Y(cc[0][1].lat)}" r="${i*Math.min(W,H)/7}" fill="none" stroke="var(--line)" stroke-dasharray="3 6"/>`;
+ g+=labels.map(([c,v])=>`<text x="${X(v.lng)}" y="${Y(v.lat)-14}" text-anchor="middle" font-size="13" font-weight="700" fill="var(--mut)" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px">${esc(c)}</text>`).join('');
+ const ids=new Set(L.map(p=>p.id));
+ g+=all.filter(p=>!ids.has(p.id)).map(p=>`<circle cx="${X(p.lng)}" cy="${Y(p.lat)}" r="4" fill="var(--line)"/>`).join('');
+ g+=L.map(p=>{const b=BADGE[bk(p.b)];const sel=S.sel===p.id;return `<g class="pin" data-pin="${esc(p.id)}" tabindex="0" role="button" aria-label="${esc(p.n)}"><circle cx="${X(p.lng)}" cy="${Y(p.lat)}" r="${sel?11:7.5}" fill="${b.c}" stroke="#fff" stroke-width="2.5"/></g>`}).join('');
+ s.setAttribute('viewBox',`0 0 ${W} ${H}`);s.innerHTML=g;
+ const sp=L.find(p=>p.id===S.sel);$('#mini').innerHTML=sp?card(sp):`<div class="small" style="background:var(--sf);padding:8px 12px;border-radius:10px;display:inline-block">Tap a pin to preview. Colours show halal level.</div>`}
+
+function collection(id){const L=inMetro();let title,desc,list,showBest=false;
+ if(id==='best'){title=`Best by dish in ${shortMetro()}`;desc='One winner per dish, picked by checking ratings, review counts and each menu.';list=L.filter(p=>p.best.length);showBest=true}
+ else if(id==='strong'){title='Certified & fully halal';desc='A certifier lists them, or the restaurant says everything it serves is halal.';list=L.filter(p=>['cert','full'].includes(bk(p.b)))}
+ else if(id==='new'){title='New to the guide';desc='Recently found halal desi spots. We have not checked their hours or menus yet, so call ahead.';list=L.filter(p=>p.col.includes('new'))}
+ else if(id==='iftar'){title='Iftar & big groups';desc='Roomy places and buffets that handle Ramadan iftars, dawats and family nights.';list=L.filter(p=>p.col.includes('iftar'))}
+ else if(TAGN[id]){title=TAGN[id];desc=`${TAGN[id]} spots across ${metroName()}.`;list=L.filter(p=>p.t.includes(id))}
+ else return go('#home');
+ list.sort((a,b)=>score(b)-score(a));
+ $('#app').innerHTML=`<div class="wrap"><section class="blk"><div class="bh"><div><a href="#home" class="small">← Home</a><h2 style="font-size:clamp(28px,4vw,40px);margin-top:6px">${esc(title)}</h2><p>${esc(desc)} ${list.length} places.</p></div></div><div class="grid">${list.map(p=>card(p,showBest)).join('')||'<div class="empty"><b>Nothing here yet</b>Switch metro at the top.</div>'}</div></section>${foot()}</div>`}
+function savedV(){const L=P.filter(p=>saved.has(p.id));
+ $('#app').innerHTML=`<div class="wrap"><section class="blk"><div class="bh"><div><h2 style="font-size:clamp(28px,4vw,40px)">Saved</h2><p>Your places to try, kept on this device.</p></div>${L.length?'<button class="chip" id="shr">Copy list</button>':''}</div><div class="grid">${L.map(p=>card(p)).join('')}</div>${L.length?'':'<div class="empty"><b>Nothing saved yet</b>Tap the heart on any restaurant to keep it here.</div>'}</section>${foot()}</div>`;
+ const b=$('#shr');if(b)b.onclick=()=>copy(L.map(p=>`${p.n} (${p.city}) ${p.a}${p.ph?' · '+p.ph:''}`).join('\n'),'List copied')}
+function about(){$('#app').innerHTML=`<div class="wrap about"><h1>How we check halal</h1><p>Every restaurant gets one of four badges, based on what the restaurant, a halal certifier or a third-party listing says. We show the evidence on each restaurant page so you can decide for yourself.</p>
+ <div class="lvls">${Object.values(BADGE).map(b=>`<div><i style="background:${b.c}">${b.i}</i><span><b>${b.t}</b><br><span class="small">${esc(b.d)}</span></span></div>`).join('')}</div>
+ <h3>Where the information comes from</h3><p>The restaurant list starts from the Texas Halal Directory by Texas Muslim. Each place was then checked against its own website, menu and social pages, plus Google and Yelp ratings. Closed places and hookah lounges are left out. Grocery stores are not included.</p>
+ <h3>Desi only</h3><p>This guide covers Pakistani, Indian, Bangladeshi and Indo-Pak restaurants, plus desi fusion and sweet shops, within about 60 miles of Dallas and Houston.</p>
+ <h3>See something wrong?</h3><p>Open the restaurant and tap “Report a change”. Halal status, hours and menus change, so please confirm with the restaurant before you go.</p>${foot()}</div>`}
+
+function detail(id){const p=P.find(x=>x.id===id);if(!p){closeSheet();return}
+ if(p.m!==S.metro){S.metro=p.m;store.set('metro',S.metro);segs()}
+ const b=BADGE[bk(p.b)],st=status(p),n=nowTX();const q=encodeURIComponent(p.n+' '+p.a);
+ const D=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+ const hrs=p.hrs?`<table class="hr">${[1,2,3,4,5,6,0].map(d=>`<tr class="${d===n.d?'now':''}"><td>${D[d]}</td><td>${(p.hrs[d]||[]).length?p.hrs[d].map(([o,c])=>fmt(o)+' – '+fmt(c)).join(', '):'Closed'}</td></tr>`).join('')}</table>`:p.ht?`<p>${esc(p.ht)}</p>`:'<p class="small">Hours not listed. Call ahead.</p>';
+ const ic={dir:'<path d="M12 21s-7-6.3-7-12a7 7 0 0 1 14 0c0 5.7-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/>',call:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',menu:'<path d="M6 3h12v18H6zM9 8h6M9 12h6M9 16h4"/>',web:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',ig:'<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/>',yelp:'<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/>',fb:'<path d="M15 3h-3a4 4 0 0 0-4 4v3H6v4h2v7h4v-7h3l1-4h-4V7a1 1 0 0 1 1-1h2z"/>',save:'<path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z"/>',share:'<circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.2 11l7.6-4M8.2 13l7.6 4"/>'};
+ const A=(k,href,label,cls='')=>`<a ${cls?`class="${cls}"`:''} href="${esc(href)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24">${ic[k]}</svg>${label}</a>`;
+ const acts=[A('dir','https://www.google.com/maps/search/?api=1&query='+q,'Directions','pri'),p.ph?A('call','tel:'+p.ph.replace(/[^\d+]/g,''),'Call'):'',p.l.menu?A('menu',p.l.menu,'Menu'):'',p.l.web&&p.l.web!==p.l.menu?A('web',p.l.web,'Website'):'',p.l.ig?A('ig',p.l.ig,'Instagram'):'',p.l.yelp?A('yelp',p.l.yelp,'Yelp'):(!p.l.ig&&p.l.fb?A('fb',p.l.fb,'Facebook'):''),
+  `<button data-save="${esc(p.id)}" aria-pressed="${saved.has(p.id)}"><svg viewBox="0 0 24 24" style="${saved.has(p.id)?'fill:var(--chili);stroke:var(--chili)':''}">${ic.save}</svg>${saved.has(p.id)?'Saved':'Save'}</button>`,`<button id="dsh"><svg viewBox="0 0 24 24">${ic.share}</svg>Share</button>`].join('');
+ $('#panel').innerHTML=`<div class="ph">${art(kind(p),hash(p.id))}<button class="x" id="dx" aria-label="Close">×</button></div><div class="pb">
+ <h2 id="dn">${esc(p.n)} ${ck(p).replace('class="ck"','class="ck" style="width:22px;height:22px;vertical-align:2px"')}</h2><div class="sub" style="margin-top:4px;white-space:normal">${esc(sub(p))}${(x=>x?' · '+esc(x):'')(p.t.filter(t=>!['pakistani','indian','bangladeshi','south-indian','middle-eastern'].includes(t)).map(t=>TAGN[t]).slice(0,2).join(', '))}</div>
+ <div class="meta" style="margin-top:8px;font-size:15px">${p.r?`<span class="star">${p.r.toFixed(1)} <small>${p.rc?p.rc.toLocaleString()+' ':''}${esc(p.rs||'Google')} reviews</small></span>`:'<span class="small">No rating yet</span>'}</div>
+ ${p.best.length?`<div class="dish" style="margin-top:10px"><span style="background:var(--saf);color:#2b1700">Best in ${shortMetro()} for ${esc(p.best.map(x=>x.toLowerCase()).join(', ').replace(/, ([^,]*)$/,' and $1'))}</span></div>`:''}
+ <div class="acts">${acts}</div>${p.ph?`<p class="small">Phone: ${esc(p.ph)}</p>`:''}
+ ${p.f?`<h4>Heads up</h4><div class="note">${esc(p.f)}</div>`:''}
+ ${p.k.length?`<h4>What to order</h4><div class="dish">${p.k.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`:''}
+ ${p.d?`<h4>About</h4><p>${esc(p.d)}</p>`:''}
+ <h4>Halal details</h4><div class="hal"><div class="lv"><i style="background:${b.c};width:22px;height:22px;border-radius:50%;display:grid;place-items:center;color:#fff;font-style:normal;font-size:12px">${b.i}</i>${b.t}</div><p>${esc(b.d)}</p>${p.h?`<p><b style="color:var(--ink)">What we found:</b> ${esc(p.h)}</p>`:''}${p.src?`<p><a href="${esc(p.src)}" target="_blank" rel="noopener">Directory listing</a></p>`:''}</div>
+ <h4>Hours</h4>${hrs}
+ <h4>Address</h4><p>${esc(p.a)}</p>
+ <div class="rep" style="margin-top:22px"><button class="chip" id="rp">Report a change</button><div id="rpf" hidden style="margin-top:10px"><textarea id="rpt" aria-label="What changed">${esc(p.n)} (${esc(p.city)}): </textarea><button class="chip" id="rpc" style="margin-top:8px">Copy report</button><p class="small">Copy this and send it to the site owner.</p></div></div>
+ </div>`;
+ $('#sheet').hidden=false;document.body.style.overflow='hidden';$('#dx').focus();
+ $('#dx').onclick=closeSheet;$('#dsh').onclick=()=>copy(p.n+' · '+p.a+(p.ph?' · '+p.ph:'')+'\n'+location.href.split('#')[0]+'#r-'+p.id,'Link copied');
+ $('#rp').onclick=()=>{$('#rpf').hidden=false;$('#rpt').focus()};$('#rpc').onclick=()=>copy($('#rpt').value,'Report copied')}
+function suggest(dish){$('#panel').innerHTML=`<div class="pb"><button class="x" id="dx" aria-label="Close" style="position:static;float:right">×</button><h2 id="dn">Best ${esc(dish)} in ${shortMetro()}</h2><p class="small" style="margin:8px 0 14px">Think we missed the best one? Tell us the place and why. Rankings use Google ratings weighted by review count, community recommendations and local press.</p><div class="rep"><textarea id="sgt" aria-label="Your suggestion">Best ${esc(dish)} in ${shortMetro()}: </textarea><button class="chip pri" id="sgc" style="margin-top:10px">Copy suggestion</button><p class="small">Copy this and send it to the site owner.</p></div></div>`;$('#sheet').hidden=false;$('#dx').onclick=()=>{$('#sheet').hidden=true};$('#sgc').onclick=()=>copy($('#sgt').value,'Suggestion copied');$('#sgt').focus()}
+function closeSheet(){$('#sheet').hidden=true;document.body.style.overflow='';if(location.hash.startsWith('#r-'))history.replaceState(null,'',lastMain)}
+function copy(t,msg){navigator.clipboard?.writeText(t).then(()=>toast(msg),()=>toast('Copy not allowed here'))}
+function toast(m){const d=document.createElement('div');d.className='toast';d.textContent=m;document.body.append(d);setTimeout(()=>d.remove(),1800)}
+function segs(){document.querySelectorAll('.mpm [data-m]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===S.metro));$('#mpn').textContent=shortMetro()}
+function go(h){if(location.hash===h)route();else location.hash=h}
+function route(keepSheet){const h=location.hash||'#home';
+ if(h.startsWith('#r-')){if(!$('#app').dataset.v)renderMain(lastMain);detail(h.slice(3));return}
+ if(!keepSheet&&!$('#sheet').hidden){$('#sheet').hidden=true;document.body.style.overflow=''}
+ lastMain=h;renderMain(h)}
+function renderMain(h){$('#app').dataset.v=h;const v=h.slice(1);
+ document.querySelectorAll('.nav a,.tabs a').forEach(a=>a.getAttribute('href')===h||(h.startsWith('#c-')&&a.getAttribute('href')==='#home')?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ if(v==='explore')explore(false);else if(v==='map'){S.view='map';explore(true)}else if(v==='saved')savedV();else if(v==='about')about();else if(v.startsWith('c-'))collection(v.slice(2));else home();
+ window.scrollTo({top:0})}
+document.addEventListener('click',e=>{const sv=e.target.closest('[data-save]');if(sv){e.preventDefault();e.stopPropagation();const id=sv.dataset.save;saved.has(id)?saved.delete(id):saved.add(id);store.set('saved',[...saved]);document.querySelectorAll(`[data-save="${CSS.escape(id)}"]`).forEach(b=>{b.setAttribute('aria-pressed',saved.has(id));const s=b.querySelector('svg');if(b.classList.contains('heart'))return;s.style.cssText=saved.has(id)?'fill:var(--chili);stroke:var(--chili)':'';b.lastChild.textContent=saved.has(id)?'Saved':'Save'});toast(saved.has(id)?'Saved':'Removed');return}
+ const mb=e.target.closest('#mpb');if(mb){const o=$('#mpm').hidden;$('#mpm').hidden=!o;mb.setAttribute('aria-expanded',o);return}
+ if(!e.target.closest('#mpm'))$('#mpm').hidden=true;
+ const m=e.target.closest('.mpm [data-m]');if(m){$('#mpm').hidden=true;S.metro=m.dataset.m;store.set('metro',S.metro);segs();S.city='';S.near='';S.sel=null;renderMain(lastMain);return}
+ const v=e.target.closest('.cnt [data-v]');if(v){S.view=v.dataset.v;go(S.view==='map'?'#map':'#explore');return}
+ const sg=e.target.closest('[data-sug]');if(sg){suggest(sg.dataset.sug);return}
+ const bg=e.target.closest('[data-bg]');if(bg){S.bg=bg.dataset.bg;home();return}
+ const jp=e.target.closest('[data-jump]');if(jp){document.getElementById(jp.dataset.jump)?.scrollIntoView({behavior:'smooth'});return}
+ const dq=e.target.closest('[data-dq]');if(dq){resetF();S.q=dq.dataset.dq;S.g=S.bg;}
+ const cq=e.target.closest('[data-q]');if(cq){resetF();S.q=cq.dataset.q;go('#explore');return}
+ const ct=e.target.closest('[data-city]');if(ct){resetF();S.city=ct.dataset.city;go('#explore');return}
+
+ const pin=e.target.closest('[data-pin]');if(pin){S.sel=pin.dataset.pin;mapDraw(filtered());return}
+ if(e.target===$('#sheet'))closeSheet()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#sheet').hidden)closeSheet();const pin=e.target.closest?.('[data-pin]');if(pin&&(e.key==='Enter'||e.key===' ')){e.preventDefault();S.sel=pin.dataset.pin;mapDraw(filtered())}});
+window.addEventListener('hashchange',()=>route());
+const ro=new ResizeObserver(()=>{if($('#msvg'))mapDraw(filtered())});ro.observe(document.body);
+segs();
+fetch('data.json').then(r=>r.json()).then(d=>{P=d.places;BEST=d.best||{};UPDATED=new Date(d.updated+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});route()}).catch(()=>{$('#app').innerHTML='<div class="wrap empty"><b>Could not load restaurants</b>Please reload the page.</div>'});
+}
+</script>
+</body>
+</html>
