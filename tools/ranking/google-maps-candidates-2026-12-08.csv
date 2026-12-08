@@ -1,0 +1,294 @@
+area,cat,name,rating,reviews,type,addr,in_guide,halal_evidence
+dallas,Biryani,Royal Darbar Pakistani & Indian Fusion C,4.9,207,Pakistani,11453 Harry Hines Blvd S,False,True
+dallas,Biryani,Cloud Naan | Richardson,4.7,947,Halal,888 S Greenville Ave Ste,True,True
+dallas,Biryani,Karahi Point Dallas,4.7,1784,Pakistani,2432 Preston Rd,True,True
+dallas,Biryani,Lyari Cafe Finest Pakistani/Indian Halal,4.4,1933,Pakistani,11641 Harry Hines Blvd #,True,True
+dallas,Biryani,Halal Fusionz,4.9,42,Halal,1499 Regal Row Ste 112,False,True
+dallas,Biryani,Famous Tandoori,4.5,406,Halal,3245 Main St #251,False,True
+dallas,Biryani,Shaahi Biryani,4.4,619,Halal,3421 E Renner Rd Ste 110,True,True
+houston,Biryani,Rizwan Biryani (Desi Kitchen),4.5,813,Biryani,6678 S Texas 6 STE-2,False,False
+houston,Biryani,Angara Kabab & Karahi,4.5,1385,Indian,5901 Hillcroft St Ste A-,False,False
+houston,Biryani,Karahi Point Houston,4.8,4575,Pakistani,12000 Southwest Fwy,True,True
+houston,Biryani,Cafe Taj Indo Pak Restaurant,4.8,849,Pakistani,10730 W Bellfort Ave,True,True
+houston,Biryani,A&N's Halal Kitchen,4.9,2006,Halal,12925 W Bellfort Ave,False,True
+houston,Biryani,Spice Korner,4.7,549,Pakistani,26440 FM 1093 Ste 413,True,True
+houston,Biryani,Persis Biryani Indian Grill,4.7,203,Modern Indi,1460 Eldridge Pkwy ste#1,True,True
+dallas,Nihari,Royal Darbar Pakistani & Indian Fusion C,4.9,207,Pakistani,11453 Harry Hines Blvd S,False,True
+dallas,Nihari,Lyari Cafe Finest Pakistani/Indian Halal,4.4,1933,Pakistani,11641 Harry Hines Blvd #,True,True
+dallas,Nihari,Karahi Point Dallas,4.7,1784,Pakistani,2432 Preston Rd,True,True
+dallas,Nihari,AL Kabob Grill & Cafe,4.0,1180,Pakistani,11357 Harry Hines Blvd,False,True
+dallas,Nihari,Halal Fusionz,4.9,42,Halal,1499 Regal Row Ste 112,False,True
+dallas,Nihari,CAFE LAZIZ,3.8,578,Halal,9203 Skillman St #108,True,True
+houston,Nihari,A&N's Halal Kitchen,4.9,2006,Halal,12925 W Bellfort Ave,False,True
+houston,Nihari,Javed Nihari Restaurant,4.6,1658,Pakistani,14631 Beechnut St STE A,True,True
+houston,Nihari,Karahi Point Houston,4.8,4575,Pakistani,12000 Southwest Fwy,True,True
+houston,Nihari,Lasbela Restaurant & Catering,4.8,4424,Pakistani,13849 Southwest Fwy,False,True
+houston,Nihari,Kandahari,4.6,1055,Afghani,5626 Hillcroft Ave,False,True
+houston,Nihari,Bismillah Restaurant & Cafe,4.2,2110,Pakistani,5696 Hillcroft St,True,True
+dallas,Karahi,Karahi Point Dallas,4.7,1784,Pakistani,2432 Preston Rd,True,True
+dallas,Karahi,Royal Darbar Pakistani & Indian Fusion C,4.9,207,Pakistani,11453 Harry Hines Blvd S,False,True
+dallas,Karahi,Lyari Cafe Finest Pakistani/Indian Halal,4.4,1933,Pakistani,11641 Harry Hines Blvd #,True,True
+dallas,Karahi,Halal Fusionz,4.9,42,Halal,1499 Regal Row Ste 112,False,True
+dallas,Karahi,CAFE LAZIZ,3.8,578,Halal,9203 Skillman St #108,True,True
+dallas,Karahi,Cloud Naan | Richardson,4.7,947,Halal,888 S Greenville Ave Ste,True,True
+houston,Karahi,Karahi Point Houston,4.8,4575,Pakistani,12000 Southwest Fwy,True,True
+houston,Karahi,Karahi Boys,4.7,6880,Pakistani,16535 Lexington Blvd Ste,True,True
+houston,Karahi,Angara Kabab & Karahi,4.5,1385,Indian,5901 Hillcroft St Ste A-,False,False
+houston,Karahi,Kandahari,4.6,1055,Afghani,5626 Hillcroft Ave,False,True
+houston,Karahi,Lasbela Restaurant & Catering,4.8,4424,Pakistani,13849 Southwest Fwy,False,True
+houston,Karahi,A&N's Halal Kitchen,4.9,2006,Halal,12925 W Bellfort Ave,False,True
+dallas,Kebabs & BBQ,BK Khan BBQ,4.6,4662,Pakistani,13608 Midway Rd,True,True
+dallas,Kebabs & BBQ,AL Kabob Grill & Cafe,4.0,1180,Pakistani,11357 Harry Hines Blvd,False,True
+dallas,Kebabs & BBQ,Flaming Bites,4.7,183,Halal,1002 Webb Chapel Rd,False,True
+dallas,Kebabs & BBQ,Lahori Kabab Halal,4.1,880,Pakistani,6832 Coit Rd,False,True
+dallas,Kebabs & BBQ,Beba BBQ (ZABIHA HALAL),4.3,972,Barbecue,3648 Old Denton Rd,False,True
+dallas,Kebabs & BBQ,BBQ KING,4.0,1783,Pakistani,3112 N Jupiter Rd #307,False,True
+dallas,Kebabs & BBQ,Lyari Cafe Finest Pakistani/Indian Halal,4.4,1933,Barbecue,11641 Harry Hines Blvd #,True,True
+dallas,Kebabs & BBQ,BBQ KING EXPRESS PLANO,4.4,342,Barbecue,6900 Alma Dr ste100,False,False
+houston,Kebabs & BBQ,Khan BBQ & Grill,4.6,1152,Barbecue,17001 W Little York Rd,True,True
+houston,Kebabs & BBQ,Bar BQ Village Halal Pakistani Restauran,4.1,692,Barbecue,17118 W Little York Rd S,False,True
+houston,Kebabs & BBQ,Stafford Kabab and Grill,4.7,215,Pakistani,4133 S Main St A,False,True
+houston,Kebabs & BBQ,DDK Kabab and Grill,4.5,1588,Barbecue,11797 S Texas 6,False,False
+houston,Kebabs & BBQ,Karahi Point Houston,4.8,4575,Pakistani,12000 Southwest Fwy,True,True
+dallas,Halwa puri,Lyari Cafe Finest Pakistani/Indian Halal,4.4,1933,Pakistani,11641 Harry Hines Blvd #,True,True
+dallas,Halwa puri,Lal Qila Restaurant (ZABIHA HALAL),4.2,498,Pakistani,3044 Old Denton Rd Apt 1,True,True
+dallas,Halwa puri,Lahori Kabab Halal,4.1,880,Pakistani,6832 Coit Rd,False,True
+dallas,Halwa puri,AL Kabob Grill & Cafe,4.0,1180,Pakistani,11357 Harry Hines Blvd,False,True
+dallas,Halwa puri,Al Markaz Groceries And Restaurant,4.1,4092,Pakistani,1205 W Trinity Mills Rd ,False,True
+dallas,Halwa puri,Cafe de Khan - Murphy,4.4,854,Pakistani,410 W Farm To Market 544,False,True
+houston,Halwa puri,A&N's Halal Kitchen,4.9,2006,Halal,12925 W Bellfort Ave,False,True
+houston,Halwa puri,Bismillah Restaurant & Cafe,4.2,2110,Pakistani,5696 Hillcroft St,True,True
+houston,Halwa puri,Savoy Restaurant,4.5,4670,Pakistani,11246 S Wilcrest Dr 145 ,False,True
+houston,Halwa puri,Lasbela Restaurant & Catering,4.8,4424,Pakistani,13849 Southwest Fwy,False,True
+houston,Halwa puri,Chai Khana Grill,4.5,693,Pakistani,7201 Harwin Dr. Ste B,True,True
+dallas,Chaat,Lyari Cafe Finest Pakistani/Indian Halal,4.4,1933,Pakistani,11641 Harry Hines Blvd #,True,True
+dallas,Chaat,Karahi Point Dallas,4.7,1784,Pakistani,2432 Preston Rd,True,True
+dallas,Chaat,Famous Tandoori,4.5,406,Halal,3245 Main St #251,False,True
+dallas,Chaat,Flaming Bites,4.7,183,Halal,1002 Webb Chapel Rd,False,True
+dallas,Chaat,Halal Fusionz,4.9,42,Halal,1499 Regal Row Ste 112,False,True
+dallas,Chaat,O' Desi aroma,3.9,1323,Indian,8448 Parkwood Blvd #500,False,False
+houston,Chaat,Bismillah Restaurant & Cafe,4.2,2110,Pakistani,5696 Hillcroft St,True,True
+houston,Chaat,Cafe Taj Indo Pak Restaurant,4.8,849,Pakistani,10730 W Bellfort Ave,True,True
+houston,Chaat,Chai Khana Grill,4.5,693,Pakistani,7201 Harwin Dr. Ste B,True,True
+houston,Chaat,Spice Korner,4.7,549,Pakistani,26440 FM 1093 Ste 413,True,True
+houston,Chaat,Kohinoor Restaurant,4.4,905,Halal,20423 Kuykendahl Rd Ste ,False,True
+houston,Chaat,Chai Shai,4.3,448,Pakistani,6632 Southwest Fwy,False,True
+dallas,Haleem,Lyari Cafe Finest Pakistani/Indian Halal,4.4,1933,Pakistani,11641 Harry Hines Blvd #,True,True
+dallas,Haleem,Deccan Grill Express Plano,4.2,976,Indian,909 W Spring Creek Pkwy ,False,False
+dallas,Haleem,Al Markaz Groceries And Restaurant,4.1,4092,Pakistani,1205 W Trinity Mills Rd ,False,True
+dallas,Haleem,Biryani Bistro,4.1,973,Halal,9456 N MacArthur Blvd,False,True
+dallas,Haleem,Deccan Grill - Irving,3.7,1805,Halal,535 W Airport Fwy #104,True,True
+dallas,Haleem,Zaiqa House (HMS zabiha Halal),4.4,179,Restaurant,1709 Belt Line Rd,False,True
+houston,Haleem,Bismillah Restaurant & Cafe,4.2,2110,Pakistani,5696 Hillcroft St,True,True
+houston,Haleem,Lasbela Restaurant & Catering,4.8,4424,Pakistani,13849 Southwest Fwy,False,True
+houston,Haleem,Angara Kabab & Karahi,4.5,1385,Indian,5901 Hillcroft St Ste ,False,False
+houston,Haleem,Rizwan Biryani (Desi Kitchen),4.5,813,Biryani,6678 S Texas 6 STE-2,False,False
+houston,Haleem,Ammi's Kitchen & Grill,4.4,531,Pakistani,9440 Louetta Rd Ste 12,False,True
+houston,Haleem,Cypress Biryani & More,4.8,88,Pakistani,,False,True
+dallas,Bangladeshi,Chameli Restaurant,4.1,1159,Bangladeshi,201 S Greenville Ave,True,True
+dallas,Bangladeshi,Karahi Point Dallas,4.7,1784,Pakistani,2432 Preston Rd,True,True
+dallas,Bangladeshi,Chandni Chowk Grill & Ice Cream,4.7,1654,Bangladeshi,918 E Harwood Rd Ste F,False,True
+dallas,Bangladeshi,Rakhi's Kitchen,4.2,158,Bengali,1837 W Frankford Rd,True,True
+houston,Bangladeshi,BD Halal Restaurant,3.1,55,Bangladeshi,622 FM1959,True,True
+houston,Bangladeshi,Bangla Kitchen & Sweets,4.4,55,Bengali,11102 S Texas 6 Ste 112,True,True
+houston,Bangladeshi,All Bengal,4.1,656,Bangladeshi,13438 Bellaire Blvd,True,True
+houston,Bangladeshi,Bengal Cafe,4.0,309,Bangladeshi,5901 Hillcroft St,True,True
+dallas,Dosa & South Indian,Kuppanna's Thiru Kuppusamy Unavagam - So,4.7,4523,South India,7447 N MacArthur Blvd St,False,False
+dallas,Dosa & South Indian,Chennai Cafe Frisco,4.0,4320,South India,3301 Preston Rd #8,False,False
+dallas,Dosa & South Indian,"Onestop India Restaurant, HMS Halal cert",4.3,981,South India,208 W Farm To Market 544,True,True
+dallas,Dosa & South Indian,Kuppanna,4.7,6480,South India,1301 Custer Rd #510a,False,False
+houston,Dosa & South Indian,Kumar's,4.0,1517,South India,8383 Westheimer Rd #168,True,True
+houston,Dosa & South Indian,Hashtag India,4.1,1341,South India,5727 Westheimer Rd Ste E,True,True
+houston,Dosa & South Indian,VISHALA RESTAURANT,4.9,914,South India,9406 S Texas 6,False,False
+houston,Dosa & South Indian,bonsouth Indian restaurant,4.9,634,South India,4899 Hwy 6 #111D,False,False
+houston,Dosa & South Indian,"RUCHI'S INDIAN CUISINE | Houston, TX",4.7,759,South India,10618 Clay Rd,False,False
+houston,Dosa & South Indian,Shri Balaji Bhavan,4.0,1326,South India,5655 Hillcroft St,False,False
+houston,Dosa & South Indian,The Indian Deck,4.8,770,South India,17375 TX-249 Unit-2K,False,False
+houston,Dosa & South Indian,Simply South Houston,4.5,431,South India,24600 Katy Fwy #1020,False,False
+dallas,Desi sweets,Bombay Sweets & Snacks,4.3,564,Indian swee,934 W Airport Fwy,False,True
+dallas,Desi sweets,Royal Sweets and Fast Foods,3.1,740,Indian,3829 Spring Creek Pkwy,False,True
+dallas,Desi sweets,Royal Sweets,3.6,445,Indian swee,524 W Belt Line Rd,False,True
+dallas,Desi sweets,Gwalia Sweets and Restaurant - Frisco,4.3,1972,Indian,5266 Independence Pkwy S,False,True
+dallas,Desi sweets,Safrani Sweets,4.7,276,Sweets and ,206 N Greenville Ave,False,True
+houston,Desi sweets,Bombay Sweets,3.9,2530,Indian,5827 Hillcroft Ave,True,True
+houston,Desi sweets,Raja Sweets,4.1,1153,Indian,5667 Hillcroft Ave,False,True
+houston,Desi sweets,Al Rehmat Sweets & Confectionary,4.2,543,Halal,15550 W Airport Blvd Ste,False,True
+houston,Desi sweets,Masala Munchies,4.4,76,Indian swee,6692 Southwest Fwy Ste A,False,True
+houston,Desi sweets,Standard Sweets & Restaurant,3.9,266,Bangladeshi,11102 S Texas 6 Ste 112,True,True
+dallas,Falooda & kulfi,Chandni Chowk Grill & Ice Cream,4.7,1654,Ice Cream,918 E Harwood Rd Ste F,False,True
+dallas,Falooda & kulfi,Al Markaz Groceries And Restaurant,4.1,4092,Pakistani,1205 W Trinity Mills R,False,True
+dallas,Falooda & kulfi,Agha Juice,4.0,100,Pakistani,2040 Spring Creek Pkwy,False,True
+dallas,Falooda & kulfi,Halal Fusionz,4.9,42,Halal,1499 Regal Row Ste 112,False,True
+dallas,Falooda & kulfi,Kwality Ice Cream & Bakery,4.1,1506,Ice Cream,8600 N MacArthur Blvd ,False,True
+dallas,Falooda & kulfi,Karahi Point Dallas,4.7,1784,Pakistani,2432 Preston Rd,True,True
+dallas,Falooda & kulfi,Kaurina's Kulfi,3.4,61,Manufacture,4434 McEwen Rd,False,True
+houston,Falooda & kulfi,Falooda Fiesta,4.7,282,Ice Cream,8931 Fry Rd Ste 600,False,True
+houston,Falooda & kulfi,Kwality Ice Cream,4.4,783,Ice Cream,5636 Hillcroft St,False,True
+houston,Falooda & kulfi,Alpha Dessert Juice Cafe Wilcrest,4.0,179,Ice Cream,11246 S Wilcrest Dr,False,True
+houston,Falooda & kulfi,Baloch Grill & Dessert,4.5,709,Ice Cream,403 Hwy 6 E,False,True
+houston,Falooda & kulfi,Kwality Ice Cream,4.8,948,Ice Cream,10310 W Grand Pkwy S #10,False,True
+houston,Falooda & kulfi,Alpha Dessert Juice Cafe Hillcroft,4.1,1644,Ice Cream,5711 Hillcroft Ave Ste C,False,True
+houston,Falooda & kulfi,Alpha Dessert Juice Cafe Sugar Land,4.5,464,Dessert sho,1531 Hwy 6 #140,False,True
+houston,Falooda & kulfi,Kwality Ice Cream,4.4,1198,Ice Cream,13425 University Blvd St,False,True
+dallas,Chai,Karak Tea Bakery & Cafe,4.6,730,Coffee shop,1820 Coit Rd #138,False,True
+dallas,Chai,Mutabak Karak Richardson,4.7,270,Restaurant,1057 S Sherman St ste 11,False,True
+dallas,Chai,CHAI ADDA,4.7,160,Cafe,3645 N Josey Ln,False,True
+dallas,Chai,Karahi Point Dallas,4.7,1784,Pakistani,2432 Preston Rd,True,True
+dallas,Chai,Chai Wallah,3.2,1017,Restaurant,8600 Preston Rd Ste 112,True,True
+houston,Chai,Shaam Chai & Coffee,4.7,151,Coffee shop,6052 N Fry Rd # D,False,True
+houston,Chai,Chai Khana Grill,4.5,693,Pakistani,7201 Harwin Dr. Ste B,True,True
+houston,Chai,Chai Shai,4.3,448,Pakistani,6632 Southwest Fwy,False,True
+houston,Chai,Cafe Taj Indo Pak Restaurant,4.8,849,Pakistani,10730 W Bellfort Ave,True,True
+houston,Chai,Karachi Restaurant & Chai Adda,4.4,1042,Halal,11315 S Texas 6 h,False,True
+dallas,Shawarma,Salam Grill (Albaghdady),4.5,383,Middle East,329 North Greenville Ave,False,True
+dallas,Shawarma,Al Shami,4.3,200,Halal,13510 T I Blvd,False,True
+dallas,Shawarma,Flaming Bites,4.7,183,Halal,1002 Webb Chapel Rd,False,True
+dallas,Shawarma,Shami's Restaurant & Grill,4.8,768,Middle East,6509 W Park Blvd Ste 405,False,True
+dallas,Shawarma,Crafted Gyros,5.0,372,Mediterrane,17721 Dallas Pkwy #118,False,False
+dallas,Shawarma,Osmow's Mediterranean,4.7,194,Mediterrane,3204 E Hebron Pkwy #320,False,False
+dallas,Shawarma,Shawarma House,4.6,385,Fast Food,700 E Campbell Rd #120,False,False
+dallas,Shawarma,Original Shawarma,4.6,1744,Mediterrane,6205 Coit Rd #364,False,False
+dallas,Shawarma,Shawarma Alreem,4.8,1476,Restaurant,100 S Central Expy #53,False,False
+houston,Shawarma,Halal Shawarma ( HALA ),4.9,837,Mediterrane,11400 Gulf Fwy Ste G1,False,True
+houston,Shawarma,Shawarma Land,4.8,632,Halal,8571 Westheimer Rd Ste B,False,True
+houston,Shawarma,Baron Grill,4.9,50,Halal,13380 W Bellfort Ave,False,True
+houston,Shawarma,Shawarma & Kebab Fresh,4.9,699,Mediterrane,9400 S Texas 6,False,False
+houston,Shawarma,Shawarma House,4.8,2429,Middle East,6433 Westheimer Rd,True,True
+houston,Shawarma,Mr. Shawarma,4.8,705,Restaurant,9522 Huffmeister Rd #125,False,False
+houston,Shawarma,Shawarma Grill & Cafe,4.5,987,Halal,1570 S Dairy Ashford Rd ,False,True
+houston,Shawarma,Shawarma Hub,4.9,157,Middle East,3012 White Oak Dr,False,True
+dallas,Yemeni & mandi,Yemandi Yemeni Cuisine,4.6,2503,Yemenite,888 S Greenville Ave Ste,True,True
+dallas,Yemeni & mandi,Hadramout restaurant,4.5,1462,Yemenite,3825 W Spring Creek Pkwy,False,True
+dallas,Yemeni & mandi,Hadramout Restaurant,4.3,732,Yemenite,3401 W Airport Fwy Ste 1,False,True
+dallas,Yemeni & mandi,ISHA THE HOUSE OF MANDI,4.2,565,Indian,751 S MacArthur Blvd #50,True,True
+dallas,Yemeni & mandi,Habibi Royal Mandi House,4.3,159,Indian,1615 W Park Row Dr,False,False
+houston,Yemeni & mandi,Hadramout Restaurant,4.4,1494,Yemenite,3758 S Gessner Rd,False,True
+houston,Yemeni & mandi,Kabsah Restaurant,4.8,1512,Yemenite,3330 Hillcroft Ave t,False,True
+houston,Yemeni & mandi,Mandi Cafe & Grill,4.7,468,Yemenite,734 Crabb River Rd,False,True
+houston,Yemeni & mandi,Yemen Fusion Grill,4.2,401,Eclectic,16754 Southwest Fwy,False,False
+houston,Yemeni & mandi,USMANI'S MANDI & MORE,4.2,350,Restaurant,14617 Beechnut St Ste C,False,False
+dallas,Kebab & mixed grill,Salam Grill (Albaghdady),4.5,383,Middle East,329 North Greenville Ave,False,True
+dallas,Kebab & mixed grill,Flaming Bites,4.7,183,Halal,1002 Webb Chapel Rd,False,True
+dallas,Kebab & mixed grill,Shami's Restaurant & Grill,4.8,768,Middle East,6509 W Park Blvd Ste 405,False,True
+dallas,Kebab & mixed grill,Zon Zon,4.9,291,Middle East,5455 Belt Line Rd Ste 13,False,True
+dallas,Kebab & mixed grill,Al Shami,4.3,200,Halal,13510 T I Blvd,False,True
+dallas,Kebab & mixed grill,Shish Kabob Cafe,4.4,1766,Kebab shop,7879 Spring Valley Rd,False,False
+dallas,Kebab & mixed grill,Alania Mediterranean Grill,5.0,1160,Turkish,4812 Bryan St Ste 100,False,False
+dallas,Kebab & mixed grill,WAVA HALAL GRILL,4.5,1900,Halal,3611 Greenville Ave A,False,True
+dallas,Kebab & mixed grill,MADINA HALAL GRILL,4.7,2323,Halal,114 E Main St,False,True
+houston,Kebab & mixed grill,Baron Grill,4.9,50,Middle East,13380 W Bellfort Ave,False,True
+houston,Kebab & mixed grill,Beikos Mediterranean Cuisine (Beikos Tur,4.8,1564,Turkish,8821 Westheimer Rd #109,False,False
+houston,Kebab & mixed grill,Kabab Shack & Grill,4.9,2239,Middle East,13134 Dairy Ashford Rd,False,True
+houston,Kebab & mixed grill,Avesta Persian Middle Eastern,4.8,4048,Middle East,11165 Westheimer Rd,False,True
+houston,Kebab & mixed grill,Kabsah Restaurant,4.8,1512,Middle East,3330 Hillcroft Ave t,False,True
+houston,Kebab & mixed grill,Aladdin Kebab Grill,4.9,215,Mediterrane,11407 Spring Cypress Rd,False,False
+houston,Kebab & mixed grill,Baghdad Grill,4.9,202,Middle East,25600 Westheimer Pkwy #1,False,True
+houston,Kebab & mixed grill,ALMankal Grill (Food Truck),4.8,764,Middle East,10021 S Texas 6,False,True
+houston,Kebab & mixed grill,Shawarma & Kebab Fresh,4.9,699,Mediterrane,9400 S Texas 6,False,False
+dallas,Falafel & hummus,WAVA HALAL GRILL,4.5,1900,Mediterrane,3611 Greenville Ave A,False,True
+dallas,Falafel & hummus,Shami's Restaurant & Grill,4.8,768,Mediterrane,6509 W Park Blvd Ste 405,False,False
+dallas,Falafel & hummus,Wava Halal Grill,4.5,545,Halal,804 West Shore Dr,False,True
+dallas,Falafel & hummus,Osmow's Mediterranean,4.7,194,Mediterrane,3204 E Hebron Pkwy #320,False,False
+dallas,Falafel & hummus,Open Sesame Lebanese Grill,4.5,1442,Mediterrane,2615 Oak Lawn Ave,True,True
+dallas,Falafel & hummus,MADINA HALAL GRILL,4.7,2323,Gyro,114 E Main St,False,True
+houston,Falafel & hummus,Halal Shawarma ( HALA ),4.9,837,Mediterrane,11400 Gulf Fwy Ste G1,False,True
+houston,Falafel & hummus,Shawarma Land,4.8,632,Halal,8571 Westheimer Rd Ste B,False,True
+houston,Falafel & hummus,Beikos Mediterranean Cuisine (Beikos Tur,4.8,1564,Turkish,8821 Westheimer Rd #109,False,False
+houston,Falafel & hummus,Tahini Plus,4.6,1003,Mediterrane,6802 S Texas 6,False,False
+houston,Falafel & hummus,Shawarma & Kebab Fresh,4.9,699,Mediterrane,9400 S Texas 6,False,False
+houston,Falafel & hummus,Shawarma Grill & Cafe,4.5,987,Halal,1570 S Dairy Ashford Rd ,False,True
+dallas,Manakish & bakery,Ramallah Bakery,4.7,677,Lebanese,705 S Sherman St,False,True
+dallas,Manakish & bakery,Tabon Bakery,5.0,239,Lebanese,Inside Zam zam supermark,False,True
+dallas,Manakish & bakery,Fatayer,4.4,563,Bakery,709 Lingco Dr,False,False
+dallas,Manakish & bakery,Bilad Bakery and Restaurant,4.5,1553,Middle East,850 S Greenville Ave,False,True
+dallas,Manakish & bakery,Fadia's Deli and Bakery,4.5,468,Bakery,910 W Parker Rd #100d,False,False
+dallas,Manakish & bakery,Al Baghdady | Bakery and Cafe,4.4,2081,Bakery,327 N Greenville Ave,False,False
+dallas,Manakish & bakery,Royal Zabhia Halal Meats & Bakery,4.1,452,Halal,6205 Coit Rd #324,False,True
+dallas,Manakish & bakery,Sara's Market & Bakery,4.5,1866,Bakery,750 S Sherman St,False,False
+houston,Manakish & bakery,Al Manakeesh Houston,4.7,248,Bakery,9650 Westheimer Rd,False,False
+houston,Manakish & bakery,Cedars bakery,4.6,687,Bakery,8619 Richmond Ave A,True,True
+houston,Manakish & bakery,Tahini Plus,4.6,1003,Halal,6802 S Texas 6,False,True
+houston,Manakish & bakery,Droubi's,4.6,480,Lebanese,7333 Hillcroft St,False,True
+houston,Manakish & bakery,Forno Flatbread Co,4.8,406,Restaurant,1450 W Grand Pkwy S Ste ,False,False
+houston,Manakish & bakery,A Sweet Factory,4.4,522,Bakery,3330 Hillcroft St C,False,False
+houston,Manakish & bakery,Sammy's Lebanese Kitchen and Bakery,4.9,763,Lebanese,3939 Hillcroft St STE 10,False,True
+dallas,Kunafa,Alaseel Kunafa,5.0,705,Dessert sho,13440 T I Blvd #5,True,True
+houston,Kunafa,Abutair Kunafa,4.8,480,Dessert,9670 Westheimer Rd C,False,True
+houston,Kunafa,Kinafe,4.9,72,Halal,7919 Westheimer Rd,False,True
+houston,Kunafa,Royal Roastery,4.5,2302,Dessert sho,6467 Westheimer Rd A,False,True
+dallas,Arab desserts,Alaseel Kunafa,5.0,705,Dessert sho,13440 T I Blvd #5,True,True
+dallas,Arab desserts,Al Baghdady | Bakery and Cafe,4.4,2081,Bakery,327 N Greenville Ave,False,True
+dallas,Arab desserts,Bilad Bakery and Restaurant,4.5,1553,Middle East,850 S Greenville Ave,False,True
+dallas,Arab desserts,Sara's Market & Bakery,4.5,1866,Bakery,750 S Sherman St,False,True
+dallas,Arab desserts,Noorsha Cafe and Bakery,4.9,2430,Turkish,1057 S Sherman St Suit 1,False,True
+dallas,Arab desserts,Bigdash Richardson,4.5,3999,Bakery,888 S Greenville Ave Ste,False,True
+dallas,Arab desserts,Al Taqwa Bakery,4.4,51,Bakery,2411 N Galloway Ave,False,True
+dallas,Arab desserts,Ajeena Mediterranean Cafe & Bakery,4.8,64,Bakery,515 W Campbell Rd Ste 10,False,True
+dallas,Arab desserts,Fadia's Deli and Bakery,4.5,468,Bakery,910 W Parker Rd #100d,False,True
+houston,Arab desserts,Al Manakeesh Houston,4.7,248,Bakery,9650 Westheimer Rd,False,True
+houston,Arab desserts,We're-Dough,4.6,2024,Dessert sho,6437 Westheimer Rd,False,True
+houston,Arab desserts,Abutair Kunafa,4.8,480,Dessert,9670 Westheimer Rd C,False,True
+houston,Arab desserts,Kabsah Restaurant,4.8,1512,Middle East,3330 Hillcroft Ave t,False,True
+houston,Arab desserts,Halal Shawarma ( HALA ),4.9,837,Halal,11400 Gulf Fwy Ste G1,False,True
+dallas,Yemeni coffee,Arwa Yemeni Coffee,4.9,197,Coffee shop,3725 Belt Line Rd,False,True
+dallas,Yemeni coffee,Qamaria Yemeni Coffee Co.,4.7,724,Coffee shop,4980 Broadway Dr. ste 2,True,True
+dallas,Yemeni coffee,Arwa Yemeni Coffee,4.6,688,Coffee shop,3211 Preston Rd Ste 1,False,True
+dallas,Yemeni coffee,Arwa Yemeni Coffee,4.7,1431,Coffee shop,888 S Greenville Ave Ste,False,True
+dallas,Yemeni coffee,Arwa Yemeni Coffee,4.5,401,Coffee shop,7763 N MacArthur Blvd Un,False,True
+dallas,Yemeni coffee,Arwa Yemeni Coffee - McKinney,4.8,85,Coffee shop,1935 Prestwick Ho Dr,False,True
+dallas,Yemeni coffee,Arwa Yemeni Coffee,4.6,278,Coffee shop,200 E Abram St Ste 150,False,True
+dallas,Yemeni coffee,Qahwah House Coffee - McKinney Dallas,4.6,963,Coffee shop,8880 State Hwy 121 Ste 1,False,True
+dallas,Yemeni coffee,Arwa Yemeni Coffee,4.8,225,Coffee shop,109 N Murphy Rd,False,True
+dallas,Yemeni coffee,Sayfani Coffee House,4.8,480,Coffee shop,817 S MacArthur Blvd #12,False,True
+dallas,Yemeni coffee,Sayfani Coffee House,4.8,805,Coffee shop,1201 W McDermott Dr #102,True,True
+dallas,Yemeni coffee,Peace Middle East cafe,4.7,1859,Coffee shop,581 W Campbell Rd Unit 1,False,True
+houston,Yemeni coffee,Qamaria Yemeni Coffee Co.,4.7,1393,Coffee shop,12102 Westheimer Rd,True,True
+houston,Yemeni coffee,Qamaria Yemeni Coffee Co.,4.6,900,Coffee shop,4828 Waterview Town Cent,False,True
+houston,Yemeni coffee,The Yemeni Bean,4.5,70,Coffee shop,16803 Stuebner Airline R,False,True
+houston,Yemeni coffee,Qahwah House,4.6,961,Coffee shop,232 Hwy 6,False,True
+houston,Yemeni coffee,Arwa Coffee,4.7,261,Coffee shop,9719 Westheimer Rd,False,True
+houston,Yemeni coffee,Mazajj Organic Coffee,4.5,498,Coffee shop,5549 Richmond Ave,False,True
+houston,Yemeni coffee,Haraz Coffee House,4.4,1452,Coffee shop,13582 University Blvd St,False,True
+dallas,Turkish,Alania Mediterranean Grill,5.0,1160,Turkish,4812 Bryan St Ste 100,False,False
+dallas,Turkish,Urla Turkish Grill,4.7,84,Turkish,7300 Lone Star Dr Ste C1,False,False
+dallas,Turkish,Noorsha Cafe and Bakery,4.9,2430,Turkish,1057 S Sherman St Suit 1,False,False
+dallas,Turkish,Medora Mediterranean,4.9,191,Turkish,6869 Frankford Rd #100,False,False
+dallas,Turkish,Selda Mediterranean,4.7,2399,Turkish,6006 Belt Line Rd,False,False
+dallas,Turkish,Ephesus Mediterranean Grill,4.7,909,Turkish,10455 N Central Expy #11,False,False
+dallas,Turkish,Al Shami,4.3,200,Turkish,13510 T I Blvd,False,False
+dallas,Turkish,Selda Las Colinas,4.9,847,Turkish,7750 N MacArthur Blvd #1,False,False
+dallas,Turkish,"Selda Mediterranean Kitchen - Frisco, TX",4.7,813,Turkish,9250 Dallas Pkwy Ste 130,False,False
+houston,Turkish,Beikos Mediterranean Cuisine (Beikos Tur,4.8,1564,Turkish,8821 Westheimer Rd #109,False,False
+houston,Turkish,Baris Turkish Kitchen,4.9,182,Turkish,3202 S Texas 6,False,False
+houston,Turkish,Ayintap Mediterranean Grill,4.6,1172,Turkish,2209 Hwy 6,False,False
+houston,Turkish,Empire Turkish Grill,4.5,1599,Turkish,12448 Memorial Dr,False,False
+houston,Turkish,GrillDC - Turkish Cuisine & Breakfast,4.5,627,Turkish,11434 FM 1464 Suite 400,False,False
+houston,Turkish,Pasha Turkish Restaurant,4.6,1657,Turkish,2325 University Blvd,True,True
+houston,Turkish,Istanbul Doner House (Food Truck),4.8,524,Turkish,7919 Westheimer Rd,False,False
+dallas,Persian,Arash Persian Grill,4.7,1260,Persian,401 W President George B,False,False
+dallas,Persian,Shiraz Mediterranean Grill,4.1,1352,Persian,18101 Preston Rd Ste 101,False,False
+dallas,Persian,Sahara Mediterranean Restaurant,4.2,866,Persian,5441 Alpha Rd #112,False,False
+dallas,Persian,Samad Cafe,4.9,1709,Persian,2706 Manor Way,False,False
+houston,Persian,Avesta Persian Middle Eastern,4.8,4048,Persian,11165 Westheimer Rd,False,False
+houston,Persian,Kasra Persian Grill,4.6,5444,Persian,9741 Westheimer Rd,False,False
+houston,Persian,Shandez Persian Grill (Randevou Taste of,4.9,1107,Persian,2691 Wilcrest Dr Ste A,False,False
+houston,Persian,Aban Persian Restaurant,4.6,465,Persian,9527 Westheimer Rd,False,False
+houston,Persian,Rumi's Kitchen,4.5,1647,Persian,1801 Post Oak Blvd Ste 1,False,False
+houston,Persian,Reza Persian Grill,4.8,5143,Persian,5714 Hillcroft Ave,True,True
+houston,Persian,Bijan Persian Grill,4.2,2443,Persian,5922 Hillcroft St #A,False,False
+houston,Persian,DarBar Kabab House,4.7,471,Persian,5700 S Gessner Rd J,False,False
+houston,Persian,Darband Shishkabob,4.4,1728,Persian,5670 Hillcroft St,False,False
+houston,Persian,Kasra Persian Grill,4.7,1543,Persian,2514 Times Blvd,False,False
+dallas,Afghan,Kabab Darbar,4.2,191,Afghani,3825 W Spring Creek Pkwy,False,True
+dallas,Afghan,Kabul cuisine,4.7,262,Mediterrane,9205 Skillman St #125,False,False
+dallas,Afghan,Zamzam kabab,4.9,110,Afghani,2400 K Ave B,False,True
+dallas,Afghan,Express Kabob PLATE,4.6,2176,Afghani,1915 N Central Expy #200,False,True
+houston,Afghan,DarBar Kabab House,4.7,471,Afghani,5700 S Gessner Rd J,False,True
+houston,Afghan,The Afghan Village,4.3,2455,Afghani,6413 Hillcroft St,False,True
+houston,Afghan,Mazar Kitchen,4.6,212,Halal,5922 Richmond Ave Ste b,False,True
+houston,Afghan,Tandoori Kabob House,4.6,344,Afghani,10728 Cypress Creek Pkwy,False,True
+houston,Afghan,Kandahari,4.6,1055,Afghani,5626 Hillcroft Ave,False,True
+houston,Afghan,Tolo Kabab House,4.5,731,Afghani,7555 Bellaire Blvd Bldg ,False,True
+houston,Afghan,Chopan Kabob House,4.3,855,Afghani,13117 Westheimer Rd,False,True
+houston,Afghan,Kabab Shack & Grill,4.9,2239,Afghani,13134 Dairy Ashford Rd,False,True
+houston,Afghan,Naan and Kabob Halal,4.6,66,Afghani,14631 Beechnut St,False,True
