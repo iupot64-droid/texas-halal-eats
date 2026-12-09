@@ -50,7 +50,10 @@ def pos_of(rows, keys):
     return " ".join(out)
 
 def main(path):
+    global LOCALS
     D = json.load(open(path))
+    if "dallas" in path:
+        LOCALS = {"bbq": ["al-mueed"], "nihari": [], "biryani": [], "karahi": [], "chaat": [], "haleem": []}
     for dish in ["nihari", "biryani", "karahi", "bbq", "chaat", "haleem"]:
         print(f"\n===== {dish.upper()}")
         for ag in (True, False):
