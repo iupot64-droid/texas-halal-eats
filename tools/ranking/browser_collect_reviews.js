@@ -32,9 +32,12 @@
     // either a place page opens or a results list appears
     await waitFor(() => { const h = $('h1.DUwDvf'); return (h && h.textContent && h.textContent !== oldH) || $$('a.hfpxzc').length; }, 10000);
     if (!$('h1.DUwDvf') || $('h1.DUwDvf').textContent === oldH) {
-      const first = $('a.hfpxzc'); if (!first) throw new Error('no result for ' + q);
+      const first = $('a.hfpxzc');
+      if (!first && !$('h1.DUwDvf')) throw new Error('no result for ' + q);
+      if (first) {
       first.click();
       await waitFor(() => { const h = $('h1.DUwDvf'); return h && h.textContent && h.textContent !== oldH; }, 10000);
+      }
     }
     await sleep(1200);
     const name = ($('h1.DUwDvf') || {}).textContent || '';
