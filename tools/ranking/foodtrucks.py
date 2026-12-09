@@ -24,17 +24,26 @@ NOTE = {
     "gourmandize-houston": "locals' pick for beef kabob over rice",
     "loaded-pitas-richmond": "locals' pick for chargrilled chicken",
     "almankal-grill-food-truck-houston": "locals' pick for grilled skewers",
-    "halal-mother-truckers-dallas-area": "Pakistani Tex-Mex tacos; it moves around DFW, so check today's spot",
+    "halal-mother-truckers-dallas-area": "Pakistani Tex-Mex tacos; check its socials for today's spot",
     "abutair-kunafa-houston": "kunafa made to order",
     "keamari-sea-food-sugar-land": "Karachi-style fried fish",
 }
 # Where the truck parks (verified on Google Maps / local guides, 2026-12-09).
 SPOT = {
-    "peshawar-grill-houston": "at Boat Basin food truck park (Beechnut)",
-    "karachi-haleem-sugar-land": "at Moosa Colony food bazaar (Hwy 6, Sugar Land)",
-    "keamari-sea-food-sugar-land": "at the FM 1464 truck lot, Sugar Land",
-    "almankal-grill-food-truck-houston": "at the Hwy 6 truck lot, Sugar Land",
-    "halal-mother-truckers-dallas-area": "roams around DFW",
+    # Named desi truck parks ("colonies"): Boat Basin (Beechnut, Houston), Moosa Colony (Hwy 6, Sugar Land).
+    "peshawar-grill-houston": "Boat Basin truck park (Beechnut, Houston)",
+    "karachi-haleem-sugar-land": "Moosa Colony truck park (Hwy 6, Sugar Land)",
+    # Not in a named park: say where it parks.
+    "keamari-sea-food-sugar-land": "FM 1464 truck lot, Sugar Land (no park name)",
+    "almankal-grill-food-truck-houston": "Hwy 6 truck lot, Sugar Land (no park name)",
+    "kafe-karachi-kafe-carachi-food-truck-richmond": "stand-alone on FM 1464, Richmond",
+    "abutair-kunafa-houston": "stand-alone on Westheimer near Gessner",
+    "gourmandize-houston": "stand-alone on Richmond Ave near Chimney Rock",
+    "loaded-pitas-richmond": "stand-alone on W Bellfort, Richmond",
+    "halal-fusionz-spring": "stand-alone on Spring Valley Rd, Farmers Branch",
+    "lokal-eatz-irving": "stand-alone on N Belt Line Rd, Irving",
+    "kashkan-dhaba-express-mckinney": "stand-alone on N Custer Rd, McKinney",
+    "halal-mother-truckers-dallas-area": "no fixed spot; moves around DFW",
 }
 
 def bayes(p, m=300, prior=4.4):
@@ -53,7 +62,7 @@ def build(d):
             if len(c) < 2:
                 continue
             out.setdefault(g, {})[metro] = [
-                {"id": p["id"], "why": f"Food truck{(' ' + SPOT[p['id']]) if p['id'] in SPOT and p['id'] != 'halal-mother-truckers-dallas-area' else ''}, {p['r']} stars from {p['rc']} Google reviews" + (f"; {NOTE[p['id']]}." if p["id"] in NOTE else ".")}
+                {"id": p["id"], "why": f"Spot: {SPOT.get(p['id'], 'ask the truck')}. {p['r']} stars from {p['rc']} Google reviews" + (f"; {NOTE[p['id']]}." if p["id"] in NOTE else ".")}
                 for p in c]
     return out
 
