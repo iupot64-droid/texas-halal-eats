@@ -24,9 +24,17 @@ NOTE = {
     "gourmandize-houston": "locals' pick for beef kabob over rice",
     "loaded-pitas-richmond": "locals' pick for chargrilled chicken",
     "almankal-grill-food-truck-houston": "locals' pick for grilled skewers",
-    "halal-mother-truckers-dallas-area": "Pakistani Tex-Mex tacos; it moves, so check today's spot",
+    "halal-mother-truckers-dallas-area": "Pakistani Tex-Mex tacos; it moves around DFW, so check today's spot",
     "abutair-kunafa-houston": "kunafa made to order",
     "keamari-sea-food-sugar-land": "Karachi-style fried fish",
+}
+# Where the truck parks (verified on Google Maps / local guides, 2026-12-09).
+SPOT = {
+    "peshawar-grill-houston": "at Boat Basin food truck park (Beechnut)",
+    "karachi-haleem-sugar-land": "at Moosa Colony food bazaar (Hwy 6, Sugar Land)",
+    "keamari-sea-food-sugar-land": "at the FM 1464 truck lot, Sugar Land",
+    "almankal-grill-food-truck-houston": "at the Hwy 6 truck lot, Sugar Land",
+    "halal-mother-truckers-dallas-area": "roams around DFW",
 }
 
 def bayes(p, m=300, prior=4.4):
@@ -45,7 +53,7 @@ def build(d):
             if len(c) < 2:
                 continue
             out.setdefault(g, {})[metro] = [
-                {"id": p["id"], "why": f"Food truck, {p['r']} stars from {p['rc']} Google reviews" + (f"; {NOTE[p['id']]}." if p["id"] in NOTE else ".")}
+                {"id": p["id"], "why": f"Food truck{(' ' + SPOT[p['id']]) if p['id'] in SPOT and p['id'] != 'halal-mother-truckers-dallas-area' else ''}, {p['r']} stars from {p['rc']} Google reviews" + (f"; {NOTE[p['id']]}." if p["id"] in NOTE else ".")}
                 for p in c]
     return out
 
