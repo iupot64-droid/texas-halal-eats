@@ -72,4 +72,5 @@ def main(path):
             tops.add(rank(D, dish, True, W)[0][0]["name"])
         print(f"  Sensitivity (+-5% each weight): #1 is {' / '.join(sorted(tops))}")
 
-main(sys.argv[1])
+if __name__ == "__main__":
+    main(sys.argv[1])
