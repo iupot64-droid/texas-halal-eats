@@ -18,7 +18,11 @@ import re
 import sys
 from collections import Counter
 
-from anti_gaming import score_review_authenticity, strip_brand_from_text
+from datetime import datetime, timedelta
+
+from anti_gaming import CHICAGO, score_review_authenticity, strip_brand_from_text
+
+NOW = datetime.now(CHICAGO)
 
 DISH_WORDS = re.compile(
     r"chapli kabab|bun kabab|seekh kabab|goat chops|lamb chops|halwa puri|pani puri|nihari|biry?ani|karahi|haleem|chaat|kabab|kebab|kabob|seekh|tikka|boti|chapli|paya|"
@@ -83,3 +87,46 @@ if __name__ == "__main__":
     places = json.load(open(sys.argv[1]))
     news = json.load(open(sys.argv[2])) if len(sys.argv) > 2 else {}
     print(json.dumps(weekly_buzz(places, news), indent=1))
+
+
+def new_and_legit(places: dict, max_age_days: int = 180) -> dict:
+    """"New & worth the hype": places opened in the last 6 months that pass
+    every legitimacy check, so the hype on the site is earned:
+      - at least 15 trusted reviews (QR blurbs and burner accounts discounted)
+      - trusted average of 4.3+ stars and under 15% 1-2 star reviews
+      - reviews keep coming (some in the last 14 days, not one opening burst)
+      - no review-burst / prompted-review flag from anti_gaming
+    Returns {city: [{key, name, why, score}]} top 5 per city."""
+    from anti_gaming import audit_restaurant_integrity
+    out: dict = {}
+    for key, p in places.items():
+        age = p.get("opened_days")
+        R = p.get("R") or []
+        if age is None or age > max_age_days or not R:
+            continue
+        ws = [score_review_authenticity({"text": r["t"], "rating": r["s"],
+                                         "author_review_count": r.get("rc"), "photos": 0,
+                                         "time_known": False}, []) for r in R]
+        trusted = sum(ws)
+        if trusted < 15:
+            continue
+        avg = sum(w * r["s"] for w, r in zip(ws, R)) / trusted
+        low = sum(1 for r in R if r["s"] <= 2) / len(R)
+        recent = sum(1 for r in R if r["d"] < 14)
+        audit = audit_restaurant_integrity([{"text": r["t"], "rating": r["s"],
+                                             "author_review_count": r.get("rc"),
+                                             "timestamp": NOW - timedelta(days=r["d"])} for r in R])
+        if avg < 4.3 or low >= 0.15 or recent < 3 or audit["multiplier"] < 0.9:
+            continue
+        dishes = Counter(m.group(0).lower() for r in R if r["s"] >= 4
+                         for m in DISH_WORDS.finditer(strip_brand_from_text(r["t"], p["name"])))
+        why = [f"Opened {max(1, age // 30)} month{'s' if age >= 60 else ''} ago",
+               f"{len(R)} reviews, {avg:.1f} stars from real diners"]
+        if dishes:
+            why.append(f"try the {dishes.most_common(1)[0][0]}")
+        score = avg * math.log1p(trusted) * (1 + recent / 30)
+        out.setdefault(p.get("city", "?"), []).append(
+            {"key": key, "name": p["name"], "why": "; ".join(why), "score": round(score, 3)})
+    for city in out:
+        out[city] = sorted(out[city], key=lambda x: -x["score"])[:MAX_PER_CITY]
+    return out

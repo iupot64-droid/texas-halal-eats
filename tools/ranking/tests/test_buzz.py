@@ -26,3 +26,19 @@ def test_bad_week_is_not_buzz():
     places = {"x": {"name": "Angry Place", "city": "Dallas",
                     "R": revs(12, 1, text="The biryani was cold and bland, worst service.", s=1)}}
     assert weekly_buzz(places) == {}
+
+from buzz import new_and_legit
+
+def test_new_place_with_real_reviews_is_hyped():
+    R = [{"d": i * 3, "s": 5 if i % 6 else 4, "rc": 30,
+          "t": "Fresh chapli kabab, crispy edges and juicy inside, naan was soft and hot."} for i in range(30)]
+    out = new_and_legit({"n": {"name": "Peshawar Grill", "city": "Houston", "opened_days": 90, "R": R}})
+    assert out["Houston"][0]["key"] == "n" and "chapli kabab" in out["Houston"][0]["why"]
+
+def test_new_place_with_qr_opening_burst_is_not_hyped():
+    R = [{"d": 60 + i % 3, "s": 5, "rc": 1, "t": "Great!"} for i in range(80)]
+    assert new_and_legit({"q": {"name": "Hype Spot", "city": "Dallas", "opened_days": 70, "R": R}}) == {}
+
+def test_old_place_not_new():
+    R = [{"d": i, "s": 5, "rc": 30, "t": "Lovely biryani, fragrant rice and tender goat pieces."} for i in range(30)]
+    assert new_and_legit({"o": {"name": "Old", "city": "Dallas", "opened_days": 900, "R": R}}) == {}
