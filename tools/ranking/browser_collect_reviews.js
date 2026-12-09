@@ -1,0 +1,104 @@
+// Collects recent Google Maps reviews for a list of restaurants, inside a
+// normal Chrome tab on google.com/maps (run through the Claude in Chrome
+// extension). Paste this whole file into the page, then call:
+//   HDT.run([{key:"some-id", q:"Javed Nihari Houston TX"}, ...], "hdtDX")
+// Progress: window.HDT_P (done count), window.HDT_D (1 when finished),
+// window.HDT_ERR (last error). Results go to localStorage[storeKey] as
+// {key: {name, rating, rc, n, span, avg, short5, new2, new2five, chips, R:[{d,s,rc,t}]}}
+// Keep the Maps tab in front: Chrome slows background tabs a lot.
+(() => {
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  const $ = (s, el = document) => el.querySelector(s);
+  const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const DISH = /nihari|nehari|nalli|biry?ani|briyani|karahi|karhai|kadai|bbq|barbe?cue|seekh|kaba?b|kebab|kabob|boti|tikka|chaat|pani ?puri|gol ?gapp?a|haleem|daleem|chapli|paya|brisket|shawarma|mandi|kunafa|chai|karak|paratha|bun kabab|goat chops|lamb chops|falafel|samosa|halwa puri|korma|qorma|pulao|kacchi|tehari|momo|tandoori|naan|curry|chicken|goat|mutton|beef|lamb|food|dish|meal|flavou?r|spic/i;
+
+  async function waitFor(fn, ms = 8000, step = 250) {
+    for (let t = 0; t < ms; t += step) { const v = fn(); if (v) return v; await sleep(step); }
+    return null;
+  }
+  function days(txt) {
+    const s = (txt || '').replace(/^Edited\s*/i, '').toLowerCase();
+    const m = s.match(/(a|an|\d+)\s+(minute|hour|day|week|month|year)/);
+    if (!m) return 0;
+    const n = m[1] === 'a' || m[1] === 'an' ? 1 : +m[1];
+    return Math.round(n * { minute: 0, hour: 0, day: 1, week: 7, month: 30, year: 365 }[m[2]]);
+  }
+  async function open(q) {
+    const box = $('#searchboxinput');
+    if (!box) throw new Error('no search box');
+    const oldH = ($('h1.DUwDvf') || {}).textContent || '';
+    box.value = q; box.dispatchEvent(new Event('input', { bubbles: true }));
+    ($('#searchbox-searchbutton') || $('button[aria-label="Search"]')).click();
+    // either a place page opens or a results list appears
+    await waitFor(() => { const h = $('h1.DUwDvf'); return (h && h.textContent && h.textContent !== oldH) || $$('a.hfpxzc').length; }, 10000);
+    if (!$('h1.DUwDvf') || $('h1.DUwDvf').textContent === oldH) {
+      const first = $('a.hfpxzc'); if (!first) throw new Error('no result for ' + q);
+      first.click();
+      await waitFor(() => { const h = $('h1.DUwDvf'); return h && h.textContent && h.textContent !== oldH; }, 10000);
+    }
+    await sleep(1200);
+    const name = ($('h1.DUwDvf') || {}).textContent || '';
+    const f = ($('div.F7nice') || {}).textContent || '';
+    const rating = parseFloat(f) || 0;
+    const rc = +((f.match(/\(([\d,]+)\)/) || [])[1] || '0').replace(/,/g, '');
+    return { name, rating, rc };
+  }
+  async function reviews(maxN = 900, maxDays = 210) {
+    const tab = $$('button[role=tab]').find(b => /reviews/i.test(b.textContent));
+    if (!tab) throw new Error('no reviews tab');
+    tab.click(); await sleep(1800);
+    const chips = $$('button[aria-label*="mentioned in"]').map(b => b.getAttribute('aria-label')).join(';');
+    const sortB = await waitFor(() => $('button[aria-label="Sort reviews"]'), 5000);
+    if (sortB) {
+      sortB.click();
+      const newest = await waitFor(() => $$('div[role=menuitemradio]').find(x => /newest/i.test(x.textContent)), 4000);
+      if (newest) { newest.click(); await sleep(2000); }
+    }
+    let lastCount = 0, still = 0;
+    for (let i = 0; i < 140; i++) {
+      const panes = $$('div.m6QErb.DxyBCb'); const pane = panes[panes.length - 1];
+      if (!pane) break;
+      pane.scrollTop = pane.scrollHeight; await sleep(700);
+      const rs = $$('div.jftiEf'); const last = rs[rs.length - 1];
+      const d = last ? days(($('span.rsqaWe', last) || {}).textContent) : 0;
+      if (rs.length >= maxN || d > maxDays + 30) break;
+      if (rs.length === lastCount) { if (++still >= 6) break; } else still = 0;
+      lastCount = rs.length;
+    }
+    $$('button.w8nwRe').forEach(b => { try { b.click(); } catch (e) {} });
+    await sleep(500);
+    const all = $$('div.jftiEf').map(el => {
+      const st = $('span.kvMYJc', el); const s = st ? parseInt(st.getAttribute('aria-label')) || 0 : 0;
+      const t = (($('span.wiI7pd', el) || {}).textContent || '').trim();
+      const who = (($('div.RfnDt', el) || {}).textContent || '');
+      const rc = +((who.match(/([\d,]+)\s+review/) || [])[1] || '1').replace(/,/g, '');
+      return { d: days(($('span.rsqaWe', el) || {}).textContent), s, rc, t };
+    }).filter(r => r.d <= maxDays);
+    const n = all.length;
+    return {
+      n, chips,
+      span: n ? Math.max(...all.map(r => r.d)) : 0,
+      avg: n ? +(all.reduce((a, r) => a + r.s, 0) / n).toFixed(2) : 0,
+      short5: all.filter(r => r.s === 5 && r.t.length < 45).length,
+      new2: all.filter(r => r.d <= 14).length,
+      new2five: all.filter(r => r.d <= 14 && r.s === 5).length,
+      R: all.filter(r => r.t && DISH.test(r.t)).map(r => ({ ...r, t: r.t.slice(0, 400) })),
+    };
+  }
+  async function run(queue, storeKey) {
+    window.HDT_D = 0; window.HDT_P = 0;
+    for (const item of queue) {
+      const store = JSON.parse(localStorage[storeKey] || '{}');
+      if (store[item.key]) { window.HDT_P++; continue; }
+      try {
+        const head = await open(item.q);
+        const rv = await reviews(item.maxN || 900, item.maxDays || 210);
+        store[item.key] = { q: item.q, ...head, ...rv };
+      } catch (e) { store[item.key] = { q: item.q, err: String(e).slice(0, 120) }; window.HDT_ERR = String(e); }
+      localStorage[storeKey] = JSON.stringify(store);
+      window.HDT_P++;
+    }
+    window.HDT_D = 1;
+  }
+  window.HDT = { open, reviews, run, days };
+})();
