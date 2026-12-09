@@ -31,8 +31,8 @@ def same_place(site_name, google_name):
 
 
 def pick(rec):
-    # owner-posted photo first (the restaurant chose it), then the listing cover
-    for u in (rec.get("owner") or []) + [rec.get("cover") or ""]:
+    # the listing's own cover photo first, then a dish photo from the listing
+    for u in [rec.get("cover") or ""] + [x["url"] for x in rec.get("dishes") or []]:
         if u:
             return u + SIZE
     return ""
@@ -53,7 +53,7 @@ def main(data_path, photos_path, sheet_path, apply=False):
         if not url:
             continue
         used += 1
-        rows.append((p, url, "owner photo" if rec.get("owner") else "listing cover"))
+        rows.append((p, url, "listing cover" if rec.get("cover") else "dish photo"))
         if apply:
             p["img"] = url
             p["imgc"] = "Photo: restaurant's Google listing"
