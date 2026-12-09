@@ -40,7 +40,16 @@ def pick(rec):
 
 def main(data_path, photos_path, sheet_path, apply=False):
     d = json.load(open(data_path))
-    ph = json.load(open(photos_path))
+    if photos_path.endswith(".tsv"):
+        # id<TAB>url lines; the browser already checked the listing name
+        ph = {}
+        names = {p["id"]: p["n"] for p in d["places"]}
+        for line in open(photos_path):
+            pid, _, url = line.rstrip("\n").partition("\t")
+            if pid and url:
+                ph[pid] = {"name": names.get(pid, ""), "cover": url}
+    else:
+        ph = json.load(open(photos_path))
     rows, used, skipped = [], 0, []
     for p in d["places"]:
         rec = ph.get(p["id"])
@@ -61,12 +70,14 @@ def main(data_path, photos_path, sheet_path, apply=False):
         f'<figure><img loading="lazy" src="{html.escape(u)}" alt=""><figcaption><b>{html.escape(p["n"])}</b>'
         f'<br>{html.escape(p.get("city", ""))} · {src}</figcaption></figure>' for p, u, src in rows)
     miss = "".join(f"<li>{html.escape(a)} ≠ {html.escape(b)}</li>" for a, b in skipped)
+    none = [p for p in d["places"] if p["id"] not in ph]
+    miss += "".join(f"<li>{html.escape(p['n'])} ({html.escape(p.get('city', ''))}): no reliable photo yet, plain card</li>" for p in none)
     open(sheet_path, "w").write(
         "<!doctype html><meta charset=utf-8><title>Photo check</title><style>body{font:14px system-ui;margin:20px}"
         "main{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}"
         "img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:8px;background:#eee}</style>"
         f"<h1>Restaurant photos: {used} places</h1><main>{cards}</main>"
-        f"<h2>Skipped: name didn't match the Google listing</h2><ul>{miss}</ul>")
+        f"<h2>No photo (shown as a plain card)</h2><ul>{miss}</ul>")
     if apply:
         json.dump(d, open(data_path, "w"), ensure_ascii=False, separators=(",", ":"))
     print(f"{used} photos, {len(skipped)} skipped for name mismatch")
