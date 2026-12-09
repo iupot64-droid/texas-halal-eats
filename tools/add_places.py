@@ -27,10 +27,12 @@ def zip_ll(addr):
     z = zipcodes.matching(m.group(1))
     if not z: return None, None
     return round(float(z[0]['lat']) + random.uniform(-.004, .004), 5), round(float(z[0]['long']) + random.uniform(-.004, .004), 5)
+BLOCK = json.load(open(f'{ROOT}/tools/blocklist.json'))['names']
 today = datetime.date.today().isoformat(); added = []
 for r in csv.DictReader(open(sys.argv[1], encoding='utf-8')):
     r = {k: (v or '').strip() for k, v in r.items()}
     if not r['name'] or r['metro'] not in ('dallas', 'houston') or exists(r): continue
+    if any(b in r['name'].lower() for b in BLOCK): print('blocked:', r['name']); continue
     city = (re.search(r',\s*([^,]+),\s*TX', r['address']) or [None, 'Dallas area' if r['metro'] == 'dallas' else 'Houston area'])[1]
     lat, lng = (float(r['lat']), float(r['lng'])) if r.get('lat') and r.get('lng') else zip_ll(r['address'])
     p = dict(id=slug(r['name']) + '-' + slug(city), n=r['name'], city=city, m=r['metro'], lat=lat, lng=lng, a=r['address'], ph=r['phone'],
