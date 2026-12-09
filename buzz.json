@@ -1,0 +1,26 @@
+{
+ "updated": "2026-12-09",
+ "trending": {
+  "houston": [
+   {
+    "id": "mandi-cafe-grill-houston",
+    "why": "14 reviews this week, 2.2x its usual",
+    "tag": "2.2x its usual week"
+   }
+  ]
+ },
+ "hype": {
+  "houston": [
+   {
+    "id": "froosta-ice-cream-houston",
+    "why": "Opened 2 months ago; 308 reviews in 9 weeks, 5.0 stars from real diners",
+    "tag": "New"
+   },
+   {
+    "id": "al-manakeesh-houston",
+    "why": "Opened 1 month ago; 249 reviews in 9 weeks, 4.6 stars from real diners",
+    "tag": "New"
+   }
+  ]
+ }
+}
