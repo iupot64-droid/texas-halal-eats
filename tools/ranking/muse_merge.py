@@ -6,7 +6,7 @@ ALIAS=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'al
 rows=list(csv.DictReader(open(CSV,encoding='utf-8')))
 LAB={'Halwa puri breakfast':'Halwa puri'}
 ME={'Shawarma','Yemeni & mandi','Kebab & mixed grill','Falafel & hummus','Manakish & bakery','Kunafa','Arab desserts','Yemeni coffee','Turkish','Persian','Afghan'}
-NOMEAT={'Desi sweets','Falooda & kulfi','Chai','Yemeni coffee','Kunafa','Arab desserts','Chaat','Dosa & South Indian'}
+NOMEAT={'Desi sweets','Falooda & kulfi','Chai','Yemeni coffee','Kunafa','Arab desserts','Chaat','South Indian'}
 # reasons from summary
 why={};area=None;cat=None
 for l in open(SUM,encoding='utf-8'):

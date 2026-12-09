@@ -1,7 +1,7 @@
 import json,re,math,unicodedata,sys
 d=json.load(open('/tmp/build/data_prerank.json'));P=d['places']
 R=json.load(open('/tmp/build/maps_raw.json'))
-CAT={'biryani':('desi','Biryani'),'nihari':('desi','Nihari'),'karahi':('desi','Karahi'),'seekh kabab bbq':('desi','Kebabs & BBQ'),'halwa puri':('desi','Halwa puri'),'chaat':('desi','Chaat'),'haleem':('desi','Haleem'),'bangladeshi restaurant':('desi','Bangladeshi'),'dosa south indian':('desi','Dosa & South Indian'),'desi sweets mithai':('desi','Desi sweets'),'falooda kulfi':('desi','Falooda & kulfi'),'karak chai':('desi','Chai'),
+CAT={'biryani':('desi','Biryani'),'nihari':('desi','Nihari'),'karahi':('desi','Karahi'),'seekh kabab bbq':('desi','Kebabs & BBQ'),'halwa puri':('desi','Halwa puri'),'chaat':('desi','Chaat'),'haleem':('desi','Haleem'),'bangladeshi restaurant':('desi','Bangladeshi'),'dosa south indian':('desi','South Indian'),'desi sweets mithai':('desi','Desi sweets'),'falooda kulfi':('desi','Falooda & kulfi'),'karak chai':('desi','Chai'),
 'shawarma':('me','Shawarma'),'yemeni restaurant mandi':('me','Yemeni & mandi'),'middle eastern mixed grill kebab':('me','Kebab & mixed grill'),'falafel hummus':('me','Falafel & hummus'),'lebanese bakery manakish':('me','Manakish & bakery'),'kunafa':('me','Kunafa'),'arabic desserts baklava':('me','Arab desserts'),'yemeni coffee':('me','Yemeni coffee'),'turkish restaurant':('me','Turkish'),'persian restaurant':('me','Persian'),'afghan restaurant':('me','Afghan')}
 def norm(s): s=unicodedata.normalize('NFKD',s).encode('ascii','ignore').decode().lower(); s=re.sub(r'\(.*?\)|\|.*','',s); s=re.sub(r'[^a-z0-9 ]','',s); return re.sub(r'\b(restaurant|the|and|grill|cuisine|kitchen|cafe|halal|bbq|zabiha|catering|of|finest|pakistaniindian)\b','',s).split()
 def num(a): m=re.match(r'\s*(\d+)',a or ''); return m.group(1) if m else ''
@@ -14,7 +14,7 @@ def match(name,addr,metro):
         if pw==w and (not n or not pn or n==pn): return p
     return None
 LIKELY={'Pakistani','Bangladeshi','Afghani','Yemenite','Halal','Middle East','Lebanese','Uzbeki','Bengali'}
-SPEC={'Biryani':'biryani','Nihari':'nihari','Karahi':'karahi','Kebabs & BBQ':'kabab|kebab|bbq|barbecue|tikka','Chaat':'chaat','Haleem':'haleem','Bangladeshi':'bangla|bengal|bd |Bengali','Dosa & South Indian':'south india|dosa|udupi','Desi sweets':'sweet|mithai|indian swee','Falooda & kulfi':'falooda|kulfi|ice cream|dessert','Chai':'chai|karak|tea','Shawarma':'shawarma','Yemeni & mandi':'yemen|mandi|hadramout|kabsah','Kebab & mixed grill':'kabob|kebab|grill','Falafel & hummus':'falafel|hummus','Manakish & bakery':'bakery|manak|manaeesh|fatayer','Kunafa':'kunafa|kunafe|knafeh|kinafe|dessert','Arab desserts':'dessert|sweet|bakery|baklava','Yemeni coffee':'coffee|qahwa','Turkish':'turkish','Persian':'persian','Afghan':'afghan|kabul|kandahar|mazar'}
+SPEC={'Biryani':'biryani','Nihari':'nihari','Karahi':'karahi','Kebabs & BBQ':'kabab|kebab|bbq|barbecue|tikka','Chaat':'chaat','Haleem':'haleem','Bangladeshi':'bangla|bengal|bd |Bengali','South Indian':'south india|dosa|udupi','Desi sweets':'sweet|mithai|indian swee','Falooda & kulfi':'falooda|kulfi|ice cream|dessert','Chai':'chai|karak|tea','Shawarma':'shawarma','Yemeni & mandi':'yemen|mandi|hadramout|kabsah','Kebab & mixed grill':'kabob|kebab|grill','Falafel & hummus':'falafel|hummus','Manakish & bakery':'bakery|manak|manaeesh|fatayer','Kunafa':'kunafa|kunafe|knafeh|kinafe|dessert','Arab desserts':'dessert|sweet|bakery|baklava','Yemeni coffee':'coffee|qahwa','Turkish':'turkish','Persian':'persian','Afghan':'afghan|kabul|kandahar|mazar'}
 NOMEAT={'Desi sweets','Falooda & kulfi','Chai','Yemeni coffee','Kunafa','Arab desserts'}
 MEtypes={'Middle East','Mediterrane','Turkish','Persian','Lebanese','Yemenite','Arab restau'}
 DESItypes={'Pakistani','Indian','Bangladeshi','Bengali','Halal','South India','Biryani','Indian swee','Barbecue','Afghani'}
@@ -22,7 +22,7 @@ def ok(label,g,name,typ,pos,spec,p):
     if g=='desi' and typ in MEtypes: return False
     if typ.startswith(('Grocery','Asian groce')) or re.search(r'supermarket',name,re.I): return False
     if label!='Yemeni coffee' and label!='Chai' and re.search(r'coffee|qahwa',name,re.I): return False
-    if label in ('Dosa & South Indian','Bangladeshi','Desi sweets','Turkish','Persian','Afghan','Yemeni & mandi','Kunafa','Yemeni coffee'): return spec or (p is not None and pos<3)
+    if label in ('South Indian','Bangladeshi','Desi sweets','Turkish','Persian','Afghan','Yemeni & mandi','Kunafa','Yemeni coffee'): return spec or (p is not None and pos<3)
     if label=='Falooda & kulfi': return bool(re.search(r'falooda|kulfi|kwality|baloch|alpha dessert|chandni',name,re.I)) or typ in DESItypes
     if label=='Chai': return bool(re.search(r'chai|karak|tea',name,re.I)) or typ in DESItypes
     return spec or pos<6
