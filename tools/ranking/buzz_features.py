@@ -41,7 +41,7 @@ def trending(f: dict, age: int | None) -> dict | None:
 def hype(f: dict, age: int | None) -> dict | None:
     if age is None or age > 180:
         return None
-    if f["tw"] < 15 or f["tavg"] < 4.3 or f["low"] >= 0.15 or f["r14"] < 3 or f["burst"] >= 5:
+    if f["tw"] < 15 or f["tavg"] < 4.3 or f["low"] >= 0.15 or f["r14"] < 3 or f["burst"] >= 5 and f["burst"] > f["r14"] / 2:
         return None
     months = max(1, age // 30)
     why = [f"Opened {months} month{'s' if months > 1 else ''} ago",
