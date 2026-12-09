@@ -5,7 +5,9 @@
 // Result: localStorage[storeKey][key] = {name, gid, cover, dishes:[{label,url}], err}
 // URLs are lh3.googleusercontent.com images; size is set later by photos.py.
 (() => {
-  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  // Timers run in a Web Worker so Chrome does not slow them down when the tab is in the background.
+  const sleep = ms => (window.HDT_SLEEP || (m => new Promise(r => setTimeout(r, m))))(ms);
+  if (!window.HDT_SLEEP && window.Worker) { try { const w = new Worker(URL.createObjectURL(new Blob(["onmessage=e=>setTimeout(()=>postMessage(e.data[0]),e.data[1])"]))); const cb = {}; let id = 0; w.onmessage = e => { cb[e.data](); delete cb[e.data]; }; window.HDT_SLEEP = ms => new Promise(r => { cb[++id] = r; w.postMessage([id, ms]); }); } catch (e) {} }
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const clean = u => (u || '').replace(/=[^=/]*$/, '');

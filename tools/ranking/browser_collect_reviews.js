@@ -7,7 +7,9 @@
 // {key: {name, rating, rc, n, span, avg, short5, new2, new2five, chips, R:[{d,s,rc,t}]}}
 // Keep the Maps tab in front: Chrome slows background tabs a lot.
 (() => {
-  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  // Timers run in a Web Worker so Chrome does not slow them down when the tab is in the background.
+  const sleep = ms => (window.HDT_SLEEP || (m => new Promise(r => setTimeout(r, m))))(ms);
+  if (!window.HDT_SLEEP && window.Worker) { try { const w = new Worker(URL.createObjectURL(new Blob(["onmessage=e=>setTimeout(()=>postMessage(e.data[0]),e.data[1])"]))); const cb = {}; let id = 0; w.onmessage = e => { cb[e.data](); delete cb[e.data]; }; window.HDT_SLEEP = ms => new Promise(r => { cb[++id] = r; w.postMessage([id, ms]); }); } catch (e) {} }
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const DISH = /nihari|nehari|nalli|biry?ani|briyani|karahi|karhai|kadai|bbq|barbe?cue|seekh|kaba?b|kebab|kabob|boti|tikka|chaat|pani ?puri|gol ?gapp?a|haleem|daleem|chapli|paya|brisket|shawarma|mandi|kunafa|chai|karak|paratha|bun kabab|goat chops|lamb chops|falafel|samosa|halwa puri|korma|qorma|pulao|kacchi|tehari|momo|tandoori|naan|curry|chicken|goat|mutton|beef|lamb|food|dish|meal|flavou?r|spic/i;
