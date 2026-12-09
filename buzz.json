@@ -22,5 +22,91 @@
     "tag": "New"
    }
   ]
+ },
+ "busy": {
+  "houston": [
+   {
+    "id": "agas-restaurant-catering-houston",
+    "why": "48 reviews this week, 4.6 stars from real diners; people mention the lamb chops",
+    "tag": "48 reviews this week"
+   },
+   {
+    "id": "karahi-boys-sugar-land",
+    "why": "44 reviews this week, 4.9 stars from real diners; people mention the karahi",
+    "tag": "44 reviews this week"
+   },
+   {
+    "id": "musaafer-houston",
+    "why": "39 reviews this week, 4.8 stars from real diners; people mention the seekh",
+    "tag": "39 reviews this week"
+   },
+   {
+    "id": "karahi-point-houston-stafford",
+    "why": "25 reviews this week, 4.8 stars from real diners; people mention the biryani",
+    "tag": "25 reviews this week"
+   },
+   {
+    "id": "nagas-south-indian-cuisine-houston",
+    "why": "26 reviews this week, 4.7 stars from real diners; people mention the biryani",
+    "tag": "26 reviews this week"
+   },
+   {
+    "id": "reza-persian-grill-houston",
+    "why": "14 reviews this week, 4.6 stars from real diners; people mention the chai",
+    "tag": "14 reviews this week"
+   },
+   {
+    "id": "mai-colachi-sugar-land",
+    "why": "11 reviews this week, 4.4 stars from real diners",
+    "tag": "11 reviews this week"
+   },
+   {
+    "id": "taj-a-sweet-cafe-houston",
+    "why": "15 reviews this week, 4.8 stars from real diners",
+    "tag": "15 reviews this week"
+   },
+   {
+    "id": "cafe-taj-indo-pak-restaurant-houston",
+    "why": "7 reviews this week, 4.8 stars from real diners; people mention the tikka",
+    "tag": "7 reviews this week"
+   }
+  ],
+  "dallas": [
+   {
+    "id": "prime-doner-restaurant-plano",
+    "why": "75 reviews this week, 4.8 stars from real diners; people mention the kebab",
+    "tag": "75 reviews this week"
+   },
+   {
+    "id": "karahi-point-dallas-plano",
+    "why": "33 reviews this week, 4.3 stars from real diners; people mention the biryani",
+    "tag": "33 reviews this week"
+   },
+   {
+    "id": "qamaria-yemeni-coffee-co-plano",
+    "why": "34 reviews this week, 4.5 stars from real diners; people mention the chai",
+    "tag": "34 reviews this week"
+   },
+   {
+    "id": "zamzam-kabab-dallas",
+    "why": "8 reviews this week, 4.8 stars from real diners; people mention the kabob",
+    "tag": "8 reviews this week"
+   },
+   {
+    "id": "royal-darbar-pakistani-indian-fusion-c-dallas",
+    "why": "6 reviews this week, 4.9 stars from real diners; people mention the biryani",
+    "tag": "6 reviews this week"
+   },
+   {
+    "id": "haraz-coffee-house-irving",
+    "why": "7 reviews this week, 4.5 stars from real diners; people mention the chai",
+    "tag": "7 reviews this week"
+   },
+   {
+    "id": "chai-adda-dallas",
+    "why": "9 reviews this week, 4.6 stars from real diners; people mention the chai",
+    "tag": "9 reviews this week"
+   }
+  ]
  }
 }
