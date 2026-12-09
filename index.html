@@ -208,6 +208,15 @@ table.hr tr.now td{font-weight:800;color:var(--chili2)}
  .seg button{padding:8px 11px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.bz{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(230px,270px);gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 8px;scrollbar-width:thin}
+.bc{scroll-snap-align:start;display:flex;flex-direction:column;min-width:0;background:var(--sf);border:1px solid var(--line);border-radius:16px;overflow:hidden;text-decoration:none;color:inherit;box-shadow:var(--sh)}
+.bc .im{position:relative;aspect-ratio:16/10;background:var(--line)}
+.bc .tg{position:absolute;left:10px;top:10px;z-index:2;background:#f2a900;color:#1c1410;font:700 12px/1.6 system-ui;padding:2px 9px;border-radius:99px}
+.bc .bi{padding:10px 12px 12px;display:grid;gap:3px}
+.bc b{font-size:16px;line-height:1.25}
+.bsub{font-size:13px;color:var(--mut)}
+.bhs{font-size:13px;color:var(--mut);margin-top:2px}
+.how{background:none;border:0;padding:0;color:inherit;font:inherit;text-decoration:underline;cursor:pointer}
 </style>
 </head>
 <body>
@@ -311,6 +320,16 @@ function filtered(){let L=inMetro();const q=S.q.trim().toLowerCase();
  const so={best:(a,b)=>score(b)-score(a),rating:(a,b)=>(b.r||0)-(a.r||0)||(b.rc||0)-(a.rc||0),reviews:(a,b)=>(b.rc||0)-(a.rc||0),near:(a,b)=>(a._d??99)-(b._d??99),name:(a,b)=>a.n.localeCompare(b.n)};
  return L.sort(so[ctr&&S.sort==='best'?'near':S.sort]||so.best)}
 
+let BUZZ=null;
+function buzzFresh(){if(!BUZZ||!BUZZ.updated)return false;const age=(Date.now()-new Date(BUZZ.updated+'T12:00:00'))/864e5;return age>-1&&age<=10}
+function buzzStrip(kind,title,byId){if(!buzzFresh())return '';const L=((BUZZ[kind]||{})[S.metro]||[]).map(o=>({...o,p:byId[o.id]})).filter(o=>o.p&&o.p.img&&(o.p.g||'desi')===S.bg).slice(0,5);if(!L.length)return '';
+ const day=new Date(BUZZ.updated+'T12:00:00').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
+ return `<section class="blk"><div class="bh"><div><h2>${title}</h2><p class="bhs">Updated ${esc(day)} from Google reviews · <button class="how" data-how>How we pick</button></p></div></div><div class="bz">${L.map(o=>`<a class="bc" href="#r-${esc(o.p.id)}"><div class="im">${o.tag?`<span class="tg">${esc(o.tag)}</span>`:''}${pic(o.p,'s')}</div><div class="bi"><b>${esc(o.p.n)}${ck(o.p)}</b><span class="bsub">${esc(o.p.city)}</span>${rating(o.p)}${o.why?`<span class="why">${esc(o.why)}</span>`:''}</div></a>`).join('')}</div></section>`}
+function howPick(){$('#panel').innerHTML=`<div class="pb"><button class="x" id="dx" aria-label="Close" style="position:static;float:right">×</button><h2 style="margin-bottom:10px">How we pick</h2>
+<p style="margin:0 0 10px"><b>Trending this week</b> shows places getting far more Google reviews this week than their own usual week, from real diners. We check twice a week, Thursday evening and Monday morning.</p>
+<p style="margin:0 0 10px"><b>New & worth the hype</b> shows places that opened in the last 6 months and have already earned it: at least 15 trusted reviews, 4.3 stars or better, few bad reviews, and diners still coming back.</p>
+<p style="margin:0 0 10px">We count each review by how real it looks. Short five-star blurbs, brand-new accounts and sudden review bursts count much less. If a place fails any check, it is left out. No one can pay to be listed.</p>
+<p class="small">Photos come from each restaurant's own Google listing.</p></div>`;$('#sheet').hidden=false;$('#dx').onclick=()=>{$('#sheet').hidden=true}}
 function home(){const B=(BEST[S.bg]||{});const dishes=Object.keys(B).filter(k=>B[k][S.metro]);const byId=Object.fromEntries(P.map(p=>[p.id,p]));
  const cities=Object.entries(cityCenters()).sort((a,b)=>b[1].n-a[1].n);
  const rk=(o,i)=>{const p=o.p;return `<a class="rk${i===0?' top':''}" href="#r-${esc(p.id)}"><span class="no">${i+1}</span><div class="th">${pic(p,"s")}</div><div class="ri"><b>${esc(p.n)}${ck(p)}${o.new?'<span class="nw">New</span>':''}</b><span class="sub">${esc(p.city)}</span>${rating(p)}${o.why?`<span class="why">${esc(o.why)}</span>`:''}</div></a>`};
@@ -318,10 +337,10 @@ function home(){const B=(BEST[S.bg]||{});const dishes=Object.keys(B).filter(k=>B
  <form class="sbox" id="hs" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="hq" type="search" placeholder="Search a dish, restaurant or city" aria-label="Search restaurants"><button>Search</button></form>
  <div class="gt" role="group" aria-label="Food type"><button data-bg="desi" aria-pressed="${S.bg==='desi'}">Desi</button><button data-bg="me" aria-pressed="${S.bg==='me'}">Middle Eastern</button></div>
  <div class="jump">${dishes.map((d,i)=>`<button data-jump="d${i}">${esc(d)}</button>`).join('')}</div></div></section>
- <div class="wrap">${dishes.map((d,i)=>`<section class="blk dsh" id="d${i}"><div class="bh"><div><h2>Best ${esc(d)}</h2></div><a href="#explore" data-dq="${esc(d.split(' ')[0].toLowerCase())}">More</a></div><div class="rks">${B[d][S.metro].map(o=>({p:byId[o.id||o],why:o.why||'',new:o.new})).filter(o=>o.p).map(rk).join('')}</div><button class="sug" data-sug="${esc(d)}">Disagree? Suggest a place</button></section>`).join('')}
+ <div class="wrap">${buzzStrip('trending','Trending this week',byId)}${buzzStrip('hype','New &amp; worth the hype',byId)}${dishes.map((d,i)=>`<section class="blk dsh" id="d${i}"><div class="bh"><div><h2>Best ${esc(d)}</h2></div><a href="#explore" data-dq="${esc(d.split(' ')[0].toLowerCase())}">More</a></div><div class="rks">${B[d][S.metro].map(o=>({p:byId[o.id||o],why:o.why||'',new:o.new})).filter(o=>o.p).map(rk).join('')}</div><button class="sug" data-sug="${esc(d)}">Disagree? Suggest a place</button></section>`).join('')}
  <section class="blk"><div class="bh"><div><h2>Browse by city</h2></div></div><div class="chips">${cities.map(([c,v])=>`<button class="chip" data-city="${esc(c)}">${esc(c)}<b>${v.n}</b></button>`).join('')}</div></section>
  ${foot()}</div>`;
- $('#hs').onsubmit=e=>{e.preventDefault();S.q=$('#hq').value;resetF(true);go('#explore')};
+ $('#hs').onsubmit=e=>{e.preventDefault();S.q=$('#hq').value;resetF(true);go('#explore')};document.querySelectorAll('[data-how]').forEach(b=>b.onclick=howPick);
 }
 function resetF(keepQ){Object.assign(S,{g:'',open:false,halal:'any',tag:'',rate:false,city:'',sort:'best',near:'',shown:24});if(!keepQ)S.q=''}
 function foot(){return `<footer class="foot">Halal status, hours and menus can change. Please confirm with the restaurant before you go. Data from the Texas Halal Directory (texasmuslim.org), restaurant websites, Google and Yelp. Last updated ${esc(UPDATED)}. <a href="#about">How we check halal</a>. Map pins are approximate. Some locations © OpenStreetMap contributors (ODbL).</footer>`}
@@ -445,6 +464,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#sheet').hidden
 window.addEventListener('hashchange',()=>route());
 const ro=new ResizeObserver(()=>{if($('#msvg'))mapDraw(filtered())});ro.observe(document.body);
 segs();
+fetch((new URLSearchParams(location.search).get('preview')==='buzz'?'tools/ranking/data/buzz_preview.json':'buzz.json'),{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(b=>{BUZZ=b;if(b&&P.length&&$('#app').dataset.v==='#home')renderMain('#home')}).catch(()=>{});
 fetch('data.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{P=d.places;BEST=d.best||{};UPDATED=new Date(d.updated+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});route()}).catch(()=>{$('#app').innerHTML='<div class="wrap empty"><b>Could not load restaurants</b>Please reload the page.</div>'});
 }
 </script>
