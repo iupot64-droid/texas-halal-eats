@@ -9,16 +9,22 @@ import json, re, sys
 from score_agg import rank
 from photos import same_place
 
+# Google listing names verified by hand to be the same place as the site's entry.
+SAME = {"kashkan-dhaba-express-mckinney": "Kashkan Dhaba - a Desi Punjabi Dhaba (Mckinney)"}
+
 def main(agg_path, site_path):
     A = json.load(open(agg_path)); cols = A.pop("_cols")
     site = {p["id"]: p for p in json.load(open(site_path))["places"]}
     by = {"dallas": {}, "houston": {}}
     for k, row in A.items():
         r = dict(zip(cols, row)); p = site.get(k)
-        if not p or not same_place(p["n"], r["name"]):
+        if not p or not (same_place(p["n"], r["name"]) or SAME.get(k) == r["name"]):
             print("skip (name)", k, r["name"]); continue
         if "indian" not in p.get("t", []):
             print("skip (not tagged Indian)", p["n"]); continue
+        # Topu 2026-12-09: North Indian = Indian restaurants only, never a Pakistani place.
+        if "pakistani" in p.get("t", []) or "pakistani" in (p.get("d") or "").lower():
+            print("skip (Pakistani)", p["n"]); continue
         txt = (p["n"] + " " + p.get("d", "")).lower()
         if p.get("b", "unv") == "unv" and re.search(r"\bbar\b|cocktail|wine|beer", txt):
             print("skip (alcohol, no halal claim)", p["n"]); continue
