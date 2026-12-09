@@ -335,7 +335,7 @@ function howPick(){$('#panel').innerHTML=`<div class="pb"><button class="x" id="
 const DQ={'North Indian':'butter chicken','Karachi street food':'bun kabab','Desi Chinese':'manchurian','Chops & sajji':'chops','Paya & nashta':'paya','Fried fish':'fish'};
 const GROUPS={desi:[['Weekend nashta',['Halwa puri','Paya & nashta','Nihari','Haleem']],['Mains',['Biryani','Karahi','North Indian','Chops & sajji','Kebabs & BBQ']],['Street food',['Chaat','Karachi street food','Fried fish','Desi Chinese']],['Regional',['Bangladeshi','Dosa & South Indian']],['Sweets & chai',['Desi sweets','Falooda & kulfi','Chai']]],
  me:[['Grill & mains',['Shawarma','Kebab & mixed grill','Yemeni & mandi','Turkish','Persian','Afghan']],['Bakery & mezze',['Manakish & bakery','Falafel & hummus']],['Sweets & coffee',['Kunafa','Arab desserts','Yemeni coffee']]]};
-const PGROUPS=/[?&]preview=groups/.test(location.search);
+const PGROUPS=true;
 function home(){const B=(BEST[S.bg]||{});let dishes=Object.keys(B).filter(k=>B[k][S.metro]);const GR=PGROUPS?(GROUPS[S.bg]||[]).map(([g,L])=>[g,L.filter(d=>dishes.includes(d))]).filter(([g,L])=>L.length):null;if(GR){const seen=GR.flatMap(x=>x[1]);const rest=dishes.filter(d=>!seen.includes(d));if(rest.length)GR.push(['More',rest]);dishes=GR.flatMap(x=>x[1])}const byId=Object.fromEntries(P.map(p=>[p.id,p]));
  const cities=Object.entries(cityCenters()).sort((a,b)=>b[1].n-a[1].n);
  const rk=(o,i)=>{const p=o.p;return `<a class="rk${i===0?' top':''}" href="#r-${esc(p.id)}"><span class="no">${i+1}</span><div class="th">${pic(p,"s")}</div><div class="ri"><b>${esc(p.n)}${ck(p)}${o.new?'<span class="nw">New</span>':''}</b><span class="sub">${esc(p.city)}</span>${rating(p)}${o.why?`<span class="why">${esc(o.why)}</span>`:''}</div></a>`};
