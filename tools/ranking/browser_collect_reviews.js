@@ -24,11 +24,11 @@
     return Math.round(n * { minute: 0, hour: 0, day: 1, week: 7, month: 30, year: 365 }[m[2]]);
   }
   async function open(q) {
-    const box = $('#searchboxinput');
+    const box = $('#searchboxinput') || $('input[name=q]');
     if (!box) throw new Error('no search box');
     const oldH = ($('h1.DUwDvf') || {}).textContent || '';
-    box.value = q; box.dispatchEvent(new Event('input', { bubbles: true }));
-    ($('#searchbox-searchbutton') || $('button[aria-label="Search"]')).click();
+    box.focus(); box.value = q; box.dispatchEvent(new Event('input', { bubbles: true }));
+    box.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', code: 'Enter', keyCode: 13, which: 13, bubbles: true }));
     // either a place page opens or a results list appears
     await waitFor(() => { const h = $('h1.DUwDvf'); return (h && h.textContent && h.textContent !== oldH) || $$('a.hfpxzc').length; }, 10000);
     if (!$('h1.DUwDvf') || $('h1.DUwDvf').textContent === oldH) {
