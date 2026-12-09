@@ -46,7 +46,7 @@
     const rc = +((f.match(/\(([\d,]+)\)/) || [])[1] || '0').replace(/,/g, '');
     return { name, rating, rc };
   }
-  async function reviews(maxN = 900, maxDays = 210) {
+  async function reviews(maxN = 900, maxDays = 210, buzzMode = false) {
     const tab = $$('button[role=tab]').find(b => /reviews/i.test(b.textContent));
     if (!tab) throw new Error('no reviews tab');
     tab.click(); await sleep(1800);
@@ -85,7 +85,11 @@
       short5: all.filter(r => r.s === 5 && r.t.length < 45).length,
       new2: all.filter(r => r.d <= 14).length,
       new2five: all.filter(r => r.d <= 14 && r.s === 5).length,
-      R: all.filter(r => r.t && DISH.test(r.t)).map(r => ({ ...r, t: r.t.slice(0, 400) })),
+      R: buzzMode ? undefined : all.filter(r => r.t && DISH.test(r.t)).map(r => ({ ...r, t: r.t.slice(0, 400) })),
+      // Buzz baseline: every review in the window as [daysAgo, stars, reviewerCount, textLength],
+      // plus the text of the newest 40 from the last 14 days (for dish words and trust checks).
+      B: buzzMode ? all.map(r => [r.d, r.s, r.rc, r.t.length]) : undefined,
+      T: buzzMode ? all.filter(r => r.d < 14 && r.t).slice(0, 40).map(r => ({ ...r, t: r.t.slice(0, 220) })) : undefined,
     };
   }
   async function run(queue, storeKey) {
@@ -95,7 +99,7 @@
       if (store[item.key]) { window.HDT_P++; continue; }
       try {
         const head = await open(item.q);
-        const rv = await reviews(item.maxN || 900, item.maxDays || 210);
+        const rv = await reviews(item.maxN || 900, item.maxDays || 210, !!item.buzz);
         store[item.key] = { q: item.q, ...head, ...rv };
       } catch (e) { store[item.key] = { q: item.q, err: String(e).slice(0, 120) }; window.HDT_ERR = String(e); }
       localStorage[storeKey] = JSON.stringify(store);
