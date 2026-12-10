@@ -26,6 +26,7 @@ def score(p):
 log=[]
 for g,labs in d['best'].items():
     for lab,mets in labs.items():
+        if lab not in SPEC: continue
         for m,lst in mets.items():
             cur=[P[o['id']] for o in lst if o['id'] in P]
             cands=[]
@@ -59,6 +60,7 @@ def brand(n):
 fill=[]
 for g,labs in d['best'].items():
     for lab,mets in labs.items():
+        if lab not in SPEC: continue
         for m,lst in mets.items():
             seen=set();keep=[]
             for o in lst:
