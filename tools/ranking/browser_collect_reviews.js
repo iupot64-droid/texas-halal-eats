@@ -67,7 +67,7 @@
       const rs = $$('div.jftiEf'); const last = rs[rs.length - 1];
       const d = last ? days(($('span.rsqaWe', last) || {}).textContent) : 0;
       if (rs.length >= maxN || d > maxDays + 30) break;
-      if (rs.length === lastCount) { if (++still >= 6) break; } else still = 0;
+      if (rs.length === lastCount) { if (++still >= (window.HDT_STILL || 6)) break; } else still = 0;
       lastCount = rs.length;
     }
     $$('button.w8nwRe').forEach(b => { try { b.click(); } catch (e) {} });

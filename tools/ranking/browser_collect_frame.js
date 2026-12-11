@@ -31,6 +31,11 @@
         if (!d.querySelector('h1.DUwDvf')) { d.querySelector('a.hfpxzc').click(); for (let t = 0; t < 30 && !d.querySelector('h1.DUwDvf'); t++) await HDT_SLEEP(500); }
         await HDT_SLEEP(1500);
         const w = f.contentWindow; if (!w.HDT) w.eval(window._src);
+        w.HDT_STILL = 14; // reviews load slower inside the frame
+        // Open the reviews tab and wait until reviews and the sort button are there,
+        // otherwise reviews() starts too early and stops at the first 10.
+        const tab = [...d.querySelectorAll('button[role=tab]')].find(b => /reviews/i.test(b.textContent));
+        if (tab) { tab.click(); for (let t = 0; t < 30; t++) { await HDT_SLEEP(500); if (d.querySelector('div.jftiEf') && d.querySelector('button[aria-label="Sort reviews"]')) break; } }
         const name = (d.querySelector('h1.DUwDvf') || {}).textContent || '';
         const fx = (d.querySelector('div.F7nice') || {}).textContent || '';
         const head = { name, rating: parseFloat(fx) || 0, rc: +((fx.match(/\(([\d,]+)\)/) || [])[1] || '0').replace(/,/g, '') };
