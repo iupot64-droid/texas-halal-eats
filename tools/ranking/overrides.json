@@ -5,7 +5,7 @@
    null
   ],
   [
-   "biryani-pot-houston",
+   "rizwan-biryani-houston",
    null
   ],
   [
@@ -30,14 +30,14 @@
  "desi|Bangladeshi|houston": [
   [
    "bengal-cafe-sweets-houston",
-   "Bengali snacks and sweets coffee house on Hillcroft; the widest Bengali snack and mishti range in Houston."
-  ],
-  [
-   "bd-restaurant-houston",
    null
   ],
   [
    "bangla-kitchen-sweets-sugar-land",
+   null
+  ],
+  [
+   "maharajah-restaurant-houston",
    null
   ]
  ],
@@ -72,15 +72,15 @@
  "desi|Nihari|houston": [
   [
    "agas-restaurant-catering-houston",
-   "Houston locals' pick for nihari; the city's busiest desi kitchen (about 22 Google reviews a day)."
+   null
   ],
   [
-   "ashar-s-kitchen-sugar-land",
-   "Houston's best-known nihari name (933 review mentions over the years); also a locals' pick."
+   "ashar-s-kitchen-houston",
+   null
   ],
   [
    "a-n-s-halal-kitchen-houston",
-   "27 nihari compliments and no complaints in recent Google reviews."
+   null
   ]
  ],
  "desi|Kebabs & BBQ|dallas": [
@@ -156,15 +156,8 @@
    null
   ],
   [
-   "bbq-king-garland",
-   null
-  ],
-  [
    "shaahi-biryani-plano",
-   null,
-   {
-    "hm": true
-   }
+   null
   ]
  ],
  "me|Shawarma|houston": [

@@ -447,7 +447,7 @@ const heart=p=>`<button class="heart" data-save="${esc(p.id)}" aria-pressed="${s
 function card(p,showBest){const st=status(p);const bt=showBest&&p.best.length?`<span class="best">Best ${esc(p.best[0].toLowerCase())}</span>`:'';
  return `<div class="card"><a class="cl" href="#r-${esc(p.id)}"><div class="art">${pic(p)}${bt}</div><div class="cb"><h3>${esc(p.n)}${ck(p)}</h3><div class="sub">${esc(sub(p))}${S.near&&p._d!=null?' · '+p._d.toFixed(1)+' mi':''}</div><div class="meta">${rating(p)}</div>${p.f&&/closed|not fully|disputed/i.test(p.f)?`<div class="warn">${esc(p.f.split(' — ')[0])}</div>`:''}</div></a>${heart(p)}</div>`}
 const inMetro=()=>P.filter(p=>p.m===S.metro);
-const score=p=>(p.r||3.6)*Math.log10((p.rc||20)+10)+({cert:1.2,full:1,part:0,unv:.2}[bk(p.b)])+(p.best.length?.8:0);
+const score=p=>(p.fade?-50:0)+(p.r||3.6)*Math.log10((p.rc||20)+10)+({cert:1.2,full:1,part:0,unv:.2}[bk(p.b)])+(p.best.length?.8:0);
 const metroName=()=>S.metro==='dallas'?'Dallas–Fort Worth':'Greater Houston';
 const shortMetro=()=>S.metro==='dallas'?'Dallas':'Houston';
 
@@ -459,10 +459,10 @@ const LQ={'Biryani':/biry?ani|biriyani|kacchi|pulao/,'Nihari':/nihari|nehari|nal
 'Fried chicken & wings':/chicken|wings/,'Burgers':/burger/,'Tacos & Tex-Mex':/taco|birria|mexican|quesadilla|burrito/,'Pizza':/pizza/,'Chinese':/chinese|uyghur|lanzhou|hakka|hand-pulled|noodle/,'Korean':/korean|bulgogi|galbi|kbbq/,'Asian':/thai|korean|asian|sushi|ramen|malaysian|pho|noodle/};
 const NOPAK=new Set(['North Indian','South Indian']);
 function listIds(l,g){const B=(BEST[g]||{})[l];return ((B&&B[S.metro])||[]).map(o=>o.id||o)}
-const NEVER=/javed nihari/i;
+const NEVER=/javed nihari/i;/* p.fade: faded/legacy places, always sorted last and never in lists */
 const xo=(l,g)=>((EXP[S.metro]||{})[g+'|'+l])||{};
-function inList(p,l,g){if(NEVER.test(p.n))return false;if(listIds(l,g).includes(p.id))return true;const x=xo(l,g);if((x.drop||[]).includes(p.id))return false;if((x.add||[]).includes(p.id))return true;if((p.g||'desi')!==g)return false;if(p.f&&/closed/i.test(p.f))return false;if(NOPAK.has(l)&&p.t.includes('pakistani'))return false;const re=LQ[l];if(!re)return false;return re.test((p.n+' '+p.k.join(' ')+' '+p.d).toLowerCase())}
-const bayes=p=>((p.r||0)*(p.rc||0)+4.2*150)/((p.rc||0)+150);
+function inList(p,l,g){if(NEVER.test(p.n)||p.fade)return false;if(listIds(l,g).includes(p.id))return true;const x=xo(l,g);if((x.drop||[]).includes(p.id))return false;if((x.add||[]).includes(p.id))return true;if((p.g||'desi')!==g)return false;if(p.f&&/closed/i.test(p.f))return false;if(NOPAK.has(l)&&p.t.includes('pakistani'))return false;const re=LQ[l];if(!re)return false;return re.test((p.n+' '+p.k.join(' ')+' '+p.d).toLowerCase())}
+const bayes=p=>(p.fade?-50:0)+((p.r||0)*(p.rc||0)+4.2*150)/((p.rc||0)+150);
 function filtered(){let L=inMetro();const q=S.q.trim().toLowerCase();
  if(q&&!S.list){const w=q.split(/\s+/);L=L.filter(p=>{const h=(p.n+' '+p.city+' '+p.k.join(' ')+' '+p.d+' '+p.t.map(t=>TAGN[t]).join(' ')+' '+p.best.join(' ')).toLowerCase();return w.every(x=>h.includes(x))})}
  if(S.list){L=L.filter(p=>inList(p,S.list,S.g))}else if(S.g)L=L.filter(p=>(p.g||'desi')===S.g);
