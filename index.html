@@ -204,7 +204,7 @@ table.hr tr.now td{font-weight:800;color:var(--chili2)}
  .tabs svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
  .hero .wrap{grid-template-columns:minmax(0,1fr);padding-block:22px 26px;gap:10px}
  .spread{order:-1;max-height:150px;aspect-ratio:2.6;justify-self:stretch}
- .logo span{display:none}
+ .logo span{font-size:16px}
  .row{grid-auto-columns:minmax(240px,80%)}
  .crave{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding-inline:16px}
  .crave button{flex:none}
@@ -222,6 +222,44 @@ table.hr tr.now td{font-weight:800;color:var(--chili2)}
 .bhs{font-size:13px;color:var(--mut);margin-top:2px}
 .how{background:none;border:0;padding:0;color:inherit;font:inherit;text-decoration:underline;cursor:pointer}
 .grp{font-family:Fraunces,serif;font-size:1.6rem;margin:34px 0 4px;padding-top:14px;border-top:2px solid #f2a900;color:#0d4a37}
+
+/* ===== v2 facelift (2026-12-12) ===== */
+:root{--bg:light-dark(#f7f5f0,#0c1411);--sf:light-dark(#fff,#141f1b);--line:light-dark(#e9e5db,#24332d);--mut:light-dark(#66716b,#9fb2a8);--r:18px;--sh2:0 1px 1px rgb(0 0 0/.04),0 8px 24px -12px rgb(16 36 28/.28)}
+.hx{padding:28px 0 18px;background:radial-gradient(120% 90% at 100% 0,light-dark(#e8f1ec,#12241d) 0,transparent 60%),var(--bg)}
+.hx .eyb{margin:0 0 6px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--chili2)}
+.hx h1{font:700 clamp(28px,4.4vw,46px)/1.08 Fraunces,Georgia,serif;letter-spacing:-.02em;margin:0 0 18px;max-width:18ch;color:var(--ink)}
+.sbox2{display:flex;align-items:center;gap:10px;background:var(--sf);border:1px solid var(--line);border-radius:14px;height:52px;padding:0 16px;box-shadow:var(--sh2);max-width:620px}
+.sbox2 svg{width:20px;height:20px;color:var(--mut);flex:none}.sbox2 input{flex:1;border:0;background:none;outline:0;font-size:16px;height:100%}
+.seg3{display:flex;gap:4px;margin-top:14px;padding:4px;background:light-dark(#ece8de,#18251f);border-radius:12px;max-width:620px}
+.seg3 button{flex:1;border:0;background:none;border-radius:9px;height:38px;font-weight:700;font-size:14px;color:var(--mut);white-space:nowrap;padding:0 6px}
+.seg3 button[aria-pressed=true]{background:light-dark(#fff,#2c5444);color:var(--ink);box-shadow:0 1px 3px rgb(0 0 0/.12)}
+.dnav{position:sticky;top:64px;z-index:20;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.dnr{display:flex;gap:6px;align-items:center;overflow-x:auto;scrollbar-width:none;padding-block:10px}.dnr::-webkit-scrollbar{display:none}
+.dnr>button{flex:none;border:1px solid var(--line);background:var(--sf);border-radius:999px;height:34px;padding:0 14px;font-weight:600;font-size:14px;white-space:nowrap}
+.area{flex:none;display:flex;align-items:center;gap:4px;height:34px;padding:0 10px;border-radius:999px;background:var(--em);color:#fff;font-weight:700;font-size:14px}
+.area svg{width:16px;height:16px}.area select{border:0;background:none;color:#fff;font-weight:700;font-size:14px;outline:0;max-width:140px}.area option{color:#10241c}
+.grp2{font:800 12px/1 "Plus Jakarta Sans",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin:40px 0 4px;display:flex;align-items:center;gap:12px}.grp2::after{content:"";flex:1;height:1px;background:var(--line)}
+.lst{padding:18px 0 6px}
+.lh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.lh h3{margin:0;font:800 21px/1.2 "Plus Jakarta Sans",sans-serif;letter-spacing:-.02em}
+.lha{display:flex;align-items:center;gap:6px}.ib{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--sf);display:grid;place-items:center;color:var(--mut)}.ib svg{width:16px;height:16px}
+.see{font-weight:700;font-size:14px;color:var(--chili2);text-decoration:none;padding:6px 4px}.see::after{content:" →"}
+.pcs{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(260px,1fr);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:6px;margin-inline:calc(-1*max(16px,env(safe-area-inset-left)));padding-inline:max(16px,env(safe-area-inset-left))}.pcs::-webkit-scrollbar{display:none}.pcs{scroll-padding-inline:max(16px,env(safe-area-inset-left))}
+.pc{scroll-snap-align:start;display:flex;flex-direction:column;background:var(--sf);border-radius:var(--r);overflow:hidden;text-decoration:none;box-shadow:var(--sh2);border:1px solid var(--line);transition:transform .15s}
+.pc:hover{transform:translateY(-2px)}
+.pci{position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--sf2)}
+.pci .pf,.pci .pf svg,.pci .pf img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pcn{position:absolute;left:10px;top:10px;background:rgb(255 255 255/.94);color:#10241c;font-weight:800;font-size:13px;padding:4px 10px;border-radius:999px;box-shadow:0 2px 6px rgb(0 0 0/.15)}
+.pc.pc1 .pcn{background:var(--saf);color:#10241c}.pc.hmr .pcn{background:#10241c;color:#fff;font-weight:700}
+.pcw{position:absolute;right:10px;top:10px;background:var(--em);color:#fff;font-weight:700;font-size:12px;padding:4px 9px;border-radius:999px}
+.pcb{padding:12px 14px 14px;display:flex;flex-direction:column;gap:3px}
+.pcb b{font-size:16.5px;font-weight:800;letter-spacing:-.01em;display:flex;align-items:center;gap:5px}.pcb b .ck{width:16px;height:16px;flex:none}
+.pcm{font-size:13.5px;color:var(--mut)}.pcm .st{color:var(--ink);font-weight:700}.pcm .rc{margin-left:2px}
+.pcy{font-size:14px;line-height:1.45;color:var(--ink);opacity:.85;margin-top:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.sug2{border:0;background:none;color:var(--mut);font-size:13px;font-weight:600;padding:8px 0;text-decoration:underline;text-underline-offset:3px}
+@media(min-width:900px){.pcs{grid-auto-flow:row;grid-template-columns:repeat(3,1fr);overflow:visible;margin-inline:0;padding-inline:0}.pcs .hmr{grid-column:auto}}
+@media(max-width:760px){.dnav{top:58px}.pcs{grid-auto-columns:74%}.hx{padding-top:20px}.hx h1{font-size:30px}.area select{max-width:96px}}
+.blk .bh h2{font:800 21px/1.2 "Plus Jakarta Sans",sans-serif;letter-spacing:-.02em}.bhs{font-size:13px}
 </style>
 </head>
 <body>
@@ -355,16 +393,19 @@ const BGN={desi:'desi',me:'Middle Eastern',more:'burgers, Chinese, tacos &amp; m
 const PGROUPS=true;
 function home(){const B=(BEST[S.bg]||{});let dishes=Object.keys(B).filter(k=>B[k][S.metro]);const GR=PGROUPS?(GROUPS[S.bg]||[]).map(([g,L])=>[g,L.filter(d=>dishes.includes(d))]).filter(([g,L])=>L.length):null;if(GR){const seen=GR.flatMap(x=>x[1]);const rest=dishes.filter(d=>!seen.includes(d));if(rest.length)GR.push(['More',rest]);dishes=GR.flatMap(x=>x[1])}const byId=Object.fromEntries(P.map(p=>[p.id,p]));
  const cities=Object.entries(cityCenters()).sort((a,b)=>b[1].n-a[1].n);
- const rk=(o,i)=>{const p=o.p;return `${o.hm?'<div class="hm">Honorable mention</div>':''}<a class="rk${i===0?' top':''}${o.hm?' hmr':''}" href="#r-${esc(p.id)}"><span class="no">${o.hm?'★':i+1}</span><div class="th">${pic(p,"s")}</div><div class="ri"><b>${esc(p.n)}${ck(p)}${o.new?'<span class="nw">New</span>':''}</b><span class="sub">${esc(p.city)}</span>${rating(p)}${o.why?`<span class="why">${esc(o.why)}</span>`:''}</div></a>`};
- $('#app').innerHTML=`<section class="intro"><div class="wrap"><h1>The best ${S.bg==='more'?BGN.more:BGN[S.bg]+' food'} in ${shortMetro()}</h1><p>Top 3 places for every dish, picked from ratings, review counts, menus and local food guides.</p>
- <form class="sbox" id="hs" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="hq" type="search" placeholder="Search a dish, restaurant or city" aria-label="Search restaurants"><button>Search</button></form>
- <div class="gt" role="group" aria-label="Food type"><button data-bg="desi" aria-pressed="${S.bg==='desi'}">Desi</button><button data-bg="me" aria-pressed="${S.bg==='me'}">Middle Eastern</button><button data-bg="more" aria-pressed="${S.bg==='more'}">More halal</button></div>
- <div class="areas"><span>Your area:</span>${cities.slice(0,9).map(([c,v])=>`<button class="chip ac" data-city="${esc(c)}">${esc(c)}</button>`).join('')}</div>
- <div class="jump">${GR?GR.map(([g,L])=>`<button data-jump="d${dishes.indexOf(L[0])}">${esc(g)}</button>`).join(''):dishes.map((d,i)=>`<button data-jump="d${i}">${esc(d)}</button>`).join('')}</div></div></section>
- <div class="wrap">${buzzStrip('trending','Trending this week',byId)||buzzStrip('busy','Busiest this week',byId)}${buzzStrip('hype','New &amp; worth the hype',byId)}${dishes.map((d,i)=>`${GR&&GR.some(([g,L])=>L[0]===d)?`<h2 class="grp">${esc(GR.find(([g,L])=>L[0]===d)[0])}</h2>`:''}<section class="blk dsh" id="d${i}" data-d="${esc(d)}"><div class="bh"><div><h2>Best ${esc(d)}</h2></div><span class="bha"><button class="shl" data-share="${esc(d)}" aria-label="Share the Best ${esc(d)} list">Share</button><a href="#explore" data-list="${esc(d)}" data-dq="${esc(DQ[d]||d.split(' ')[0].toLowerCase())}">More</a></span></div><div class="rks">${B[d][S.metro].map(o=>({p:byId[o.id||o],why:o.why||'',new:o.new,hm:o.hm})).filter(o=>o.p).map(rk).join('')}</div><button class="sug" data-sug="${esc(d)}">Disagree? Suggest a place</button></section>`).join('')}
- <section class="blk"><div class="bh"><div><h2>Browse by city</h2></div></div><div class="chips">${cities.map(([c,v])=>`<button class="chip" data-city="${esc(c)}">${esc(c)}<b>${v.n}</b></button>`).join('')}</div></section>
+ const pc=(o,i)=>{const p=o.p;return `<a class="pc${i===0&&!o.hm?' pc1':''}${o.hm?' hmr':''}" href="#r-${esc(p.id)}"><div class="pci">${pic(p,"s")}<span class="pcn">${o.hm?'Honorable mention':'#'+(i+1)}</span>${o.new?'<span class="pcw">New</span>':''}</div><div class="pcb"><b>${esc(p.n)}${ck(p)}</b><span class="pcm">${p.r?`<span class="st">★ ${p.r.toFixed(1)}</span><span class="rc">${p.rc?'('+kfmt(p.rc)+')':''}</span> · `:''}${esc(p.city)}</span>${o.why?`<span class="pcy">${esc(o.why)}</span>`:''}</div></a>`};
+ const ICON={share:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="M12 3v13M7 8l5-5 5 5"/></svg>',pin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>'};
+ const title={desi:'Desi',me:'Middle Eastern',more:'Burgers, Chinese, tacos & more'}[S.bg];
+ $('#app').innerHTML=`<section class="hx"><div class="wrap">
+ <p class="eyb">${esc(metroName())}</p><h1>Find the best ${S.bg==='more'?'burgers, Chinese, tacos &amp; more':S.bg==='me'?'Middle Eastern food':'desi food'}, dish by dish.</h1>
+ <form class="sbox2" id="hs" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="hq" type="search" placeholder="Biryani, shawarma, a restaurant…" aria-label="Search restaurants" enterkeyhint="search"></form>
+ <div class="seg3" role="tablist" aria-label="Food type"><button data-bg="desi" role="tab" aria-pressed="${S.bg==='desi'}">Desi</button><button data-bg="me" role="tab" aria-pressed="${S.bg==='me'}">Middle Eastern</button><button data-bg="more" role="tab" aria-pressed="${S.bg==='more'}">More halal</button></div>
+ </div></section>
+ <nav class="dnav" aria-label="Sections"><div class="wrap dnr"><label class="area">${ICON.pin}<select id="area" aria-label="Area"><option value="">All areas</option>${cities.map(([c,v])=>`<option value="${esc(c)}">${esc(c)} (${v.n})</option>`).join('')}</select></label>${GR?GR.map(([g,L])=>`<button data-jump="d${dishes.indexOf(L[0])}">${esc(g)}</button>`).join(''):''}</div></nav>
+ <div class="wrap">${buzzStrip('trending','Trending this week',byId)||buzzStrip('busy','Busiest this week',byId)}${buzzStrip('hype','New &amp; worth the hype',byId)}${dishes.map((d,i)=>`${GR&&GR.some(([g,L])=>L[0]===d)?`<h2 class="grp2">${esc(GR.find(([g,L])=>L[0]===d)[0])}</h2>`:''}<section class="lst" id="d${i}" data-d="${esc(d)}"><div class="lh"><h3>Best ${esc(d)}</h3><span class="lha"><button class="ib" data-share="${esc(d)}" aria-label="Share the Best ${esc(d)} list">${ICON.share}</button><a class="see" href="#explore" data-list="${esc(d)}" data-dq="${esc(DQ[d]||d.split(' ')[0].toLowerCase())}">See all</a></span></div><div class="pcs">${B[d][S.metro].map(o=>({p:byId[o.id||o],why:o.why||'',new:o.new,hm:o.hm})).filter(o=>o.p).map(pc).join('')}</div><button class="sug2" data-sug="${esc(d)}">Know a better spot? Tell us</button></section>`).join('')}
  ${foot()}</div>`;
  $('#hs').onsubmit=e=>{e.preventDefault();S.q=$('#hq').value;resetF(true);go('#explore')};document.querySelectorAll('[data-how]').forEach(b=>b.onclick=howPick);
+ $('#area').onchange=e=>{if(!e.target.value)return;resetF();S.city=e.target.value;go('#explore')};
 }
 function resetF(keepQ){Object.assign(S,{list:'',g:'',open:false,halal:'any',tag:'',rate:false,city:'',sort:'best',near:'',shown:24});if(!keepQ)S.q=''}
 function foot(){return `<footer class="foot">Halal status, hours and menus can change. Please confirm with the restaurant before you go. Data from the Texas Halal Directory (texasmuslim.org), restaurant websites, Google and Yelp. Last updated ${esc(UPDATED)}. <a href="#about">How we check halal</a>. Map pins are approximate. Some locations © OpenStreetMap contributors (ODbL).</footer>`}
