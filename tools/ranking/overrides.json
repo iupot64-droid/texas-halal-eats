@@ -149,24 +149,31 @@
  "desi|Haleem|dallas": [
   [
    "alvi-s-kitchen-carrollton",
-   "Most haleem praise in Dallas: 33 compliments, 2 complaints."
+   null
   ],
   [
    "imperial-biryani-richardson",
-   "Well-known haleem, mentioned in 142 reviews over the years."
+   null
+  ],
+  [
+   "bbq-king-garland",
+   null
   ],
   [
    "shaahi-biryani-plano",
-   "Haleem praised with no recent complaints."
+   null,
+   {
+    "hm": true
+   }
   ]
  ],
  "me|Shawarma|houston": [
   [
-   "la-pasha-lounge-grill-houston",
+   "halal-shawarma-hala-houston",
    null
   ],
   [
-   "halal-shawarma-hala-houston",
+   "la-pasha-lounge-grill-houston",
    null
   ],
   [
