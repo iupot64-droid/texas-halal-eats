@@ -212,12 +212,9 @@ body.scrolled .top::after{opacity:1}
 .pm .st{color:var(--l1);font-weight:500}
 .pm .st svg{width:13px;height:13px;fill:var(--star);vertical-align:-1px;margin-right:2px}
 .hp{display:inline-flex;align-items:center;gap:6px;font:600 12px/22px var(--sans);letter-spacing:.01em;padding:0 9px;border-radius:11px;vertical-align:1px;white-space:nowrap}
-.hp.cert{background:var(--tint);color:var(--tint-ink)}
-.hp.full{background:var(--tint-soft);color:var(--tint-text)}
-.hp.part{background:#fbf0d9;color:#7a4a00}
-.hp.unv{background:var(--fill);color:var(--l2)}
-@media (prefers-color-scheme:dark){.panel,.fpn{background:#1c1c1e}.panel .grp,.panel .ol,.panel .ig,.panel .acts a,.panel .acts button:not(.pri),.panel .rkin a,.panel textarea,.fpn .fgr{background:#2c2c2e}.panel .acts .pri{background:var(--tint)}.hp.full{color:#8fd6b8}}
-@media (prefers-color-scheme:dark){.hp.part{background:#3a2a0e;color:#f2c070}}
+.hp.cert,.hp.full,.hp.part,.hp.unv{background:var(--fill2);color:var(--l2);font-weight:500}
+@media (prefers-color-scheme:dark){.panel,.fpn{background:#1c1c1e}.panel .grp,.panel .ol,.panel .ig,.panel .acts a,.panel .acts button:not(.pri),.panel .rkin a,.panel textarea,.fpn .fgr{background:#2c2c2e}.panel .acts .pri{background:var(--tint)}}
+
 .acts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:16px 0 0}
 .acts a,.acts button{height:56px;border:0;border-radius:var(--r-md);background:var(--sf);color:var(--tint-text);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font:600 12px/14px var(--sans);letter-spacing:0}
 .acts a:active,.acts button:active{opacity:.7}
@@ -337,7 +334,7 @@ const BADGE={cert:{t:'Certified halal',s:'Certified halal',c:'var(--cert)',d:'A 
  part:{t:'Partly halal',s:'Partly halal',c:'var(--part)',d:'Only some items are halal, or the menu also has non-halal items or alcohol. Ask which dishes.'},
  unv:{t:'Not yet verified',s:'Not yet verified',c:'var(--unv)',d:'Listed as halal by a third party such as Zabihah, but not confirmed by the restaurant. Call ahead.'}};
 const bk=b=>b==='partial'?'part':b;
-const TAGS=[['middle-eastern','Middle Eastern'],['pakistani','Pakistani'],['indian','Indian'],['bangladeshi','Bangladeshi'],['south-indian','South Indian & Hyderabadi'],['biryani','Biryani & mandi'],['bbq','BBQ & kebabs'],['chaat','Chaat & street food'],['fusion','Desi fusion'],['sweets','Sweets & chai'],['chinese','Chinese'],['mexican','Tacos & Tex-Mex'],['burgers','Burgers'],['chicken','Fried chicken & wings'],['pizza','Pizza'],['steak','Steak'],['asian','Korean & Asian'],['african','Somali & East African']];
+const TAGS=[['middle-eastern','Middle Eastern'],['pakistani','Pakistani'],['indian','Indian'],['bangladeshi','Bangladeshi'],['south-indian','South Indian & Hyderabadi'],['biryani','Biryani & mandi'],['bbq','BBQ & kebabs'],['chaat','Chaat & street food'],['fusion','Desi fusion'],['sweets','Sweets & chai'],['chinese','Chinese'],['mexican','Tacos & Tex-Mex'],['burgers','Burgers'],['chicken','Fried chicken & wings'],['pizza','Pizza'],['steak','Steak'],['asian','Korean & Asian'],['african','African']];
 const TAGN=Object.fromEntries(TAGS);
 const hash=s=>{let h=7;for(const c of s)h=(h*31+c.charCodeAt(0))%9973;return h};
 const SVG={
@@ -357,7 +354,7 @@ const IC={dir:'<path d="M3 11l18-8-8 18-2-8z"/>',call:'<path d="M5 4h4l2 5-2.5 1
 function nowTX(){const f=new Intl.DateTimeFormat('en-US',{timeZone:'America/Chicago',weekday:'short',hour:'numeric',minute:'numeric',hourCycle:'h23'}).formatToParts(new Date());const g=t=>f.find(x=>x.type===t).value;return{d:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(g('weekday')),m:(+g('hour'))*60+(+g('minute'))}}
 const fmt=m=>{m=m%1440;const h=Math.floor(m/60),mi=m%60;return (h===0?12:h>12?h-12:h)+(mi?':'+String(mi).padStart(2,'0'):'')+(h<12?' AM':' PM')};
 const kfmt=n=>n>=1000?(n/1000).toFixed(n>=10000?0:1).replace('.0','')+'k':String(n);
-const CN={pakistani:'Pakistani',indian:'Indian',bangladeshi:'Bangladeshi','south-indian':'South Indian','middle-eastern':'Middle Eastern',chinese:'Chinese',mexican:'Tacos & Tex-Mex',burgers:'Burgers',chicken:'Fried chicken',pizza:'Pizza',steak:'Steakhouse',asian:'Asian',korean:'Korean',african:'East African'};
+const CN={pakistani:'Pakistani',indian:'Indian',bangladeshi:'Bangladeshi','south-indian':'South Indian','middle-eastern':'Middle Eastern',chinese:'Chinese',mexican:'Tacos & Tex-Mex',burgers:'Burgers',chicken:'Fried chicken',pizza:'Pizza',steak:'Steakhouse',asian:'Asian',korean:'Korean',african:'African'};
 const cuis=p=>Object.keys(CN).filter(t=>p.t.includes(t)).map(t=>CN[t]).slice(0,2).join(' & ')||({me:'Middle Eastern',more:'Restaurant'}[p.g]||'Desi');
 const sub=p=>[cuis(p),p.city].join(' · ');
 const inMetro=()=>P.filter(p=>p.m===S.metro);
@@ -370,7 +367,7 @@ const miles=(a,b)=>{const R=3959,t=Math.PI/180,dl=(b.lat-a.lat)*t,dg=(b.lng-a.ln
 
 const LQ={'Biryani':/biry?ani|biriyani|kacchi|pulao/,'Nihari':/nihari|nehari|nalli/,'Karahi':/karahi|karhai|kadai/,'North Indian':/butter chicken|tikka masala|north indian|punjabi|tandoor|paneer|dal makhani/,'Kebabs & BBQ':/kaba?b|kebab|kabob|bbq|barbe?cue|seekh|boti|tikka/,'Chops & sajji':/chops|sajji/,'Halwa puri':/halwa ?puri|puri bhaji|nashta/,'Paya & nashta':/\bpaya|nashta|siri paye/,'Chaat':/chaat|pani ?puri|gol ?gapp?a|bhel|papri|dahi bhall?a|fuchka/,'Karachi street food':/bun kaba?b|bun kebab|karachi|paratha roll|rolls/,'Fried fish':/fish/,'Desi Chinese':/chinese|manchurian|hakka|chilli chicken|chili chicken/,'Haleem':/haleem|daleem/,'Bangladeshi':/bangladeshi|bengali|kacchi|fuchka|bhuna/,'Desi sweets':/sweets|mithai|jalebi|gulab jamun|rasmalai|rasgulla|barfi/,'Falooda & kulfi':/falooda|kulfi/,'Chai':/\bchai\b|karak/,'Food trucks':/food truck|\btruck\b/,'Food truck parks':/truck park/,'Late-night eats':/late[- ]night|open late|until [1-4] ?am/,'South Indian':/dosa|idli|south indian|chettinad|uttapam|vada/,'Brisket':/brisket/,
 'Shawarma':/shawarma/,'Yemeni & mandi':/mandi|yemeni|haneeth|zurbian|fahsa|madghout/,'Kebab & mixed grill':/kaba?b|kebab|kabob|mixed grill|kofta|shish|koobideh/,'Falafel & hummus':/falafel|hummus/,'Manakish & bakery':/manakish|manaeesh|manakeesh|bakery|fatayer|zaatar|za'atar/,'Kunafa':/kunafa|knafeh|kanafa|kunafeh/,'Arab desserts':/baklava|kunafa|knafeh|basbousa|arab sweets|dessert/,'Yemeni coffee':/yemeni coffee|qahwa|adeni|mufawar|jubani|coffee/,'Turkish':/turkish|d[oö]ner|pide|lahmacun|iskender/,'Persian':/persian|koobideh|joojeh|tahdig|barg/,'Afghan':/afghan|kabuli|mantu|bolani|chapli/,
-'Fried chicken & wings':/chicken|wings/,'Burgers':/burger/,'Tacos & Tex-Mex':/taco|birria|mexican|quesadilla|burrito/,'Pizza':/pizza/,'Chinese':/chinese|uyghur|lanzhou|hakka|hand-pulled|noodle/,'Korean':/korean|bulgogi|galbi|kbbq/,'Asian':/thai|korean|asian|sushi|ramen|malaysian|pho|noodle/};
+'Fried chicken & wings':/chicken|wings/,'Burgers':/burger/,'Tacos & Tex-Mex':/taco|birria|mexican|quesadilla|burrito/,'Pizza':/pizza/,'Chinese':/chinese|uyghur|lanzhou|hakka|hand-pulled|noodle/,'Korean':/korean|bulgogi|galbi|kbbq/,'African':/african|ethiopian|nigerian|senegal|egyptian|moroccan|suya|injera|koshary/,'Brunch & bakeries':/brunch|breakfast|bakery|croissant|pancake/,'Asian':/thai|korean|asian|sushi|ramen|malaysian|pho|noodle/};
 const NOPAK=new Set(['North Indian','South Indian']);
 function listIds(l,g){const B=(BEST[g]||{})[l];return ((B&&B[S.metro])||[]).map(o=>o.id||o)}
 const NEVER=/javed nihari/i;/* p.fade: faded/legacy places, always sorted last and never in lists */
@@ -417,7 +414,7 @@ function howPick(){sheetHTML(`<div class="sp"><h2>How we pick</h2>
 const DQ={'Fried chicken & wings':'chicken','Tacos & Tex-Mex':'taco','Asian':'asian','Korean':'korean','North Indian':'butter chicken','South Indian':'dosa','Karachi street food':'bun kabab','Desi Chinese':'manchurian','Chops & sajji':'chops','Paya & nashta':'paya','Fried fish':'fish','Food trucks':'truck','Brisket':'brisket','Food truck parks':'truck','Late-night eats':'late'};
 const GROUPS={desi:[['Weekend nashta',['Halwa puri','Paya & nashta','Nihari','Haleem']],['Mains',['Biryani','Karahi','Chops & sajji','Kebabs & BBQ','Brisket']],['Street food',['Chaat','Karachi street food','Fried fish','Desi Chinese','Food trucks','Food truck parks','Late-night eats']],['Regional',['North Indian','South Indian','Bangladeshi']],['Sweets & chai',['Desi sweets','Falooda & kulfi','Chai']]],
  me:[['Grill & mains',['Shawarma','Kebab & mixed grill','Brisket','Yemeni & mandi','Turkish','Persian','Afghan','Food trucks','Late-night eats']],['Bakery & mezze',['Manakish & bakery','Falafel & hummus']],['Sweets & coffee',['Kunafa','Arab desserts','Yemeni coffee']]],
- more:[['Burgers, chicken & more',['Fried chicken & wings','Burgers','Tacos & Tex-Mex','Pizza']],['Asian',['Chinese','Korean','Asian']]]};
+ more:[['Burgers, chicken & more',['Fried chicken & wings','Burgers','Tacos & Tex-Mex','Pizza']],['Asian',['Chinese','Korean','Asian']],['Around the world',['African','Global flavors']],['Brunch & day trips',['Brunch & bakeries','Day trips']]]};
 const ORDER=['Biryani','Nihari','Karahi','Kebabs & BBQ','Chops & sajji','Halwa puri','Paya & nashta','Haleem','Chaat','Karachi street food','Brisket','North Indian','South Indian','Bangladeshi','Fried fish','Desi Chinese','Desi sweets','Falooda & kulfi','Chai','Food trucks','Food truck parks','Late-night eats'];
 const HEAD={desi:['The best <em>desi</em> food,','ranked dish by dish.'],me:['The best <em>Middle Eastern</em> food,','ranked dish by dish.'],more:['Burgers, tacos, Chinese <em>&amp; more</em>,','ranked dish by dish.']};
 function dishList(){const B=(BEST[S.bg]||{});const dishes=Object.keys(B).filter(k=>B[k][S.metro]&&B[k][S.metro].length);const GR=(GROUPS[S.bg]||[]).map(([g,L])=>[g,L.filter(d=>dishes.includes(d))]).filter(([g,L])=>L.length);const seen=GR.flatMap(x=>x[1]);const rest=dishes.filter(d=>!seen.includes(d));if(rest.length)GR.push(['More',rest]);return GR}
