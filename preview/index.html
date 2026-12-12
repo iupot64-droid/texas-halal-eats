@@ -394,7 +394,8 @@ function filtered(){let L=inMetro();const q=S.q.trim().toLowerCase();
 const initial=p=>{const w=p.n.replace(/^the\s+/i,'').replace(/[^A-Za-z0-9 ]/g,'').trim();return (w[0]||'•').toUpperCase()};
 const thumb=p=>`<span class="th" aria-hidden="true"><i>${esc(initial(p))}</i>${p.img?`<img src="${esc(p.img)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">`:''}</span>`;
 const stars=p=>p.r?`<span class="st">${SVG.star}${p.r.toFixed(1)}</span>${p.rc?`<span>(${kfmt(p.rc)})</span>`:''}<span class="dot">·</span>`:'';
-const warnTxt=p=>p.f&&/closed|not fully|disputed/i.test(p.f)?p.f.split(' — ')[0]:'';
+const CLOSED={perm:'Permanently closed',temp:'Temporarily closed'};
+const warnTxt=p=>CLOSED[p.closed]||(p.f&&/closed|not fully|disputed/i.test(p.f)?p.f.split(' — ')[0]:'');
 /* one ranked or plain row. o: {rank, hm, why, isNew, line} */
 function row(p,o={}){const r=o.rank!=null?(o.hm?'<span class="rk hm">Also<br>great</span>':`<span class="rk${o.rank>9?' sm':''}">${o.rank}</span>`):'';
  const line=o.why||o.line||(p.k||[]).slice(0,3).join(', ');const w=warnTxt(p);
@@ -545,7 +546,7 @@ function detail(id){const p=P.find(x=>x.id===id);if(!p){closeSheet();return}
   p.l.ig?link('ig',p.l.ig,'Instagram',igh(p.l.ig)):'',
   p.l.yelp?link('yelp',p.l.yelp,'Yelp','Reviews on Yelp'):(!p.l.ig&&p.l.fb?link('fb',p.l.fb,'Facebook','Facebook page'):'')].join('');
  sheetHTML(`<div class="pb">
- <p class="eyb">${esc(eyb)}</p>
+ ${CLOSED[p.closed]?`<p class="eyb" style="color:var(--warn)">${CLOSED[p.closed]}</p>`:`<p class="eyb">${esc(eyb)}</p>`}
  <h2 class="pn" id="dn" tabindex="-1">${esc(p.n)}</h2>
  <p class="pm">${p.r?`<span class="st">${SVG.star}${p.r.toFixed(1)}</span> · ${p.rc?p.rc.toLocaleString()+' ':''}${esc(p.rs||'Google')} reviews · `:''}${esc(sub(p))} <span class="hp ${bkey}">${esc(b.s)}</span></p>
  <div class="acts">${acts}</div>${strip}
