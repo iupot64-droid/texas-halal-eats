@@ -260,6 +260,33 @@ table.hr tr.now td{font-weight:800;color:var(--chili2)}
 @media(min-width:900px){.pcs{grid-auto-flow:row;grid-template-columns:repeat(3,1fr);overflow:visible;margin-inline:0;padding-inline:0}.pcs .hmr{grid-column:auto}}
 @media(max-width:760px){.dnav{top:58px}.pcs{grid-auto-columns:74%}.hx{padding-top:20px}.hx h1{font-size:30px}.area select{max-width:96px}}
 .blk .bh h2{font:800 21px/1.2 "Plus Jakarta Sans",sans-serif;letter-spacing:-.02em}.bhs{font-size:13px}
+
+/* ===== v2 round 2 ===== */
+.bc .im .pf svg,.bc .im .pf img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.x:focus{outline:0}.x:focus-visible{outline:3px solid var(--saf)}
+@media(max-width:760px){
+.hx{padding:14px 0 8px}.hx .eyb{display:none}.hx h1{font-size:26px;margin-bottom:12px}
+.sbox2{height:46px}.seg3{margin-top:10px}.seg3 button{height:34px;font-size:13.5px}
+.pcs,.bz{grid-auto-columns:64%;gap:10px}.pci{aspect-ratio:4/3}
+.pcb{padding:10px 12px 12px}.pcb b{font-size:15.5px}.pcy{font-size:13px}
+.lst{padding:12px 0 2px}.grp2{margin:28px 0 0}.lha .ib{display:none}}
+.bz{scrollbar-width:none;padding:0 0 6px}
+.bc{border-radius:var(--r);box-shadow:var(--sh2);border:1px solid var(--line);overflow:hidden}
+.bc .im{aspect-ratio:4/3;overflow:hidden;position:relative}.bc .im .pf{position:absolute;inset:0}
+.bc .tg{font:700 12px/1.5 "Plus Jakarta Sans",sans-serif;background:rgb(12 20 17/.72);color:#fff;backdrop-filter:blur(6px)}
+.bc .why{-webkit-line-clamp:2;display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden}
+.seg3 button[aria-pressed=true]{background:light-dark(#fff,#e9f2ee);color:light-dark(var(--ink),#0c1411)}
+.area{background:light-dark(var(--em),#1f6b52)}
+.pc,.bc{border-color:light-dark(var(--line),rgb(255 255 255/.06));box-shadow:light-dark(var(--sh2),none)}
+.pb h2{font:800 28px/1.1 "Plus Jakarta Sans",sans-serif;letter-spacing:-.025em}
+.x:focus:not(:focus-visible){outline:0}
+.acts{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.acts a,.acts button{min-height:58px;font-size:12px;border-radius:12px}
+#mpb{min-height:36px;padding:0 14px;border-radius:999px;font-size:14px;display:flex;gap:6px;align-items:center}#mpb small{display:none}
+.lh h3,.blk .bh h2{font:700 20px/1.2 "Plus Jakarta Sans",sans-serif;letter-spacing:-.02em}
+.pcb b{font-weight:700}.grp2{font-size:11.5px;letter-spacing:.14em;color:var(--chili2)}
+.pcm .st{color:var(--ink)}.pcm .st::first-letter{color:var(--saf)}
+.how{text-decoration:none;color:var(--chili2);font-weight:700}.sug2{display:none}
+@media(min-width:900px){.pcs,.bz{grid-auto-flow:row;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}}
+@media(min-width:1100px){.hx h1{max-width:22ch}.sbox2,.seg3{max-width:720px}}
 </style>
 </head>
 <body>
@@ -320,7 +347,7 @@ function kind(p){const t=(p.n+' '+p.k.join(' ')+' '+p.best.join(' ')).toLowerCas
  if(/nihari|haleem|paya/.test(t))return'nihari';if(/chaat|fuchka|pani puri|bhel/.test(t))return'chaat';if(/karahi/.test(t))return'karahi';
  if(/bbq|kabab|kebab|tikka|boti|sizzl|chops|grill/.test(t)&&!/biryani/.test(p.n.toLowerCase()))return'bbq';if(/biryani|mandi|pulao|kacchi/.test(t))return'biryani';
  return p.t.includes('bbq')?'bbq':'karahi'}
-function mono(p){const w=p.n.replace(/[’'().&|-]/g,' ').split(/\s+/).filter(x=>x&&!/^(the|and|of|restaurant|cafe|grill|kitchen|halal)$/i.test(x));return ((w[0]||p.n)[0]+(w[1]?w[1][0]:'')).toUpperCase()}
+function mono(p){const w=p.n.replace(/['’]s\b/g,'').replace(/[’'().&|-]/g,' ').split(/\s+/).filter(x=>x&&!/^(the|and|of|restaurant|cafe|grill|kitchen|halal)$/i.test(x));return ((w[0]||p.n)[0]+(w[1]?w[1][0]:'')).toUpperCase()}
 function logo(p,cls){const m=`<span class="lgm" style="background:hsl(${hash(p.id)%360} 45% 32%)">${esc(mono(p))}</span>`;return `<span class="lg ${cls||''}" aria-hidden="true">${m}${p.logo?`<img src="${esc(p.logo)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:''}</span>`}
 function pic(p,lc){const a=art(kind(p),hash(p.id));return `<span class="pf">${a}${p.img?`<img class="ph1" src="${esc(p.img)}" alt="${esc(p.n)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">`:''}${p.img&&!p.logo?'':logo(p,lc)}</span>`}
 function art(k,seed){const c=ART[k];const r=(seed*37)%360;return `<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="g${seed}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c[0]}"/><stop offset="1" stop-color="${c[1]}"/></linearGradient></defs><rect width="320" height="200" fill="url(#g${seed})"/><rect width="320" height="200" fill="url(#dots)"/><circle cx="${250-(seed%5)*20}" cy="${40+(seed%3)*14}" r="70" fill="#fff" opacity=".08"/><ellipse cx="160" cy="150" rx="140" ry="30" fill="#000" opacity=".08"/><use href="#d-${k}" x="40" y="30" width="240" height="150" transform="rotate(${(r%9)-4} 160 105)"/></svg>`}
@@ -482,10 +509,10 @@ function detail(id){const p=P.find(x=>x.id===id);if(!p){closeSheet();return}
  const acts=[A('dir','https://www.google.com/maps/search/?api=1&query='+q,'Directions','pri'),p.ph?A('call','tel:'+p.ph.replace(/[^\d+]/g,''),'Call'):'',p.l.menu?A('menu',p.l.menu,'Menu'):'',p.l.web&&p.l.web!==p.l.menu?A('web',p.l.web,'Website'):'',p.l.ig?A('ig',p.l.ig,'Instagram'):'',p.l.yelp?A('yelp',p.l.yelp,'Yelp'):(!p.l.ig&&p.l.fb?A('fb',p.l.fb,'Facebook'):''),
   `<button data-save="${esc(p.id)}" aria-pressed="${saved.has(p.id)}"><svg viewBox="0 0 24 24" style="${saved.has(p.id)?'fill:var(--chili);stroke:var(--chili)':''}">${ic.save}</svg>${saved.has(p.id)?'Saved':'Save'}</button>`,`<button id="dsh"><svg viewBox="0 0 24 24">${ic.share}</svg>Share</button>`].join('');
  $('#panel').innerHTML=`<div class="ph">${pic(p,"b")}<button class="x" id="dx" aria-label="Close">×</button></div><div class="pb">
- <h2 id="dn">${esc(p.n)} ${ck(p).replace('class="ck"','class="ck" style="width:22px;height:22px;vertical-align:2px"')}</h2><div class="sub" style="margin-top:4px;white-space:normal">${esc(sub(p))}${(x=>x?' · '+esc(x):'')(p.t.filter(t=>!['pakistani','indian','bangladeshi','south-indian','middle-eastern'].includes(t)).map(t=>TAGN[t]).slice(0,2).join(', '))}</div>
+ <h2 id="dn">${esc(p.n)} ${ck(p).replace('class="ck"','class="ck" style="width:22px;height:22px;vertical-align:2px"')}</h2><div class="sub" style="margin-top:4px;white-space:normal">${esc(sub(p))}${(x=>x?' · '+esc(x):'')(p.t.filter(t=>!(t in CN)).map(t=>TAGN[t]).slice(0,2).join(', '))}</div>
  ${p.img?`<p class="pcr">Photo: ${esc(p.imgc||"Google Maps")}${p.logo?" · Logo: restaurant website":""}</p>`:""}<div class="meta" style="margin-top:8px;font-size:15px">${p.r?`<span class="star">${p.r.toFixed(1)} <small>${p.rc?p.rc.toLocaleString()+' ':''}${esc(p.rs||'Google')} reviews</small></span>`:'<span class="small">No rating yet</span>'}</div>
- ${p.best.length?`<div class="dish" style="margin-top:10px"><span style="background:var(--saf);color:#2b1700">Best in ${shortMetro()} for ${esc(p.best.map(x=>x.toLowerCase()).join(', ').replace(/, ([^,]*)$/,' and $1'))}</span></div>`:''}
- <div class="acts">${acts}</div>${p.ph?`<p class="small">Phone: ${esc(p.ph)}</p>`:''}
+ ${p.best.length?`<div class="dish" style="margin-top:10px"><span style="background:color-mix(in srgb,var(--saf) 24%,var(--sf));color:var(--ink);font-weight:700">Best in ${shortMetro()} for ${esc(p.best.map(x=>x.toLowerCase()).join(', ').replace(/, ([^,]*)$/,' and $1'))}</span></div>`:''}
+ <div class="acts">${acts}</div>
  ${p.f?`<h4>Heads up</h4><div class="note">${esc(p.f)}</div>`:''}
  ${p.k.length?`<h4>What to order</h4><div class="dish">${p.k.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`:''}
  ${p.d?`<h4>About</h4><p>${esc(p.d)}</p>`:''}
