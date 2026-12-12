@@ -262,7 +262,7 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const store={get(k,d){try{const v=localStorage.getItem('hdt-'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('hdt-'+k,JSON.stringify(v))}catch(e){}}};
 let P=[],BEST={},UPDATED='';
-const S={metro:store.get('metro','dallas'),g:'',bg:'desi',q:'',open:false,halal:'any',tag:'',rate:false,city:'',sort:'best',near:'',shown:24,view:'list',sel:null};
+const S={list:'',metro:store.get('metro','dallas'),g:'',bg:'desi',q:'',open:false,halal:'any',tag:'',rate:false,city:'',sort:'best',near:'',shown:24,view:'list',sel:null};
 let saved=new Set(store.get('saved',[]));
 let lastMain='#home';
 
@@ -314,16 +314,24 @@ const shortMetro=()=>S.metro==='dallas'?'Dallas':'Houston';
 function cityCenters(){const c={};for(const p of inMetro()){if(p.lat==null)continue;(c[p.city]??=[]).push(p)}const o={};for(const k in c){o[k]={lat:c[k].reduce((a,p)=>a+p.lat,0)/c[k].length,lng:c[k].reduce((a,p)=>a+p.lng,0)/c[k].length,n:c[k].length}}return o}
 const miles=(a,b)=>{const R=3959,t=Math.PI/180,dl=(b.lat-a.lat)*t,dg=(b.lng-a.lng)*t;const x=Math.sin(dl/2)**2+Math.cos(a.lat*t)*Math.cos(b.lat*t)*Math.sin(dg/2)**2;return 2*R*Math.asin(Math.sqrt(x))};
 
+const LQ={'Biryani':/biry?ani|biriyani|kacchi|pulao/,'Nihari':/nihari|nehari|nalli/,'Karahi':/karahi|karhai|kadai/,'North Indian':/butter chicken|tikka masala|north indian|punjabi|tandoor|paneer|dal makhani/,'Kebabs & BBQ':/kaba?b|kebab|kabob|bbq|barbe?cue|seekh|boti|tikka/,'Chops & sajji':/chops|sajji/,'Halwa puri':/halwa puri|puri/,'Paya & nashta':/paya|nashta|breakfast/,'Chaat':/chaat|pani ?puri|gol ?gapp?a|bhel|papri|dahi bhall?a|fuchka/,'Karachi street food':/bun kaba?b|bun kebab|karachi|paratha roll|rolls/,'Fried fish':/fish/,'Desi Chinese':/chinese|manchurian|hakka|chilli chicken|chili chicken/,'Haleem':/haleem|daleem/,'Bangladeshi':/bangladeshi|bengali|kacchi|fuchka|bhuna/,'Desi sweets':/sweets|mithai|jalebi|gulab jamun|rasmalai|rasgulla|barfi/,'Falooda & kulfi':/falooda|kulfi/,'Chai':/\bchai\b|karak/,'Food trucks':/food truck|\btruck\b/,'Food truck parks':/truck park/,'Late-night eats':/late[- ]night|open late|until [1-4] ?am/,'South Indian':/dosa|idli|south indian|chettinad|uttapam|vada/,'Brisket':/brisket/,
+'Shawarma':/shawarma/,'Yemeni & mandi':/mandi|yemeni|haneeth|zurbian|fahsa|madghout/,'Kebab & mixed grill':/kaba?b|kebab|kabob|mixed grill|kofta|shish|koobideh/,'Falafel & hummus':/falafel|hummus/,'Manakish & bakery':/manakish|manaeesh|manakeesh|bakery|fatayer|zaatar|za'atar/,'Kunafa':/kunafa|knafeh|kanafa|kunafeh/,'Arab desserts':/baklava|kunafa|knafeh|basbousa|arab sweets|dessert/,'Yemeni coffee':/yemeni coffee|qahwa|adeni|mufawar|jubani|coffee/,'Turkish':/turkish|d[oö]ner|pide|lahmacun|iskender/,'Persian':/persian|koobideh|joojeh|tahdig|barg/,'Afghan':/afghan|kabuli|mantu|bolani|chapli/,
+'Fried chicken & wings':/chicken|wings/,'Burgers':/burger/,'Tacos & Tex-Mex':/taco|birria|mexican|quesadilla|burrito/,'Pizza':/pizza/,'Chinese':/chinese|uyghur|lanzhou|hakka|hand-pulled|noodle/,'Asian':/thai|korean|asian|sushi|ramen|malaysian|pho|noodle/};
+const NOPAK=new Set(['North Indian','South Indian']);
+function listIds(l,g){const B=(BEST[g]||{})[l];return ((B&&B[S.metro])||[]).map(o=>o.id||o)}
+function inList(p,l,g){if(listIds(l,g).includes(p.id))return true;if((p.g||'desi')!==g)return false;if(p.f&&/closed/i.test(p.f))return false;if(NOPAK.has(l)&&p.t.includes('pakistani'))return false;const re=LQ[l];if(!re)return false;return re.test((p.n+' '+p.k.join(' ')+' '+p.d).toLowerCase())}
+const bayes=p=>((p.r||0)*(p.rc||0)+4.2*150)/((p.rc||0)+150);
 function filtered(){let L=inMetro();const q=S.q.trim().toLowerCase();
- if(q){const w=q.split(/\s+/);L=L.filter(p=>{const h=(p.n+' '+p.city+' '+p.k.join(' ')+' '+p.d+' '+p.t.map(t=>TAGN[t]).join(' ')+' '+p.best.join(' ')).toLowerCase();return w.every(x=>h.includes(x))})}
- if(S.g)L=L.filter(p=>(p.g||'desi')===S.g);
+ if(q&&!S.list){const w=q.split(/\s+/);L=L.filter(p=>{const h=(p.n+' '+p.city+' '+p.k.join(' ')+' '+p.d+' '+p.t.map(t=>TAGN[t]).join(' ')+' '+p.best.join(' ')).toLowerCase();return w.every(x=>h.includes(x))})}
+ if(S.list){L=L.filter(p=>inList(p,S.list,S.g))}else if(S.g)L=L.filter(p=>(p.g||'desi')===S.g);
  if(S.halal==='strong')L=L.filter(p=>['cert','full'].includes(bk(p.b)));
  if(S.halal==='cert')L=L.filter(p=>bk(p.b)==='cert');
  if(S.tag)L=L.filter(p=>p.t.includes(S.tag));
  if(S.rate)L=L.filter(p=>(p.r||0)>=4.3);
  if(S.city)L=L.filter(p=>p.city===S.city);
  const cc=cityCenters();const ctr=S.near&&cc[S.near];L.forEach(p=>p._d=ctr?miles(ctr,p):null);
- const so={best:(a,b)=>score(b)-score(a),rating:(a,b)=>(b.r||0)-(a.r||0)||(b.rc||0)-(a.rc||0),reviews:(a,b)=>(b.rc||0)-(a.rc||0),near:(a,b)=>(a._d??99)-(b._d??99),name:(a,b)=>a.n.localeCompare(b.n)};
+ const rkI=p=>{if(!S.list)return 0;const i=listIds(S.list,S.g).indexOf(p.id);return i<0?0:100-i};
+ const so={best:(a,b)=>rkI(b)-rkI(a)||(S.list?bayes(b)-bayes(a):score(b)-score(a)),rating:(a,b)=>(b.r||0)-(a.r||0)||(b.rc||0)-(a.rc||0),reviews:(a,b)=>(b.rc||0)-(a.rc||0),near:(a,b)=>(a._d??99)-(b._d??99),name:(a,b)=>a.n.localeCompare(b.n)};
  return L.sort(so[ctr&&S.sort==='best'?'near':S.sort]||so.best)}
 
 let BUZZ=null;
@@ -351,12 +359,12 @@ function home(){const B=(BEST[S.bg]||{});let dishes=Object.keys(B).filter(k=>B[k
  <div class="gt" role="group" aria-label="Food type"><button data-bg="desi" aria-pressed="${S.bg==='desi'}">Desi</button><button data-bg="me" aria-pressed="${S.bg==='me'}">Middle Eastern</button><button data-bg="more" aria-pressed="${S.bg==='more'}">More halal</button></div>
  <div class="areas"><span>Your area:</span>${cities.slice(0,9).map(([c,v])=>`<button class="chip ac" data-city="${esc(c)}">${esc(c)}</button>`).join('')}</div>
  <div class="jump">${GR?GR.map(([g,L])=>`<button data-jump="d${dishes.indexOf(L[0])}">${esc(g)}</button>`).join(''):dishes.map((d,i)=>`<button data-jump="d${i}">${esc(d)}</button>`).join('')}</div></div></section>
- <div class="wrap">${buzzStrip('trending','Trending this week',byId)||buzzStrip('busy','Busiest this week',byId)}${buzzStrip('hype','New &amp; worth the hype',byId)}${dishes.map((d,i)=>`${GR&&GR.some(([g,L])=>L[0]===d)?`<h2 class="grp">${esc(GR.find(([g,L])=>L[0]===d)[0])}</h2>`:''}<section class="blk dsh" id="d${i}" data-d="${esc(d)}"><div class="bh"><div><h2>Best ${esc(d)}</h2></div><span class="bha"><button class="shl" data-share="${esc(d)}" aria-label="Share the Best ${esc(d)} list">Share</button><a href="#explore" data-dq="${esc(DQ[d]||d.split(' ')[0].toLowerCase())}">More</a></span></div><div class="rks">${B[d][S.metro].map(o=>({p:byId[o.id||o],why:o.why||'',new:o.new,hm:o.hm})).filter(o=>o.p).map(rk).join('')}</div><button class="sug" data-sug="${esc(d)}">Disagree? Suggest a place</button></section>`).join('')}
+ <div class="wrap">${buzzStrip('trending','Trending this week',byId)||buzzStrip('busy','Busiest this week',byId)}${buzzStrip('hype','New &amp; worth the hype',byId)}${dishes.map((d,i)=>`${GR&&GR.some(([g,L])=>L[0]===d)?`<h2 class="grp">${esc(GR.find(([g,L])=>L[0]===d)[0])}</h2>`:''}<section class="blk dsh" id="d${i}" data-d="${esc(d)}"><div class="bh"><div><h2>Best ${esc(d)}</h2></div><span class="bha"><button class="shl" data-share="${esc(d)}" aria-label="Share the Best ${esc(d)} list">Share</button><a href="#explore" data-list="${esc(d)}" data-dq="${esc(DQ[d]||d.split(' ')[0].toLowerCase())}">More</a></span></div><div class="rks">${B[d][S.metro].map(o=>({p:byId[o.id||o],why:o.why||'',new:o.new,hm:o.hm})).filter(o=>o.p).map(rk).join('')}</div><button class="sug" data-sug="${esc(d)}">Disagree? Suggest a place</button></section>`).join('')}
  <section class="blk"><div class="bh"><div><h2>Browse by city</h2></div></div><div class="chips">${cities.map(([c,v])=>`<button class="chip" data-city="${esc(c)}">${esc(c)}<b>${v.n}</b></button>`).join('')}</div></section>
  ${foot()}</div>`;
  $('#hs').onsubmit=e=>{e.preventDefault();S.q=$('#hq').value;resetF(true);go('#explore')};document.querySelectorAll('[data-how]').forEach(b=>b.onclick=howPick);
 }
-function resetF(keepQ){Object.assign(S,{g:'',open:false,halal:'any',tag:'',rate:false,city:'',sort:'best',near:'',shown:24});if(!keepQ)S.q=''}
+function resetF(keepQ){Object.assign(S,{list:'',g:'',open:false,halal:'any',tag:'',rate:false,city:'',sort:'best',near:'',shown:24});if(!keepQ)S.q=''}
 function foot(){return `<footer class="foot">Halal status, hours and menus can change. Please confirm with the restaurant before you go. Data from the Texas Halal Directory (texasmuslim.org), restaurant websites, Google and Yelp. Last updated ${esc(UPDATED)}. <a href="#about">How we check halal</a>. Map pins are approximate. Some locations © OpenStreetMap contributors (ODbL).</footer>`}
 
 function explore(isMap){S.view=isMap?'map':S.view==='map'&&!isMap?'list':S.view;
@@ -373,7 +381,7 @@ function explore(isMap){S.view=isMap?'map':S.view==='map'&&!isMap?'list':S.view;
  $('#fh').value=S.halal;$('#ft').value=S.tag;$('#fc').value=S.city;$('#fn').value=S.near;$('#fs').value=S.sort;
  const upd=()=>{S.shown=24;draw()};
  $('#es').onsubmit=e=>{e.preventDefault();$('#eq').blur()};
- $('#eq').oninput=e=>{S.q=e.target.value;upd()};
+ $('#eq').oninput=e=>{S.q=e.target.value;S.list='';upd()};
  $('#fg').value=S.g;$('#fg').onchange=e=>{S.g=e.target.value;upd()};
  $('#fr').onclick=e=>{S.rate=!S.rate;e.currentTarget.setAttribute('aria-pressed',S.rate);upd()};
  $('#fh').onchange=e=>{S.halal=e.target.value;upd()};$('#ft').onchange=e=>{S.tag=e.target.value;upd()};$('#fc').onchange=e=>{S.city=e.target.value;upd()};
@@ -470,7 +478,7 @@ document.addEventListener('click',e=>{const sv=e.target.closest('[data-save]');i
  const shl=e.target.closest('[data-share]');if(shl){const d=shl.dataset.share;copy(`Best ${d} in ${shortMetro()}: `+location.href.split('#')[0]+'#l-'+S.metro+'-'+S.bg+'-'+encodeURIComponent(d),'Link copied');return}
  const bg=e.target.closest('[data-bg]');if(bg){S.bg=bg.dataset.bg;home();return}
  const jp=e.target.closest('[data-jump]');if(jp){document.getElementById(jp.dataset.jump)?.scrollIntoView({behavior:'smooth'});return}
- const dq=e.target.closest('[data-dq]');if(dq){resetF();S.q=dq.dataset.dq;S.g=S.bg;}
+ const dq=e.target.closest('[data-dq]');if(dq){resetF();S.q=dq.dataset.dq;S.g=S.bg;S.list=dq.dataset.list||'';}
  const cq=e.target.closest('[data-q]');if(cq){resetF();S.q=cq.dataset.q;go('#explore');return}
  const ct=e.target.closest('[data-city]');if(ct){resetF();S.city=ct.dataset.city;go('#explore');return}
 
@@ -481,7 +489,7 @@ window.addEventListener('hashchange',()=>route());
 const ro=new ResizeObserver(()=>{if($('#msvg'))mapDraw(filtered())});ro.observe(document.body);
 segs();
 fetch((new URLSearchParams(location.search).get('preview')==='buzz'?'tools/ranking/data/buzz_preview.json':'buzz.json'),{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(b=>{BUZZ=b;if(b&&P.length&&$('#app').dataset.v==='#home')renderMain('#home')}).catch(()=>{});
-fetch('data.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{P=d.places;BEST=d.best||{};UPDATED=new Date(d.updated+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});route()}).catch(()=>{$('#app').innerHTML='<div class="wrap empty"><b>Could not load restaurants</b>Please reload the page.</div>'});
+fetch('data.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{P=d.places;BEST=d.best||{};{const L={};for(const g in BEST)for(const l in BEST[g])for(const m in BEST[g][l])for(const o of BEST[g][l][m])((L[o.id||o]??=new Set)).add(l);P.forEach(p=>{p.best=[...(L[p.id]||[])]})}UPDATED=new Date(d.updated+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});route()}).catch(()=>{$('#app').innerHTML='<div class="wrap empty"><b>Could not load restaurants</b>Please reload the page.</div>'});
 }
 </script>
 </body>
