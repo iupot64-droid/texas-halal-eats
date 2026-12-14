@@ -10,8 +10,12 @@
   // Timers run in a Web Worker so Chrome does not slow them down when the tab is in the background.
   const sleep = ms => (window.HDT_SLEEP || (m => new Promise(r => setTimeout(r, m))))(ms);
   if (!window.HDT_SLEEP && window.Worker) { try { const w = new Worker(URL.createObjectURL(new Blob(["onmessage=e=>setTimeout(()=>postMessage(e.data[0]),e.data[1])"]))); const cb = {}; let id = 0; w.onmessage = e => { cb[e.data](); delete cb[e.data]; }; window.HDT_SLEEP = ms => new Promise(r => { cb[++id] = r; w.postMessage([id, ms]); }); } catch (e) {} }
-  const $ = (s, el = document) => el.querySelector(s);
-  const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  // D is the document being read: the page itself, or (frame mode) a same-origin
+  // iframe that loads each place from /maps/search/<q>. Frame mode is the default
+  // since Dec 2026: the in-page search box only worked for the first place.
+  let D = document;
+  const $ = (s, el = D) => el.querySelector(s);
+  const $$ = (s, el = D) => [...el.querySelectorAll(s)];
   const DISH = /nihari|nehari|nalli|biry?ani|briyani|karahi|karhai|kadai|bbq|barbe?cue|seekh|kaba?b|kebab|kabob|boti|tikka|chaat|pani ?puri|gol ?gapp?a|haleem|daleem|chapli|paya|brisket|shawarma|mandi|kunafa|chai|karak|paratha|bun kabab|goat chops|lamb chops|falafel|samosa|halwa puri|korma|qorma|pulao|kacchi|tehari|momo|tandoori|naan|curry|chicken|goat|mutton|beef|lamb|food|dish|meal|flavou?r|spic/i;
 
   async function waitFor(fn, ms = 8000, step = 250) {
@@ -25,7 +29,24 @@
     const n = m[1] === 'a' || m[1] === 'an' ? 1 : +m[1];
     return Math.round(n * { minute: 0, hour: 0, day: 1, week: 7, month: 30, year: 365 }[m[2]]);
   }
+  async function openFrame(q) {
+    let f = document.getElementById('hdtf');
+    if (!f) { f = document.createElement('iframe'); f.id = 'hdtf'; f.style.cssText = 'width:1200px;height:900px;position:fixed;left:0;top:0;z-index:9999;background:#fff'; document.body.appendChild(f); }
+    f.src = '/maps/search/' + encodeURIComponent(q) + '?hl=en';
+    await sleep(2000);
+    const ready = await waitFor(() => { try { const d = f.contentDocument; return d && (d.querySelector('h1.DUwDvf') || d.querySelector('a.hfpxzc')) ? d : null; } catch (e) { return null; } }, 20000, 500);
+    if (!ready) throw new Error('frame did not load for ' + q);
+    D = ready;
+    if (!$('h1.DUwDvf')) { const first = $('a.hfpxzc'); if (first) { first.click(); await waitFor(() => $('h1.DUwDvf'), 15000, 500); } }
+    if (!$('h1.DUwDvf')) throw new Error('no result for ' + q);
+    await sleep(1500);
+    const name = $('h1.DUwDvf').textContent || '';
+    const f2 = ($('div.F7nice') || {}).textContent || '';
+    return { name, rating: parseFloat(f2) || 0, rc: +((f2.match(/\(([\d,]+)\)/) || [])[1] || '0').replace(/,/g, '') };
+  }
   async function open(q) {
+    if (window.HDT_FRAME !== false) return openFrame(q);
+    D = document;
     const box = $('#searchboxinput') || $('input[name=q]');
     if (!box) throw new Error('no search box');
     const oldH = ($('h1.DUwDvf') || {}).textContent || '';
@@ -53,15 +74,17 @@
     if (!tab) throw new Error('no reviews tab');
     tab.click(); await sleep(1800);
     const chips = $$('button[aria-label*="mentioned in"]').map(b => b.getAttribute('aria-label')).join(';');
-    const sortB = await waitFor(() => $('button[aria-label="Sort reviews"]'), 5000);
+    const sortB = await waitFor(() => $('button[aria-label="Sort reviews"],button[aria-label*="Sort"]'), 5000);
     if (sortB) {
       sortB.click();
-      const newest = await waitFor(() => $$('div[role=menuitemradio]').find(x => /newest/i.test(x.textContent)), 4000);
+      const newest = await waitFor(() => $$('div[role=menuitemradio],[role=menuitem]').find(x => /newest/i.test(x.textContent)), 4000);
       if (newest) { newest.click(); await sleep(2000); }
     }
     let lastCount = 0, still = 0;
     for (let i = 0; i < 140; i++) {
-      const panes = $$('div.m6QErb.DxyBCb'); const pane = panes[panes.length - 1];
+      const r0 = $('div[data-review-id]'); let pane = r0;
+      while (pane && !(pane.scrollHeight > pane.clientHeight + 50 && /auto|scroll/.test(getComputedStyle(pane).overflowY))) pane = pane.parentElement;
+      if (!pane) { const panes = $$('div.m6QErb.DxyBCb'); pane = panes[panes.length - 1]; }
       if (!pane) break;
       pane.scrollTop = pane.scrollHeight; await sleep(700);
       const rs = $$('div.jftiEf'); const last = rs[rs.length - 1];
@@ -109,5 +132,5 @@
     }
     window.HDT_D = 1;
   }
-  window.HDT = { open, reviews, run, days };
+  window.HDT = { open, openFrame, reviews, run, days };
 })();
