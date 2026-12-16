@@ -592,7 +592,7 @@ window.addEventListener('hashchange',()=>route());
 window.addEventListener('scroll',()=>document.body.classList.toggle('scrolled',window.scrollY>4),{passive:true});
 const ro=new ResizeObserver(()=>{if($('#msvg'))mapDraw(filtered())});ro.observe(document.body);
 segs();
-fetch((new URLSearchParams(location.search).get('preview')==='buzz'?'tools/ranking/data/buzz_preview.json':'buzz.json'),{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(b=>{BUZZ=b;if(b&&P.length&&$('#app').dataset.v==='#home')renderMain('#home')}).catch(()=>{});
+fetch((new URLSearchParams(location.search).get('preview')==='buzz'?'tools/ranking/data/buzz_preview.json':'../buzz.json'),{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(b=>{BUZZ=b;if(b&&P.length&&$('#app').dataset.v==='#home')renderMain('#home')}).catch(()=>{});
 fetch('../data.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{P=d.places;BEST=d.best||{};EXP=d.expand||{};{const L={},R={};for(const g in BEST)for(const l in BEST[g])for(const m in BEST[g][l]){let k=0;for(const o of BEST[g][l][m]){const id=o.id||o;((L[id]??=new Set)).add(l);(R[id]??=[]).push({g,l,m,i:o.hm?99:k,hm:!!o.hm});if(!o.hm)k++}}P.forEach(p=>{p.best=[...(L[p.id]||[])];p.rk=(R[p.id]||[]).filter(r=>r.m===p.m)})}UPDATED=new Date(d.updated+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});route()}).catch(()=>{$('#app').innerHTML='<div class="wrap"><div class="empty" style="margin-top:40px"><b>Could not load restaurants</b>Please reload the page.</div></div>'});
 }
 </script>
