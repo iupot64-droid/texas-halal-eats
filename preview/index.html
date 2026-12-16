@@ -522,7 +522,7 @@ function detail(id){const p=P.find(x=>x.id===id);if(!p){closeSheet();return}
  const bkey=bk(p.b),b=BADGE[bkey],n=nowTX();const q=encodeURIComponent(p.n+' '+p.a);
  const D=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
  const svg=(k,c='ic')=>`<svg class="${c}" viewBox="0 0 24 24">${IC[k]}</svg>`;
- const rk=(p.rk||[]).slice().sort((a,b)=>a.i-b.i);const top=rk[0];
+ const rk=(p.rk||[]).slice().sort((a,b)=>a.i-b.i||(b.g===p.g)-(a.g===p.g)).filter((r,i,A)=>A.findIndex(x=>x.l===r.l)===i);const top=rk[0];
  const eyb=top?(top.hm?`Also great for ${top.l} in ${shortMetro()}`:`#${top.i+1} ${top.l} in ${shortMetro()}`):cuis(p);
  const sv=saved.has(p.id);
  const acts=[`<a class="pri" href="https://www.google.com/maps/search/?api=1&query=${q}" target="_blank" rel="noopener">${svg('dir','')}Directions</a>`,
