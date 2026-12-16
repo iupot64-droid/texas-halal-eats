@@ -3,7 +3,9 @@
 Usage: python3 tools/add_places.py new.csv
 CSV columns: name,address,phone,metro(dallas|houston),group(desi|me),tags(semicolon list:
 pakistani;indian;bangladeshi;middle-eastern;sweets...),halal(cert|full|partial|unv),halal_note,
-dishes(semicolon list),description,rating,reviews,lat,lng,source_url
+dishes(semicolon list),description,rating,reviews,lat,lng,source_url[,website]
+(website = the restaurant's OWN site from its Google listing; never a news article or directory page.
+ source_url is only kept as the halal source, not shown as the website.)
 Skips places already in data.json (same name+street number, or same phone).
 Coordinates: uses lat/lng if given, else the ZIP centroid (pip install zipcodes).
 """
@@ -39,7 +41,7 @@ for r in csv.DictReader(open(sys.argv[1], encoding='utf-8')):
              b=r['halal'] or 'unv', h=r['halal_note'] or 'Halal status not yet confirmed by the restaurant, so call ahead.',
              r=float(r['rating']) if r['rating'] else None, rc=int(r['reviews']) if r['reviews'] else None, rs='Google' if r['rating'] else None,
              hrs=None, ht='', d=r['description'], k=[x for x in r['dishes'].split(';') if x], t=[x for x in r['tags'].split(';') if x] or (['middle-eastern'] if r['group'] == 'me' else ['pakistani']),
-             best=[], col=['new'], l={'web': r['source_url']} if r['source_url'] else {}, f='', src=r['source_url'], g=r['group'] or 'desi', added=today)
+             best=[], col=['new'], l={'web': r['website']} if r.get('website') else {}, f='', src=r['source_url'], g=r['group'] or 'desi', added=today)
     while any(x['id'] == p['id'] for x in P): p['id'] += '-2'
     P.append(p); added.append(p['n'])
 # places stay in "New" for 30 days
